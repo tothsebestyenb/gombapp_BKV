@@ -63,6 +63,7 @@
       <a href="vizio.html">Vízió</a>
       <a href="szoftver-kovetelmeny.html">Követelményspecifikáció</a>
       <a href="felhasznaloi-dokumentacio.html" aria-current="page">Felhasználói dokumentáció</a>
+      <a href="analizis-modell.html">Analízis modell</a>
     </div>
   </div>
 </nav>
@@ -267,102 +268,77 @@ tagok:</font></p>
     <hr>
 <h2>Verziótörténet</h2>
 <div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr>
-<th scope="col"><p><strong>Dátum</strong></p></th>
-<th scope="col"><p><strong>Verzió</strong></p></th>
-<th scope="col"><p><strong>Módosítás</strong></p></th>
-<th scope="col"><p><strong>Szerző</strong></p></th>
-</tr>
-<tr>
-<td><p><strong>2026.10.26.</strong></p></td>
-<td><p><strong>1.0</strong></p></td>
-<td><p><strong>Kézikönyv és 9 Figma-kép</strong></p></td>
-<td><p><strong>Biliczki Bence</strong></p></td>
-</tr>
-<tr>
-<td><p><strong>2026.10.30.</strong></p></td>
-<td><p><strong>1.1</strong></p></td>
-<td><p><strong>Felhasználói dokumentáció átdolgozása</strong></p></td>
-<td><p><strong>Gaál Botond,</strong></p>
-<p><strong>Tóth Sebestyén Bence</strong></p></td>
-</tr>
+<tr><th scope="col"><p><strong>Dátum</strong></p>
+</th><th scope="col"><p><strong>Verzió</strong></p>
+</th><th scope="col"><p><strong>Módosítás</strong></p>
+</th><th scope="col"><p><strong>Szerző</strong></p>
+</th></tr>
+<tr><td><p><strong>2026.10.26.</strong></p>
+</td><td><p><strong>1.0</strong></p>
+</td><td><p><strong>Kézikönyv és 9 Figma-kép</strong></p>
+</td><td><p><strong>Biliczki Bence</strong></p>
+</td></tr>
+<tr><td><p><strong>2026.10.30.</strong></p>
+</td><td><p><strong>1.1</strong></p>
+</td><td><p><strong>Felhasználói dokumentáció átdolgozása</strong></p>
+</td><td><p><strong>Gaál Botond,</strong></p>
+<p><strong>Tóth Sebestyén Bence</strong></p>
+</td></tr>
 </tbody></table></div>
 <hr>
 <h2>Tartalomjegyzék</h2>
 <nav aria-label="Tartalomjegyzék"><ul>
-<li><a href="#1">1. Az alkalmazás célja és használati feltételei</a><ul><li><a href="#1.1">1.1. Kinek és mire hasznos?</a></li><li><a href="#1.2">1.2. Szükséges eszközök és engedélyek</a></li></ul></li><li><a href="#2">2. Telepítés, kezdőképernyő</a></li><li><a href="#3">3. Gombafelismerés és a fajadatlap használata</a><ul><li><a href="#3.1">3.1. Hogyan használd a képfelismerőt</a></li><li><a href="#3.2">3.2. Az eredmények értelmezése</a></li><li><a href="#3.3">3.3. Fajadatlap</a></li></ul></li><li><a href="#4">4. Lexikon</a></li><li><a href="#5">5. Gyűjteménynapló</a></li><li><a href="#6">6. Kedvencek és offline fényképmentés</a><ul><li><a href="#6.1">6.1. Kedvenc fajok</a></li><li><a href="#6.2">6.2. Internet nélküli használat</a></li></ul></li><li><a href="#7">7. Biztonság, adatvédelem és hibaelhárítás</a><ul><li><a href="#7.1">7.1. Biztonságos gombászás</a></li><li><a href="#7.2">7.2. A személyes adatok kezelése</a></li><li><a href="#7.3">7.3. Gyakori problémák és megoldások</a></li></ul></li></ul></nav>
+<li style="margin-left: 0px"><a href="#1">1. Az alkalmazás célja és használati feltételei</a></li>
+<li style="margin-left: 20px"><a href="#1.1">1.1. Kinek és mire hasznos?</a></li>
+<li style="margin-left: 20px"><a href="#1.2">1.2. Szükséges eszközök és engedélyek</a></li>
+<li style="margin-left: 0px"><a href="#2">2. Telepítés, kezdőképernyő</a></li>
+<li style="margin-left: 0px"><a href="#3">3. Gombafelismerés és a fajadatlap használata</a></li>
+<li style="margin-left: 20px"><a href="#3.1">3.1. Hogyan használd a képfelismerőt</a></li>
+<li style="margin-left: 20px"><a href="#3.2">3.2. Az eredmények értelmezése</a></li>
+<li style="margin-left: 20px"><a href="#3.3">3.3. Fajadatlap</a></li>
+<li style="margin-left: 0px"><a href="#4">4. Lexikon</a></li>
+<li style="margin-left: 0px"><a href="#5">5. Kedvencek és offline fényképmentés</a></li>
+<li style="margin-left: 20px"><a href="#5.1">5.1. Kedvenc fajok</a></li>
+<li style="margin-left: 0px"><a href="#6">6. Biztonság, adatvédelem és hibaelhárítás</a></li>
+<li style="margin-left: 20px"><a href="#6.1">6.1. A személyes adatok kezelése</a></li>
+<li style="margin-left: 20px"><a href="#6.2">6.2. Gyakori problémák és megoldások</a></li>
+</ul></nav>
 <main id="document-content">
 <span id="h.bhtucdz5lkcq"></span><h1 id="1"><strong>1. Az alkalmazás célja és használati feltételei</strong></h1>
 <p>A GombAPP egy Androidra tervezett, magyar nyelvű gombahatározó és természetismereti mobilalkalmazás. A természetjárók és hobbi gombászok fényképek alapján előzetes fajazonosítási javaslatokat kaphatnak, böngészhetnek a gombák adatai, valamint saját fényképes gyűjteménynaplót vezethetnek.</p>
 <span id="h.r0f4uyudpoar"></span><h2 id="1.1"><strong>1.1. Kinek és mire hasznos?</strong></h2>
 <p>A kezdő érdeklődők egy egyszerű kereső- és felismerőfelületet használhatnak és gyűjthetik egy helyen a túrákon szerzett gombákat, míg a tapasztaltabb természetjárók akár a lexikonból is szerezhetnek számukra hasznos információkat. Az alkalmazás célja az ismeretszerzés és az élmények rendszerezése, nem pedig a fogyasztásra való alkalmasság tanúsítása.</p>
 <span id="h.s9lj90rp4led"></span><h2 id="1.2"><strong>1.2. Szükséges eszközök és engedélyek</strong></h2>
-<p>Az alkalmazás Android telefonon fut. Fényképezéshez kamerára és annak engedélyezésére, képfelismeréshez és a friss lexikonadatokhoz internetkapcsolatra van szükség. Internet hiányában a fényképek helyben elmenthetők, az online felismerés pedig később indítható el.</p>
+<p>Az alkalmazás Android telefonon fut. Fényképezéshez kamerára és annak engedélyezésére, képfelismeréshez és a friss lexikonadatokhoz internetkapcsolatra van szükség. Ha a verziódban elérhető az offline fényképmentés, internet nélkül is elmentheted a képet későbbi felismerésre.</p>
 <p><strong>FONTOS: Egyetlen képalapú találat sem igazolja, hogy a gomba ehető. Vadon gyűjtött gombát fogyasztás előtt képzett gombaszakellenőrrel kell megvizsgáltatni.</strong></p>
 <span id="h.7m5nxcd2b9qd"></span><h1 id="2"><strong>2. Telepítés, kezdőképernyő</strong></h1>
 <p>Indítás után a főoldalon a „Milyen gombát láttál ma?” <em>(1.ábra)</em> kártya irányítja a felhasználót a felismeréshez. A képernyő alsó navigációján a Főoldal, Lexikon és Napló lapok választhatók.</p>
 <p>A főoldali felismerés gombra kattintva az „Ismeretlen gomba?” képernyő jelenik meg<em> (2. ábra)</em>. Itt a felhasználó útmutatást kap a pontosabb azonosításhoz, majd közvetlenül készíthet új fényképet vagy választhat egy meglévő képet a galériájából. </p>
-<figure class="manual-figure"><div class="manual-screenshots">
-<img src="assets/felhasznaloi-fooldal.png" alt="A GombApp főoldala" loading="lazy">
-<img src="assets/felhasznaloi-felismeres-inditasa.png" alt="A képfelismerés indítóképernyője" loading="lazy">
-</div>
-<figcaption><em>1–2. ábra. A GombApp főoldala és a képfelismerés indítóképernyője (Figma-terv).</em></figcaption>
-</figure>
+<p><img src="assets/felhasznaloi-dokumentacio-doc-5.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 194px; vertical-align: top;">  <img src="assets/felhasznaloi-dokumentacio-doc-4.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 193px; vertical-align: top;"></p>
+<p><em>1–2. ábra. A GombApp főoldala és a képfelismerés indítóképernyője</em></p>
 <span id="h.1qyzfe1h8lwk"></span><h1 id="3"><strong>3. Gombafelismerés és a fajadatlap használata</strong></h1>
 <span id="h.7u56bknmmuti"></span><h2 id="3.1"><strong>3.1. Hogyan használd a képfelismerőt</strong></h2>
-<ol>
-<li> A főoldalon válaszd a „Felismerés” lehetőséget.<em> (1. ábra)</em></li>
-<li> A „Fénykép készítése” gombbal nyisd meg a kamerát, vagy a „Kép kiválasztása a galériából” lehetőséggel adj meg meglévő fényképet.<em> (2. ábra)</em></li>
-<li> Éles, jól megvilágított képet készíts a gombáról; ha lehetséges, mutasd meg a kalapot, a tönköt és a termőréteget is.</li>
-<li> Ellenőrizd a kiválasztott fotót; az online elemzéshez a képfeldolgozás jóváhagyása és internetelérés szükséges.</li>
-<li> Várd meg a lehetséges fajok listáját.<em> (3. ábra)</em></li>
-<li> Vidd el a gombát hivatalos gombaszakellenőrhöz megvizsgáltatni! </li>
-</ol>
+<ol><li> A főoldalon válaszd a „Felismerés” lehetőséget.<em> (1. ábra)</em></li><li> A „Fénykép készítése” gombbal nyisd meg a kamerát, vagy a „Kép kiválasztása a galériából” lehetőséggel adj meg meglévő fényképet.<em> (2. ábra)</em></li><li> Éles, jól megvilágított képet készíts a gombáról; ha lehetséges, mutasd meg a kalapot, a tönköt és a termőréteget is.</li><li> Ellenőrizd a kiválasztott fotót; az online elemzéshez a képfeldolgozás jóváhagyása és internetelérés szükséges.</li><li> Várd meg a lehetséges fajok listáját.<em> (3. ábra)</em></li><li> Vidd el a gombát hivatalos gombaszakellenőrhöz megvizsgáltatni! </li></ol>
 <span id="h.bq87y3zdcn44"></span><h2 id="3.2"><strong>3.2. Az eredmények értelmezése</strong></h2>
 <p>A „Lehetséges találatok” <em>(3.ábra)</em> képernyő fajjelölteket mutat. Ha több faj is szóba jöhet, a rendszer listát ad, és nem tekinti automatikusan biztosnak az első eredményt. A találat kiválasztásával megnyitható a faj adatlapja. A képernyőn látható fajnév és kép szemléltető adat, nem bizonyított terepi azonosítás.</p>
 <span id="h.n0yb32ae4sut"></span><h2 id="3.3"><strong>3.3. Fajadatlap</strong></h2>
 <p>Az adatlap <em>(4.ábra)</em> a faj magyar és tudományos nevét, a rendelkezésre álló külső jegyeket, élőhelyi és egyéb leíró információkat, valamint a veszélyes hasonmásokra vonatkozó figyelmeztetéseket gyűjti össze. Az adatlapról a találat a naplóhoz kapcsolható.</p>
-<figure class="manual-figure"><div class="manual-screenshots">
-<img src="assets/felhasznaloi-talalatok.png" alt="Lehetséges felismerési találatok" loading="lazy">
-<img src="assets/felhasznaloi-fajadatlap.png" alt="Gombafaj részletes adatlapja" loading="lazy">
-</div>
-<figcaption><em>3–4. ábra. Lehetséges felismerési eredmény és részletes gombafaj-adatlap (Figma-terv).</em></figcaption>
-</figure>
+<p><img src="assets/felhasznaloi-dokumentacio-doc-1.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 191px; vertical-align: top;"><img src="assets/felhasznaloi-dokumentacio-doc-6.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 191px; vertical-align: top;"></p>
+<p><em>3.1–3.2. ábra. Lehetséges felismerési eredmény és részletes gombafaj-adatlap</em></p>
 <span id="h.oaw519t0cszp"></span><h1 id="4"><strong>4. Lexikon </strong><strong></strong></h1>
-<p>A „Lexikon” <em>(5 ábra) </em>lapon a keresőmezőbe magyar és a tudományos fajnevet lehet írni. A szűrőgombokkal (Mind, Erdők, Évszakok) emellett hely és idő (élőhely és évszak) szerint is szűrhetők a fajok. A találati listában az egyes fajokra koppintva ugyanaz a részletes fajadatlap nyílik meg, mint felismerés után. Nincs találat esetén a keresést és a szűrést módosítani lehet; a hiányzó biztonsági besorolás nem jelenti azt, hogy a gomba ehető. </p>
-<figure class="manual-figure"><div class="manual-screenshots">
-<img src="assets/felhasznaloi-lexikon.png" alt="Gombalexikon" loading="lazy">
-</div>
-<figcaption><em>5. ábra. Gombalexikon (Figma-terv).</em></figcaption>
-</figure>
-<span id="h.8kxvhvrp3u5"></span><h1 id="5"><strong>5. Gyűjteménynapló</strong></h1>
-<p>A felhasználó a saját megfigyeléseit és találatait a „Napló” (6.ábra) lapon keresztül rögzítheti és kezelheti. A mentés során megadható a fénykép, a megfigyelés dátuma, a fajjelölt és a személyes megjegyzés. Az új bejegyzések megjelennek a naplólistában, ahol később szabadon megtekinthetők vagy törölhetők.</p>
-<figure class="manual-figure"><div class="manual-screenshots">
-<img src="assets/felhasznaloi-naplo.png" alt="Személyes gyűjteménynapló" loading="lazy">
-</div>
-<figcaption><em>6. ábra. Gyűjteménynaplóm (Figma-terv).</em></figcaption>
-</figure>
-<span id="h.48b4xi9de8n7"></span><h1 id="6"><strong>6. Kedvencek és offline fényképmentés</strong></h1>
-<span id="h.dlxue7b4jm82"></span><h2 id="6.1"><strong>6.1. Kedvenc fajok</strong></h2>
-<p>A fajadatlapról az érdekes fajokat kedvencként lehet megjelölni. A kedvencek külön nézetben visszakereshetők, és a jelölés eltávolítható. Ugyanaz a faj csak egyszer szerepeljen a listában. A kedvenc státusz nem igazolja a faj fogyaszthatóságát.</p>
-<span id="h.f0sgvrdqw8wy"></span><h2 id="6.2"><strong>6.2. Internet nélküli használat</strong></h2>
-<p>Gyenge térerőben a felhasználó fényképet menthet későbbi feldolgozásra. A függőben lévő képek elkülönítve jelennek meg. A hálózat helyreállásakor a feltöltés és az online azonosítás csak a felhasználó megerősítése után indul. </p>
-<figure class="manual-figure"><div class="manual-screenshots">
-<img src="assets/felhasznaloi-kedvencek-offline.png" alt="Kedvencek és későbbi feldolgozásra váró fénykép" loading="lazy">
-</div>
-<figcaption><em>9. ábra. Kedvencek és későbbi feldolgozásra váró fénykép (Figma-terv).</em></figcaption>
-</figure>
-<span id="h.5kpi808kwmqf"></span><h1 id="7"><strong>7. Biztonság, adatvédelem és hibaelhárítás</strong></h1>
-<span id="h.es6joaqvzj8o"></span><h2 id="7.1"><strong>7.1. Biztonságos gombászás</strong></h2>
-<p>A mesterséges intelligenciával vagy külső szolgáltatással előállított azonosítási javaslat tévedhet. Az alkalmazás soha nem helyettesíti a gombaszakellenőrt. A bizonytalan vagy mérgezőnek gyanított példányokat ne fogyaszd el.</p>
-<span id="h.uvnp0c47hy8l"></span><h2 id="7.2"><strong>7.2. A személyes adatok kezelése</strong></h2>
+<p>A „Lexikon” <em>(5 ábra) </em>lapon a keresőmezőbe tudományos fajnevet, illetve ha elérhető, magyar fajnevet is írhatsz. Ha a találatokhoz elérhetők élőhely- vagy évszakadatok, ezek alapján szűkítheted a listát. A találati listában az egyes fajokra koppintva ugyanaz a részletes fajadatlap nyílik meg, mint felismerés után. Nincs találat esetén a keresést és a szűrést módosítani lehet; a hiányzó biztonsági besorolás nem jelenti azt, hogy a gomba ehető. </p>
+<p><img src="assets/felhasznaloi-dokumentacio-doc-2.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 206px; vertical-align: top;"></p>
+<p><em>4. ábra. Gombalexikon</em></p>
+<span id="h.48b4xi9de8n7"></span><h1 id="5"><strong>5. Kedvencek és offline fényképmentés</strong></h1>
+<span id="h.dlxue7b4jm82"></span><h2 id="5.1"><strong>5.1. Kedvenc fajok</strong></h2>
+<p>Ha a verziódban elérhető a Kedvencek funkció, a fajadatlapról megjelölheted az érdekes fajokat. A kedvencek külön nézetben visszakereshetők, és a jelölés eltávolítható. Ugyanaz a faj csak egyszer szerepeljen a listában. A kedvenc státusz nem igazolja a faj fogyaszthatóságát.</p>
+<p><img src="assets/felhasznaloi-dokumentacio-doc-3.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 227px; vertical-align: top;"></p>
+<p><em>5. ábra. Kedvencek</em></p>
+<span id="h.5kpi808kwmqf"></span><h1 id="6"><strong>6</strong><strong>. Biztonság, adatvédelem és hibaelhárítás</strong></h1>
+<span id="h.uvnp0c47hy8l"></span><h2 id="6.1"><strong>6.1. A személyes adatok kezelése</strong><strong></strong></h2>
 <p>A külső képfeldolgozáshoz szükséges adatküldést a felhasználónak jóvá kell hagynia. A végleges kiadás előtt külön adatkezelési tájékoztatóban kell rögzíteni az adatkezelés pontos körét.</p>
-<span id="h.6r0n3hp4icb"></span><h2 id="7.3"><strong>7.3. Gyakori problémák és megoldások</strong></h2>
-<ul>
-<li><strong>Nem nyílik meg a kamera:</strong> ellenőrizd az Android alkalmazásengedélyeit, vagy próbáld a galériából történő képkiválasztást.</li>
-<li><strong>Nem érkezik felismerési eredmény:</strong> hiba esetén az internetkapcsolat hiánya, a külső szolgáltatás válaszadásának elmaradása vagy a fotó feldolgozhatatlansága állhat a háttérben. Ellenőrizd a hálózatot, készíts részletesebb fotót, vagy mentsd el a képet offline későbbre. A sikertelen feldolgozás természetesen nem válhat észrevétlenül sikeres azonosítássá.</li>
-<li><strong>Nem jelenik meg egy faj:</strong> módosítsd a keresőkifejezést; esetleg előfordulhat, hogy az adott rekordhoz még nincs elérhető adat.<strong></strong></li>
-</ul>
+<span id="h.6r0n3hp4icb"></span><h2 id="6.2"><strong>6.2. Gyakori problémák és megoldások</strong></h2>
+<ul><li><strong>Nem nyílik meg a kamera:</strong> ellenőrizd az Android alkalmazásengedélyeit, vagy próbáld a galériából történő képkiválasztást.</li><li><strong>Nem érkezik felismerési eredmény:</strong> hiba esetén az internetkapcsolat hiánya, a külső szolgáltatás válaszadásának elmaradása vagy a fotó feldolgozhatatlansága állhat a háttérben. Ellenőrizd a hálózatot, készíts részletesebb fotót, vagy mentsd el a képet offline későbbre. </li><li><strong>Nem jelenik meg egy faj:</strong> módosítsd a keresőkifejezést; esetleg előfordulhat, hogy az adott rekordhoz még nincs elérhető adat.<strong></strong></li></ul>
 </main>
 </body>
 </html>
