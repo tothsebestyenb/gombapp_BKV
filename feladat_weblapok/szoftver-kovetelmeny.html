@@ -1,518 +1,338 @@
 <!DOCTYPE html>
-<html lang="hu">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Szoftverkövetelmény-specifikáció</title>
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-      }
-      h1 {
-        margin: 30px 20px ;
-      }
-      h2 {
-        margin: 20px 30px ;
-      }
-      h3 {
-        margin: 10px 40px;
-      }
-      p {
-        margin: 10px 40px;
-      }
-      table {
-        margin: 10px 40px;
-      }
-      ol {
-        margin: 5px 10px;
-      }
-      ul {
-        margin: 5px 10px;
-      }
-      li {
-        margin: 5px 10px;
-      }
-      .under_dev {
-        color: gray;
-      }
-      h4 { margin: 10px 40px; }
-      img { display: block; max-width: 100%; height: auto; }
-      li p { margin: 0; }
-      h1, h2, h3 { overflow-wrap: anywhere; }
-      .source-note { overflow-wrap: anywhere; }
-      .cover-title { overflow-wrap: anywhere; }
-      @media (max-width: 640px) {
-        p, table { margin-left: 16px; margin-right: 16px; }
-        h1 { margin-left: 16px; margin-right: 16px; }
-        h2, h3, h4 { margin-left: 20px; margin-right: 16px; }
-        table { width: calc(100% - 32px); table-layout: fixed; overflow-wrap: anywhere; }
-        td p { margin: 0; }
-      }
-
-      h4 { margin: 10px 40px; }
-      .table-scroll { overflow-x: auto; }
-      img { max-width: 100%; height: auto; }
-      figure { margin: 20px 40px; }
-      figcaption { margin-top: 10px; }
-      td p, th p, li p { margin: 0; }
-      main p, main li { overflow-wrap: anywhere; }
-      @media (max-width: 640px) { figure { margin: 16px; } }
-    </style>
-    <link rel="stylesheet" href="../navigation.css">
-</head>
-  <body>
-<nav class="site-nav" aria-label="Fő navigáció">
-  <div class="site-nav__inner">
-    <a class="site-nav__brand" href="../index.html">GombApp · BKV</a>
-    <div class="site-nav__links">
-      <a href="../index.html">Feladatok</a>
-      <a href="projektterv.html">Projektterv</a>
-      <a href="vizio.html">Vízió</a>
-      <a href="szoftver-kovetelmeny.html" aria-current="page">Követelményspecifikáció</a>
-      <a href="felhasznaloi-dokumentacio.html">Felhasználói dokumentáció</a>
-      <a href="analizis-modell.html">Analízis modell</a>
-    </div>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Követelményspecifikáció – GombApp</title><link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../documents.css"></head><body><nav class="site-nav" aria-label="Fő navigáció"><div class="site-nav__inner"><a class="site-nav__brand" href="../index.html">GombApp · BKV</a><div class="site-nav__links"><a href="../index.html">Feladatok</a><a href="projektterv.html">Projektterv</a><a href="vizio.html">Vízió</a><a href="szoftver-kovetelmeny.html" aria-current="page">Követelményspecifikáció</a><a href="felhasznaloi-dokumentacio.html">Felhasználói dokumentáció</a><a href="analizis-modell.html">Analízis modell</a><a href="rendszertervezes.html">Rendszertervezés</a></div></div></nav><main class="documentation"><header class="document-header document-cover">
+  <div class="document-cover__metadata">
+    <p><span>Csoport neve:</span> Boldog Kicsi Vendégmunkások (BKV)</p>
+    <p><span>Feladat sorszáma:</span> H3</p>
+    <p><span>Feladat címe:</span> Szoftverkövetelmény-specifikáció</p>
   </div>
-</nav>
-
-
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="left" lang="hu-HU"><font style="font-size: 22pt;" size="6">Csoport
-neve: Boldog Kicsi Vendégmunkások (BKV)</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><font style="font-size: 22pt;" size="6">Feladat
-sorszáma: H3</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><font style="font-size: 22pt;" size="6">Feladat
-címe: Szoftverkövetelmény-specifikáció</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font style="font-size: 26pt;" size="6"><b><span class="cover-title">SZOFTVERKÖVETELMÉNY-SPECIFIKÁCIÓ</span></b></font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font size="4">Gyakorlatvezető::</font></p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font style="font-size: 22pt;" size="6">Sátán Ádám</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="left" lang="hu-HU"><font style="font-size: 16pt;" size="4">Csoport
-tagok:</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><br>
-
-</p>
-
-<table border="1" cellpadding="4" cellspacing="3" width="90%">
-
-	<colgroup><col width="118">
-	<col width="75">
-	<col width="264">
-	</colgroup><tbody >
-    <tr valign="top">
-
-		<td width="118">
-
-      <p align="left" lang="hu-HU"><font size="3">Biliczki Bence</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">EY25VM</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">bence.biliczki@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top">
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Jancsurák Napsugár</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">DBANML</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">napsugar.jancsurak@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top">
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Boda Noémi</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">HLNWIU</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">noemi.boda@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top" >
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Gaál Botond</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">COP0ZM</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">botond.gaal@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top" >
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Tóth Sebestyén Bence</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">EEBYCX</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">sebestyen.bence.toth@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-  </tbody>
-</table>
-
-<p style="margin-bottom: 0cm;" align="left"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="right" lang="hu-HU"><font size="4">2026. 10. 27.</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-
-
-
-
-    <hr>
-<h2>Verziótörténet</h2>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Dátum</strong></p>
-</th><th scope="col"><p><strong>Verzió</strong></p>
-</th><th scope="col"><p><strong>Módosítás</strong></p>
-</th><th scope="col"><p><strong>Szerző</strong></p>
-</th></tr>
-<tr><td></td><td></td><td></td><td></td></tr>
-</tbody></table></div>
-<hr>
+  <h1 class="document-cover__title">SZOFTVERKÖVETELMÉNY-SPECIFIKÁCIÓ</h1>
+  <div class="document-cover__supervisor">
+    <p>Gyakorlatvezető:</p>
+    <p class="document-cover__supervisor-name">Sátán Ádám</p>
+  </div>
+  <p class="document-cover__members-label">Csoport tagok:</p>
+  <div class="table-scroll document-cover__members" tabindex="0" role="region" aria-label="Csoporttagok">
+    <table>
+      <caption class="visually-hidden">A BKV csoport tagjai és elérhetőségeik</caption>
+      <thead class="visually-hidden"><tr><th scope="col">Név</th><th scope="col">Neptun-kód</th><th scope="col">E-mail-cím</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Biliczki Bence</th><td>EY25VM</td><td><a href="mailto:bence.biliczki@student.uni-miskolc.hu">bence.biliczki@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Jancsurák Napsugár</th><td>DBANML</td><td><a href="mailto:napsugar.jancsurak@student.uni-miskolc.hu">napsugar.jancsurak@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Boda Noémi</th><td>HLNWIU</td><td><a href="mailto:noemi.boda@student.uni-miskolc.hu">noemi.boda@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Gaál Botond</th><td>COP0ZM</td><td><a href="mailto:botond.gaal@student.uni-miskolc.hu">botond.gaal@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Tóth Sebestyén Bence</th><td>EEBYCX</td><td><a href="mailto:sebestyen.bence.toth@student.uni-miskolc.hu">sebestyen.bence.toth@student.uni-miskolc.hu</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</header><nav class="document-toc" aria-label="Tartalomjegyzék">
 <h2>Tartalomjegyzék</h2>
-<nav aria-label="Tartalomjegyzék"><ul>
-<li style="margin-left: 0px"><a href="#1">1. Bevezetés</a></li>
-<li style="margin-left: 0px"><a href="#2">2. Áttekintés</a></li>
-<li style="margin-left: 0px"><a href="#3">3. A rendszer funkciói</a></li>
-<li style="margin-left: 20px"><a href="#3.1">3.1. Rendszerhatár, szereplők és use case áttekintés</a></li>
-<li style="margin-left: 20px"><a href="#3.2">3.2. UC-01 – Képalapú gombafelismerés</a></li>
-<li style="margin-left: 20px"><a href="#3.3">3.3. UC-02 – Gombafaj részletes adatlapjának megtekintése</a></li>
-<li style="margin-left: 20px"><a href="#3.4">3.4. UC-03 – Gombalexikon böngészése és keresés</a></li>
-<li style="margin-left: 20px"><a href="#3.6">3.6. UC-05 – Kedvenc gombafajok kezelése</a></li>
-<li style="margin-left: 20px"><a href="#3.9">3.9. Use case kapcsolatok, prioritások és nyitott függőségek</a></li>
-<li style="margin-left: 0px"><a href="#4">4. Használhatóság</a></li>
-<li style="margin-left: 20px"><a href="#4.1">4.1. Feladatvégrehajtási idő összehasonlítása</a></li>
-<li style="margin-left: 20px"><a href="#4.2">4.2. Betanulási idő</a></li>
-<li style="margin-left: 20px"><a href="#4.3">4.3. A gyors betanulást segítő rendszertulajdonságok</a></li>
-<li style="margin-left: 20px"><a href="#4.4">4.4. Hasonlóság a felhasználók által korábban használt alkalmazásokkal</a></li>
-<li style="margin-left: 20px"><a href="#4.5">4.5. Összhang a terepi munka során párhuzamosan használt alkalmazásokkal</a></li>
-<li style="margin-left: 0px"><a href="#5">5. Megbízhatóság</a></li>
-<li style="margin-left: 20px"><a href="#5.1">5.1. Rendelkezésre állás</a></li>
-<li style="margin-left: 20px"><a href="#5.2">5.2. MTBF – A hibák között eltelt átlagos idő</a></li>
-<li style="margin-left: 20px"><a href="#5.3">5.3. MTTR – A hibák kijavításához szükséges átlagos idő</a></li>
-<li style="margin-left: 20px"><a href="#5.4">5.4. A rendszer eredményeinek pontossága</a></li>
-<li style="margin-left: 0px"><a href="#6">6. Teljesítmény</a></li>
-<li style="margin-left: 20px"><a href="#6.1">6.1. Válaszidők</a></li>
-<li style="margin-left: 20px"><a href="#6.2">6.2. Áteresztőképesség (Throughput)</a></li>
-<li style="margin-left: 20px"><a href="#6.3">6.3. Kapacitás</a></li>
-<li style="margin-left: 20px"><a href="#6.4">6.4. Korlátozott használhatóság idején elvárható mutatók</a></li>
-<li style="margin-left: 20px"><a href="#6.5">6.5. Erőforrásigények</a></li>
-<li style="margin-left: 0px"><a href="#7">7. Támogatottság</a></li>
-<li style="margin-left: 20px"><a href="#7.1">7.1. Kódolási szabályok és elnevezések</a></li>
-<li style="margin-left: 20px"><a href="#7.2">7.2. Karbantartói és üzemeltetői funkciók</a></li>
-<li style="margin-left: 20px"><a href="#7.3">7.3. Rendszernaplózás</a></li>
-<li style="margin-left: 20px"><a href="#7.4">7.4. A karbantartást segítő eszközök</a></li>
-<li style="margin-left: 0px"><a href="#8">8. Tervezési korlátozások</a></li>
-<li style="margin-left: 20px"><a href="#8.1">8.1. A rendszer felépítésére vonatkozó előírások</a></li>
-<li style="margin-left: 20px"><a href="#8.2">8.2. Programozási nyelvek</a></li>
-<li style="margin-left: 20px"><a href="#8.3">8.3. Fejlesztőeszközök és munkakörnyezetek</a></li>
-<li style="margin-left: 20px"><a href="#8.4">8.4. Újrafelhasználható elemek és külső szolgáltatások (API)</a></li>
-<li style="margin-left: 20px"><a href="#8.5">8.5. Fejlesztési módszertan</a></li>
-<li style="margin-left: 0px"><a href="#9">9. On-line dokumentáció és Help rendszer</a></li>
-</ul></nav>
-<main id="document-content">
-<span id="h.vr8xkwdugy25"></span><h1 id="1">1. Bevezetés</h1>
+<ul>
+<li><a href="#h.vr8xkwdugy25">1. Bevezetés</a></li>
+<li><a href="#h.uzse89azh3ev">2. Áttekintés</a></li>
+<li><a href="#h.4eeykgv65tc9">3. A rendszer funkciói</a><ul>
+<li><a href="#h.r5ecnpsjdhyj">3.1. Rendszerhatár, szereplők és use case áttekintés</a></li>
+<li><a href="#h.krpvzh9vgj0y">3.2. UC-01 – Képalapú gombafelismerés</a></li>
+<li><a href="#h.y1qhjmwv27tb">3.3. UC-02 – Gombafaj részletes adatlapjának megtekintése</a></li>
+<li><a href="#h.qjl92clppkrv">3.4. UC-03 – Gombalexikon böngészése és keresés</a></li>
+<li><a href="#h.p8rt0f9tgart">3.6. UC-05 – Kedvenc gombafajok kezelése</a></li>
+<li><a href="#h.uo5vlcs71bi">3.9. Use case kapcsolatok, prioritások és nyitott függőségek</a></li>
+</ul></li>
+<li><a href="#h.o3azen6mb0gc">4. Használhatóság</a><ul>
+<li><a href="#h.90ywzf42v4k9">4.1. Feladatvégrehajtási idő összehasonlítása</a></li>
+<li><a href="#h.hsv9vfu2rwok">4.2. Betanulási idő</a></li>
+<li><a href="#h.t6ljaoukvoc">4.3. A gyors betanulást segítő rendszertulajdonságok</a></li>
+<li><a href="#h.7qtlp73745d">4.4. Hasonlóság a felhasználók által korábban használt alkalmazásokkal</a></li>
+<li><a href="#h.dcucdgfqdwy9">4.5. Összhang a terepi munka során párhuzamosan használt alkalmazásokkal</a></li>
+</ul></li>
+<li><a href="#h.33s08kt8ezf1">5. Megbízhatóság</a><ul>
+<li><a href="#h.91yc12oe3f03">5.1. Rendelkezésre állás</a></li>
+<li><a href="#h.l6ai4a2bz56i">5.2. MTBF – A hibák között eltelt átlagos idő</a></li>
+<li><a href="#h.53mm0h3tfc9e">5.3. MTTR – A hibák kijavításához szükséges átlagos idő</a></li>
+<li><a href="#h.lw1nslvkt3m4">5.4. A rendszer eredményeinek pontossága</a></li>
+</ul></li>
+<li><a href="#h.x1qb3a9h65o1">6. Teljesítmény</a><ul>
+<li><a href="#h.s2ja8gz3jn9f">6.1. Válaszidők</a></li>
+<li><a href="#h.t315ulq7d45m">6.2. Áteresztőképesség (Throughput)</a></li>
+<li><a href="#h.59hiudd7agm">6.3. Kapacitás</a></li>
+<li><a href="#h.o3lkrd99f4rh">6.4. Korlátozott használhatóság idején elvárható mutatók</a></li>
+<li><a href="#h.dc396np6ppvw">6.5. Erőforrásigények</a></li>
+</ul></li>
+<li><a href="#h.l84ajxh4sqrh">7. Támogatottság</a><ul>
+<li><a href="#h.1nitai4eiemp">7.1. Kódolási szabályok és elnevezések</a></li>
+<li><a href="#h.ix81074mvw41">7.2. Karbantartói és üzemeltetői funkciók</a></li>
+<li><a href="#h.9ay81l2szozb">7.3. Rendszernaplózás</a></li>
+<li><a href="#h.pw1z8h7cxbvw">7.4. A karbantartást segítő eszközök</a></li>
+</ul></li>
+<li><a href="#h.gilxf28edybd">8. Tervezési korlátozások</a><ul>
+<li><a href="#h.5rwksmp9uoqk">8.1. A rendszer felépítésére vonatkozó előírások</a></li>
+<li><a href="#h.u55bh4ogucgz">8.2. Programozási nyelvek</a></li>
+<li><a href="#h.feq5sbs2nenj">8.3. Fejlesztőeszközök és munkakörnyezetek</a></li>
+<li><a href="#h.lac9v2kfcypp">8.4. Újrafelhasználható elemek és külső szolgáltatások (API)</a></li>
+<li><a href="#h.1jbtzrx6yjcp">8.5. Fejlesztési módszertan</a></li>
+</ul></li>
+<li><a href="#h.nrt6mafvvgr9">9. On-line dokumentáció és Help rendszer</a></li>
+<li><a href="#h.7i8rkjgt8j56">10. Felhasznált kész komponensek</a></li>
+<li><a href="#h.i6x2k7yust33">11. Interfészek</a><ul>
+<li><a href="#h.fv3mhei8e7w4">11.1. Felhasználói interfészek</a></li>
+<li><a href="#h.216zyp2h2cma">11.2. Hardware interfészek</a></li>
+<li><a href="#h.rqmehzm38u40">11.3. Software interfészek</a></li>
+<li><a href="#h.vp4szc286y9b">11.4. Kommunikációs interfészek</a></li>
+</ul></li>
+<li><a href="#h.r87h4c68mczh">12. Alkalmazott szabványok</a><ul>
+<li><a href="#h.q8bshmcfhzdv">12.1. Kötelezően alkalmazandó szabványok</a></li>
+<li><a href="#h.zbaoddik9q9b">12.2. Választás alapján alkalmazott szabványok</a></li>
+</ul></li>
+</ul>
+</nav><article id="document-content"><span id="1"></span><h2 id="h.vr8xkwdugy25">1. Bevezetés</h2>
 <p>Ez a szoftverkövetelmény-specifikáció a GombAPP Android-alkalmazás fejlesztésének alapdokumentuma, amely pontosan rögzíti a rendszerrel szemben támasztott funkcionális és nem funkcionális követelményeket, biztosítva a fejlesztők, a megrendelő és a tesztelők számára a tiszta, egyértelmű kereteket.</p>
-<ul><li><strong>A termék célja és hatóköre:</strong> A GombAPP fiók nélkül használható Android-alkalmazás. Fő funkciói a fotóalapú online gombafelismerés, a fajadatlapok megjelenítése és a Kedvencek helyi kezelése. A felismerés előzetes fajjelölteket ad. Fogyasztási döntéshez gombaszakellenőri vizsgálat szükséges.</li><li><strong>Célközönség és felhasználói kör:</strong><ul><li><strong>Fejlesztők és tesztelők:</strong> A fejlesztéshez pontos specifikációt nyújt, a tesztelők pedig ez alapján dolgozzák ki a teszteseteket és az ellenőrzési folyamatokat.</li><li><strong>Projektmenedzserek és megrendelők:</strong> Elsődleges viszonyítási alap a projekt terjedelméhez, a határidők tartásához, valamint az átadás-átvételi elvárások ellenőrzéséhez.</li><li><strong>Alkalmazás-karbantartók: A specifikáció a mobilalkalmazás kiadásához, a külső integrációk követéséhez és a hibák elhárításához ad támpontot.</strong></li></ul>
-</li></ul>
-<span id="h.uzse89azh3ev"></span><h1 id="2">2. Áttekintés</h1>
-<ul><li> <strong>A termék környezete:</strong> Az önálló Android-alkalmazás közvetlenül a Kindwise mushroom.id API-t hívja a képfelismeréshez, az iNaturalist API-t pedig a fajadatok lekéréséhez. A Kedvencek az eszközön tárolódnak.</li><li> <strong>Legfontosabb funkciók:</strong> A felhasználó új fényképet készíthet vagy meglévő képet választhat az eszközről. Jóváhagyás után a Kindwise fajjelölteket ad, az iNaturalist pedig elérhető fajadatokat és forráshivatkozást biztosít. A kedvenc fajok listája internet nélkül is megnyitható.</li><li> <strong>A felhasználók jellemzői:</strong></li></ul>
-<p>o   <strong>Kezdő gombászok:</strong> Alacsonyabb informatikai és szakmai ismerettel rendelkeznek; számukra az egyszerű, gyors, egy kézzel kezelhető felület és az egyértelmű vizuális figyelmeztetések a legfontosabbak.</p>
+<ul><li><strong>A termék célja és hatóköre:</strong> A GombAPP fiók nélkül használható Android-alkalmazás. Fő funkciói a fotóalapú online gombafelismerés, a fajadatlapok megjelenítése és a Kedvencek helyi kezelése. A felismerés előzetes fajjelölteket ad. Fogyasztási döntéshez gombaszakellenőri vizsgálat szükséges.</li>
+<li><strong>Célközönség és felhasználói kör:<br></strong></li>
+<li><strong>Fejlesztők és tesztelők:</strong> A fejlesztéshez pontos specifikációt nyújt, a tesztelők pedig ez alapján dolgozzák ki a teszteseteket és az ellenőrzési folyamatokat.</li>
+<li><strong>Projektmenedzserek és megrendelők:</strong> Elsődleges viszonyítási alap a projekt terjedelméhez, a határidők tartásához, valamint az átadás-átvételi elvárások ellenőrzéséhez.</li>
+<li><strong>Alkalmazás-karbantartók: A specifikáció a mobilalkalmazás kiadásához, a külső integrációk követéséhez és a hibák elhárításához ad támpontot.<br></strong></li>
+</ul><span id="2"></span><h2 id="h.uzse89azh3ev">2. Áttekintés</h2>
+<ul><li> <strong>A termék környezete:</strong> Az önálló Android-alkalmazás közvetlenül a Kindwise mushroom.id API-t hívja a képfelismeréshez, az iNaturalist API-t pedig a fajadatok lekéréséhez. A Kedvencek az eszközön tárolódnak.</li>
+<li> <strong>Legfontosabb funkciók:</strong> A felhasználó új fényképet készíthet vagy meglévő képet választhat az eszközről. Jóváhagyás után a Kindwise fajjelölteket ad, az iNaturalist pedig elérhető fajadatokat és forráshivatkozást biztosít. A kedvenc fajok listája internet nélkül is megnyitható.</li>
+<li> <strong>A felhasználók jellemzői:<br></strong></li>
+</ul><p>o   <strong>Kezdő gombászok:</strong> Alacsonyabb informatikai és szakmai ismerettel rendelkeznek; számukra az egyszerű, gyors, egy kézzel kezelhető felület és az egyértelmű vizuális figyelmeztetések a legfontosabbak.</p>
 <p>o   <strong>Tapasztalt gombászok:</strong> Fajadatlapokat böngésznek, és a gyakran keresett fajokat a Kedvencek listájára menthetik.</p>
 <p>o   <strong>Alkalmazás-karbantartók: Követik a külső API-k változásait és kéréskorlátait, valamint előkészítik a mobilalkalmazás frissítéseit.</strong></p>
-<ul><li> <strong>Korlátozások:</strong> A célplatform Android, a megcélzott minimális verzió Android 8.0. A felismeréshez és a külső fajadatok lekéréséhez internetkapcsolat szükséges. A fotó csak jóváhagyás után kerül a Kindwise-hoz. A kapcsolat helyreállásakor a felhasználó kézzel választhat és küldhet be képet. Az alkalmazás nem állítja sorba és nem tölti fel automatikusan a képeket.</li><li> <strong>Feltételezések és függőségek:</strong> Új fotó készítéséhez működő kamera és kameraengedély szükséges. Meglévő kép a kamera nélkül is kiválasztható. Az online funkciók a Kindwise és az iNaturalist elérhetőségétől és kéréskorlátaitól függenek. Kiadás előtt tisztázni kell a Kindwise API-kulcs kezelését és a várható kreditigényt.</li><li><strong>A követelmények csoportosításának szempontjai:</strong> A követelmények strukturálása a rendszer fő funkcionális moduljai, a nem funkcionális minőségi mutatók (használhatóság, megbízhatóság, teljesítmény), a karbantarthatósági és kódolási elvek, valamint a technikai interfészek és tervezési korlátozások mentén történik.</li></ul>
-<span id="h.4eeykgv65tc9"></span><h1 id="3">3. A rendszer funkciói</h1>
+<ul><li> <strong>Korlátozások:</strong> A célplatform Android, a megcélzott minimális verzió Android 8.0. A felismeréshez és a külső fajadatok lekéréséhez internetkapcsolat szükséges. A fotó csak jóváhagyás után kerül a Kindwise-hoz. A kapcsolat helyreállásakor a felhasználó kézzel választhat és küldhet be képet. Az előnézeten a kép helyben elmenthető későbbre; a beküldés minden alkalommal kézi jóváhagyást igényel. Automatikus feltöltés nincs.</li>
+<li> <strong>Feltételezések és függőségek:</strong> Új fotó készítéséhez működő kamera és kameraengedély szükséges. Meglévő kép a kamera nélkül is kiválasztható. Az online funkciók a Kindwise és az iNaturalist elérhetőségétől és kéréskorlátaitól függenek. Kiadás előtt tisztázni kell a Kindwise API-kulcs kezelését és a várható kreditigényt.</li>
+<li><strong>A követelmények csoportosításának szempontjai:</strong> A követelmények strukturálása a rendszer fő funkcionális moduljai, a nem funkcionális minőségi mutatók (használhatóság, megbízhatóság, teljesítmény), a karbantarthatósági és kódolási elvek, valamint a technikai interfészek és tervezési korlátozások mentén történik.</li>
+</ul><span id="3"></span><h2 id="h.4eeykgv65tc9">3. A rendszer funkciói</h2>
 <p>A fejezet a GombApp funkcionális követelményeit a felhasználók által kezdeményezett műveletek (use case-ek) szerint rögzíti. Minden esetnél megadjuk a szereplőket, az elő- és utófeltételeket, a fő folyamatot, az alternatív és kivételes eseteket, valamint a tesztelhető követelményeket. A funkciók tervezett képességeket jelölnek, nem már implementált szolgáltatásokat.</p>
-<span id="h.r5ecnpsjdhyj"></span><h2 id="3.1">3.1. Rendszerhatár, szereplők és use case áttekintés</h2>
-<p>A rendszerhatáron belül az Android-alkalmazás és a Kedvencek helyi tárolása található. A Kindwise mushroom.id és az iNaturalist külső szolgáltatások, amelyeket az alkalmazás közvetlenül ér el.</p>
-<ul><li><strong>Elsődleges aktor – Felhasználó</strong>: a mobilalkalmazást használó hobbi gombász vagy természetjáró. Fotót készít vagy választ, áttekinti a fajjelölteket, keres a lexikonban és kedvenc fajokat ment.</li><li><strong>Másodlagos aktor – Külső azonosító szolgáltatás</strong>: a feltöltött kép alapján lehetséges taxonokat vagy felismerési eredményt szolgáltató külső komponens. A képfelismerést a Kindwise mushroom.id végzi.</li><li><strong>Másodlagos aktor – Lexikonadat-forrás</strong>: az iNaturalist szolgáltatja az elérhető fajadatokat és a fajoldal hivatkozását.</li></ul>
-<p><img src="assets/szoftver-kovetelmeny-doc-1.png" alt="Software követelmény specifikáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 602px; vertical-align: top;"></p>
-<p>1. ábra – A GombApp tervezett use case modellje. Az UC-k jelölése a következő alfejezetek azonosítóival egyezik.</p>
-<span id="h.krpvzh9vgj0y"></span><h2 id="3.2">3.2. UC-01 – Képalapú gombafelismerés</h2>
-<ul><li><strong>Prioritás</strong>: Magas.</li><li><strong>Aktorok</strong>: Felhasználó; külső azonosító szolgáltatás.</li><li><strong>Rövid leírás</strong>: A felhasználó fényképet készít vagy meglévő képet választ, a rendszer pedig lehetséges gombafajokat ajánl fel. Az eredmény nem tekinthető biztos azonosításnak.</li><li><strong>Prekondíciók (előfeltételek)</strong>: A kliens elindult; a kép elérhető; online felismeréshez van hálózat és működő külső szolgáltatás. Kamerás felvételhez szükséges a kameraengedély.</li><li><strong>Postkondíciók (utófeltételek)</strong>: Siker esetén megjelenik a találati lista, a rendelkezésre álló bizonytalansági információ és a kötelező szakértői figyelmeztetés. Sikertelen kérés esetén nem keletkezik igazolt fajazonosítás, a felhasználó erről tájékoztatva van.</li></ul>
-<p><strong>Szokásos működés (Main Flow):</strong></p>
-<ol><li>A felhasználó kiválasztja a „Gomba felismerése” műveletet.</li><li>A kliens fényképet készít, illetve felkínálja egy meglévő fénykép kiválasztását.</li><li>A rendszer megmutatja a képet, és jóváhagyást kér a feldolgozáshoz.</li><li>Az Android-alkalmazás a jóváhagyott fotót közvetlenül a Kindwise mushroom.id API-nak küldi.</li><li>A rendszer feldolgozza a visszaadott fajjelölteket, és megjeleníti a lehetséges találatokat.</li><li>A felhasználó a választott jelölt adatlapját megnyithatja (UC-02).</li></ol>
-<p><strong>Alternatív esetek (Alternate Flows):</strong></p>
-<ul><li>A1. Ha több lehetséges faj érkezik, a rendszer rendezett jelöltlistát mutat, nem választ automatikusan biztos fajazonosságot.</li><li>A2. Ha a kép nem alkalmas felismerésre vagy nincs használható jelölt, a rendszer új fényképet, jobb megvilágítást vagy további nézetet javasol.</li></ul>
-<p><strong>Kivételes esetek (Exception Flows):</strong></p>
-<ul><li>E1. A kameraengedély hiányakor az alkalmazás magyarázatot jelenít meg; a felhasználó visszatérhet és a képfeltöltést választhatja.</li><li>E2. Kapcsolat-, szolgáltatás- vagy időtúllépési hiba esetén a művelet sikertelen állapotba kerül, és a rendszer egyértelmű tájékoztatást ad. A kapcsolat visszatérése után a felhasználó újra kiválaszthat egy képet az eszközéről, és jóváhagyhatja a beküldést. A rendszer nem állít sorba képeket.</li><li>E3. Nem támogatott vagy sérült képfájl esetén a rendszer nem küld értelmezhetetlen adatot a szolgáltatásnak.</li></ul>
-<p><strong>Részletes funkcionális követelmények:</strong></p>
-<ul><li>FR-01.1 A rendszernek lehetővé kell tennie kép készítését vagy kiválasztását, a feldolgozás előtti előnézettel.</li><li>FR-01.2 A rendszer csak felhasználói jóváhagyás után indíthat külső képfeldolgozást.</li><li>FR-01.3 A találatoknál egyértelműen jelezni kell az azonosítás bizonytalanságát; bizalmi érték csak akkor jeleníthető meg, ha azt a szolgáltatás értelmezhetően biztosítja.</li><li>FR-01.4 A felismerési képernyőn kötelező figyelmeztetést kell megjeleníteni arról, hogy fogyasztás előtt szakértői vizsgálat szükséges.</li></ul>
-<p><strong>Ellenőrzési/elfogadási feltétel</strong>: Érvényes képnél a felhasználó találatot vagy értelmezhető „nincs találat” üzenetet kap; hiba esetén nincs hamis pozitív, fogyaszthatóságot igazoló állapot.</p>
-<span id="h.y1qhjmwv27tb"></span><h2 id="3.3">3.3. UC-02 – Gombafaj részletes adatlapjának megtekintése</h2>
-<ul><li><strong>Prioritás</strong>: Magas.</li><li><strong>Aktorok</strong>: Felhasználó; lexikonadat-forrás.</li><li><strong>Rövid leírás</strong>: A felhasználó a felismerés eredményéből vagy a lexikonból megnyitja egy gombafaj információs oldalát.</li><li><strong>Prekondíciók (előfeltételek)</strong>: A fajhoz létezik rekord vagy beazonosítható fajazonosító; a kívánt részletes külső tartalom lekéréséhez hálózati kapcsolat áll rendelkezésre.</li><li><strong>Postkondíciók (utófeltételek)</strong>: Megjelenik a fajlap; a felhasználó megismerheti a jellemzőket és a lehetséges veszélyes hasonmásokat, de nem kap fogyasztási engedélyt.</li></ul>
-<p><strong>Szokásos működés (Main Flow):</strong></p>
-<ol><li>A felhasználó megnyit egy fajjelöltet vagy lexikonbejegyzést.</li><li>Az alkalmazás az iNaturalistból betölti az elérhető fajneveket, a rendszertani adatokat és a fajoldal hivatkozását.</li><li>Megjeleníti az azonosításhoz fontos külső jegyeket és az összetéveszthető fajokra vonatkozó információt, ha van megbízható forrásadat.</li><li>Az alkalmazás ellenőrzött forrás esetén elkülönítve jeleníti meg az ehetőségi vagy toxikológiai információt és a forrását.</li><li>Az adatlapon elérhető marad a kötelező szakértői figyelmeztetés; a felhasználó továbbléphet a kedvencekhez (UC-05).</li></ol>
-<p><strong>Alternatív esetek (Alternate Flows):</strong></p>
-<ul><li>A1. A hiányzó mezők „Nincs adat” jelzéssel szerepelnek, a nem ismert toxikológiai státusz nem minősül ehetőnek.</li><li>A2. Amennyiben több forrás eltérő besorolást ad, a rendszer nem oldja fel automatikusan az ellentmondást fogyaszthatósági ajánlássá.</li></ul>
-<p><strong>Kivételes esetek (Exception Flows):</strong></p>
-<ul><li>E1. Ha a külső adatforrás nem érhető el, az alkalmazás jelzi, hogy az adatlap nem tölthető be, és lehetőséget ad a visszalépésre.</li><li>E2. Ismeretlen vagy érvénytelen fajazonosító esetén hibaüzenetet és visszalépési lehetőséget kell adni.</li></ul>
-<p><strong>Részletes funkcionális követelmények:</strong></p>
-<ul><li>FR-02.1 Minden fajlapnak tartalmaznia kell a faj azonosítóját és a ténylegesen rendelkezésre álló alapinformációkat.</li><li>FR-02.2 A mérgezőségre, fogyaszthatóságra és veszélyes hasonmásokra vonatkozó adatokat elkülönített, jól felismerhető blokkokban kell megjeleníteni.</li><li>FR-02.3 Hiányzó adatok esetén a rendszer nem pótolhatja találgatással a faj- vagy biztonsági jellemzőket.</li></ul>
-<p><strong>Ellenőrzési/elfogadási feltétel</strong>: Hiányos rekord esetén is használható és félreérthetetlen adatlap látható; szakértői ellenőrzést helyettesítő állítás soha nem jelenik meg.</p>
-<span id="h.qjl92clppkrv"></span><h2 id="3.4">3.4. UC-03 – Gombalexikon böngészése és keresés</h2>
-<ul><li><strong>Prioritás</strong>: Magas.</li><li><strong>Aktorok</strong>: Felhasználó; lexikonadat-forrás.</li><li><strong>Rövid leírás</strong>: A felhasználó képfelismerés nélkül is fajokat kereshet a GombApp gombahatározó lexikonjában.</li><li><strong>Prekondíciók (előfeltételek)</strong>: Van internetkapcsolat, és az iNaturalist elérhető.</li><li><strong>Postkondíciók (utófeltételek)</strong>: A keresési feltételeknek megfelelő találatok megjelennek, és bármelyik faj adatlapja megnyitható.</li></ul>
-<p><strong>Szokásos működés (Main Flow):</strong></p>
-<ol><li> A felhasználó megnyitja a „Lexikon” menüpontot.</li><li> A rendszer megjeleníti a rendelkezésre álló gombafajokat vagy az induló keresőfelületet.</li><li> A felhasználó nevet vagy keresőkifejezést ad meg.</li><li> A rendszer a keresési feltétel alapján találatokat listáz, és az elérhető jellemzők szerint szűrést tesz lehetővé.</li><li> A felhasználó kiválaszt egy fajt, a rendszer megnyitja az adatlapját (UC-02).</li></ol>
-<p><strong>Alternatív esetek (Alternate Flows):</strong></p>
-<ul><li>A1. Üres keresés esetén a rendszer az alapértelmezett fajlistát mutatja.</li><li>A2. Nincs egyezés esetén a rendszer egyértelmű „Nincs találat” visszajelzést ad, és felkínálja a keresés módosítását.</li><li>A3. Ahol a forrás engedi, a magyar és tudományos név alapján történő keresés egyaránt támogatott.</li></ul>
-<p><strong>Kivételes esetek (Exception Flows):</strong></p>
-<ul><li>E1. Adatforrás-hiba esetén a rendszer jelzi a korlátozott elérhetőséget, és lehetőséget ad a visszalépésre. A helyben mentett Kedvencek listája továbbra is megnyitható.</li></ul>
-<p><strong>Részletes funkcionális követelmények:</strong></p>
-<ul><li>FR-03.1 A rendszernek biztosítania kell szöveges keresést és a találati lista megnyitását.</li><li>FR-03.2 A listában a faj neve mellett azonosítást segítő képi vagy rövid leíró adat jelenhet meg, amennyiben a forrásban elérhető.</li><li>FR-03.3 A lexikonnak a felhasználó által választott fajlapot ugyanazon az azonosítón keresztül kell megnyitnia, mint a felismerési találatoknál.</li></ul>
-<p><strong>Ellenőrzési/elfogadási feltétel</strong>: Ismert névre a rendszer releváns rekordot mutat; üres és hibás keresés nem eredményez téves fajadatlapot.</p>
-<span id="h.p8rt0f9tgart"></span><h2 id="3.6">3.6. UC-05 – Kedvenc gombafajok kezelése</h2>
-<ul><li><strong>Prioritás</strong>: Alacsony.</li><li><strong>Aktorok</strong>: Felhasználó.</li><li><strong>Rövid leírás</strong>: A felhasználó a gyakran megtekintett vagy számára érdekes gombafajokat külön listába mentheti.</li><li><strong>Prekondíciók (előfeltételek)</strong>: A felhasználó megnyitott egy fajadatlapot vagy a kedvencek nézetét.</li><li><strong>Postkondíciók (utófeltételek)</strong>: A kijelölt faj bekerül a kedvencek közé, illetve eltávolítás esetén kikerül onnan; a faj alapadatai változatlanok maradnak.</li></ul>
-<p><strong>Szokásos működés (Main Flow):</strong></p>
-<ol><li> A felhasználó a fajlapon kiválasztja a „Kedvencekhez adás” műveletet.</li><li> Az alkalmazás a fajazonosítót és a listán megjelenő fajnevet az eszközön menti.</li><li> A felhasználó megnyitja a „Kedvencek” nézetet.</li><li> Az alkalmazás internetkapcsolat nélkül is felsorolja a mentett fajokat. A külső fajadatlap megnyitásához internetkapcsolat szükséges (UC-02).</li></ol>
-<p><strong>Alternatív esetek (Alternate Flows):</strong></p>
-<ul><li>A1. Ha a faj már szerepel a kedvencek között, a rendszer nem hoz létre második, azonos bejegyzést.</li><li>A2. A felhasználó a jelölést visszavonva eltávolíthatja a fajt a listából.</li></ul>
-<p><strong>Kivételes esetek (Exception Flows):</strong></p>
-<ul><li>E1. Sikertelen mentés esetén a felület visszajelzést ad, és nem jelez végleges hozzáadást.</li></ul>
-<p><strong>Részletes funkcionális követelmények:</strong></p>
-<ul><li>FR-07.1 A rendszernek fajazonosító alapján kell kezelnie a kedvenceket.</li><li>FR-07.2 Egyazon faj személyes kedvenclistában legfeljebb egyszer szerepelhet.</li><li>FR-07.3 A kedvencbe mentés nem módosíthatja a faj toxikológiai vagy szakértői státuszát.</li></ul>
-<p><strong>Ellenőrzési/elfogadási feltétel</strong>: A faj hozzáadás után alkalmazás-újraindítást követően is megjelenik a listában, internetkapcsolat nélkül is. Eltávolítható, és legfeljebb egyszer szerepelhet.</p>
-<span id="h.uo5vlcs71bi"></span><h2 id="3.9">3.9. Use case kapcsolatok, prioritások és nyitott függőségek</h2>
+<span id="3.1"></span><h3 id="h.r5ecnpsjdhyj">3.1. Rendszerhatár, szereplők és use case áttekintés</h3>
+<p>A rendszerhatáron belül az Android-alkalmazás, a helyi fotók, azonosítási előzmények, fajsorok és kedvencjelölések tárolása található. A Kindwise mushroom.id és az iNaturalist külső szolgáltatások, amelyeket az alkalmazás közvetlenül ér el.</p>
+<ul><li><strong>Elsődleges aktor – Felhasználó</strong>: a mobilalkalmazást használó hobbi gombász vagy természetjáró. Fotót készít vagy választ, áttekinti a fajjelölteket, keres a lexikonban és kedvenc fajokat ment.</li>
+<li><strong>Másodlagos aktor – Külső azonosító szolgáltatás</strong>: a feltöltött kép alapján lehetséges taxonokat vagy felismerési eredményt szolgáltató külső komponens. A képfelismerést a Kindwise mushroom.id végzi.</li>
+<li><strong>Másodlagos aktor – Lexikonadat-forrás</strong>: az iNaturalist szolgáltatja az elérhető fajadatokat és a fajoldal hivatkozását.</li>
+</ul><p><img src="assets/terv-hasznalati-esetek.svg" alt="Követelményspecifikáció – dokumentumábra" loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p>1. ábra – A GombAPP fő használati eseteinek és adatforrásainak áttekintése.</p>
+<span id="3.2"></span><h3 id="h.krpvzh9vgj0y">3.2. UC-01 – Képalapú gombafelismerés</h3>
+<ul><li><strong>Prioritás</strong>: Magas.</li>
+<li><strong>Aktorok</strong>: Felhasználó; külső azonosító szolgáltatás.</li>
+<li><strong>Rövid leírás</strong>: A felhasználó fényképet készít vagy meglévő képet választ, a rendszer pedig lehetséges gombafajokat ajánl fel. Az eredmény nem tekinthető biztos azonosításnak.</li>
+<li><strong>Prekondíciók (előfeltételek)</strong>: A kliens elindult; a kép elérhető; online felismeréshez van hálózat és működő külső szolgáltatás. Kamerás felvételhez szükséges a kameraengedély.</li>
+<li><strong>Postkondíciók (utófeltételek)</strong>: Siker esetén megjelenik a találati lista, a rendelkezésre álló bizonytalansági információ és a kötelező szakértői figyelmeztetés. Sikertelen kérés esetén nem keletkezik igazolt fajazonosítás, a felhasználó erről tájékoztatva van.</li>
+</ul><p><strong>Szokásos működés (Main Flow):<br></strong></p>
+<ol><li>A felhasználó kiválasztja a „Gomba felismerése” műveletet.</li>
+<li>A kliens fényképet készít, illetve felkínálja egy meglévő fénykép kiválasztását.</li>
+<li>A rendszer előkészíti és megmutatja a képet, majd felkínálja a „Küldés és felismerés”, „Mentés későbbre” és „Elvetés” műveletet. A kép csak külön jóváhagyással kerülhet a Kindwise-hoz.</li>
+<li>Küldéskor a savePhoto tartós fotót ment. Az IdentificationManager ebből Base64 data-URI-t és similarImages=false beállítású IdentificationRequest-et állít elő, majd közvetlenül a Kindwise mushroom.id API-nak küldi. Az S5 képernyőn a kérés megszakítható.</li>
+<li>A rendszer feldolgozza a választ, az eredményt saveIdentification művelettel menti, és legfeljebb öt, valószínűség szerint rendezett jelöltet jelenít meg. A mentés hibája nem rejti el a kapott találati listát.</li>
+<li>A felhasználó a választott jelölt adatlapját megnyithatja (UC-02).</li>
+</ol><p><strong>Alternatív esetek (Alternate Flows):<br></strong></p>
+<ul><li>A1. Ha több lehetséges faj érkezik, a rendszer rendezett jelöltlistát mutat, nem választ automatikusan biztos fajazonosságot.</li>
+<li>A2. Ha a kép nem alkalmas felismerésre vagy nincs használható jelölt, a rendszer új fényképet, jobb megvilágítást vagy további nézetet javasol.</li>
+</ul><p><strong>Kivételes esetek (Exception Flows):<br></strong></p>
+<ul><li>E1. A kameraengedély hiányakor az alkalmazás magyarázatot jelenít meg; a felhasználó visszatérhet és a képfeltöltést választhatja.</li>
+<li>E2. Kapcsolat-, szolgáltatás- vagy időtúllépési hiba esetén a művelet sikertelen állapotba kerül, és a rendszer egyértelmű tájékoztatást ad. A kapcsolat visszatérése után a felhasználó újra kiválaszthat egy képet az eszközéről, és jóváhagyhatja a beküldést. Az előnézetben a kép a „Mentés későbbre” művelettel helyben elmenthető. Későbbi beküldéséhez új jóváhagyás szükséges; automatikus feltöltés nincs.</li>
+<li>E3. Nem támogatott vagy sérült képfájl esetén a rendszer nem küld értelmezhetetlen adatot a szolgáltatásnak.</li>
+</ul><p><strong>Részletes funkcionális követelmények:<br></strong></p>
+<ul><li>FR-01.1 A rendszernek lehetővé kell tennie kép készítését vagy kiválasztását, a feldolgozás előtti előnézettel.</li>
+<li>FR-01.2 A rendszer csak felhasználói jóváhagyás után indíthat külső képfeldolgozást.</li>
+<li>FR-01.3 A találatoknál egyértelműen jelezni kell az azonosítás bizonytalanságát; a szolgáltatás által megadott valószínűség csak kerekítve jelenik meg, legfeljebb öt, csökkenő sorrendű jelöltnél.</li>
+<li>FR-01.4 A felismerési képernyőn kötelező figyelmeztetést kell megjeleníteni arról, hogy fogyasztás előtt szakértői vizsgálat szükséges.</li>
+</ul><p><strong>Ellenőrzési/elfogadási feltétel</strong>: Érvényes képnél a felhasználó találatot vagy értelmezhető „nincs találat” üzenetet kap; hiba esetén nincs hamis pozitív, fogyaszthatóságot igazoló állapot.</p>
+<span id="3.3"></span><h3 id="h.y1qhjmwv27tb">3.3. UC-02 – Gombafaj részletes adatlapjának megtekintése</h3>
+<p><strong>UC-02 – Fajadatlap megtekintése; magas prioritás.</strong> A felhasználó a találati listából, a Lexikonból vagy a Kedvencekből nyitja meg az S7 képernyőt.</p>
+<p>A fajadatlap a találati listából, a Lexikonból és a Kedvencekből is megnyitható. A StorageRepository.getMushroom() a helyi fajsort adja vissza; új találatnál vagy lexikonfajnál az upsertSpecies hozza létre vagy frissíti a sort. A Kindwise-azonosítóhoz a Kindwise fajlekérdezése biztosítja az iNaturalist-azonosítót. A KindwiseHandler.getMushroomDetails() és az INaturalistHandler.getTaxonDetails() a rendelkezésre álló azonosítók szerint tölti be a külső adatokat. A MushroomMapper.toDomain() ezeket Mushroom objektummá alakítja, amely a munkamenet-gyorsítótárba kerül.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Adat</th><th scope="col">Forrás</th></tr></thead><tbody><tr><td>Tudományos név</td><td>Kindwise suggestion.name vagy iNaturalist name</td></tr>
+<tr><td>Megjelenített név</td><td>iNaturalist preferred_common_name magyar területi beállítással, illetve Kindwise common_names</td></tr>
+<tr><td>Ehetőség, leírás, jellemzők</td><td>Kindwise fajlekérdezés; a leíráshoz citation és licenc</td></tr>
+<tr><td>Kép</td><td>iNaturalist default_photo vagy Kindwise image, forrás- és licencadatokkal</td></tr>
+<tr><td>Természetvédelmi besorolás</td><td>iNaturalist, ha elérhető</td></tr></tbody></table></div>
+<p>Egy adatforrás hibája csak a hozzá tartozó blokkot érinti; a hiányzó mező „Nincs adat”, a sikertelen lekérdezés „Nem tölthető be” jelzést kap. Mindkét külső forrás hibájánál hibaüzenet és visszalépés jelenik meg, a helyi név látható marad. Hiányzó ehetőségből vagy védettségi adatból nem következik fogyaszthatóság vagy gyűjthetőség.</p>
+<ul><li>FR-02.1 A helyi fajazonosító és a nevek a külső adatblokkoktól függetlenül elérhetők.</li>
+<li>FR-02.2 A biztonsági blokk, a védettség jelzése és az adatforrások elkülönítve jelennek meg; hiányzó adat nem jelent ehetőséget.</li>
+<li>FR-02.3 A munkamenetben már betöltött Mushroom gyorsítótárból is elérhető. Offline a helyi fajadatok nyílnak meg.</li>
+<li>Elfogadási feltétel: a fajlap mindhárom belépési pontból megnyitható, egy külső adatforrás hibája nem rejti el a másik forrás adatait vagy a helyi nevet.</li></ul>
+<span id="3.4"></span><h3 id="h.qjl92clppkrv">3.4. UC-03 – Gombalexikon böngészése és keresés</h3>
+<p><strong>UC-03 – Lexikon böngészése és keresés; magas prioritás.</strong> Online az iNaturalist fajkeresését használja, gombákra, aktív fajszintű taxonokra szűkítve.</p>
+<ul><li>FR-03.1 Legalább két karakter után, 400 ms várakozással indul keresés; új beírás megszakítja az előző kérést.</li>
+<li>FR-03.2 Üres mezőnél a megfigyelések száma szerint rendezett alaplista jelenik meg. A lista oldalanként, görgetésre töltődik.</li>
+<li>FR-03.3 A magyar nevekhez locale=hu használható. Találat kiválasztásakor az S7 fajadatlap a helyi fajsor létrehozásával vagy frissítésével nyílik meg.</li>
+<li>Nincs találat esetén a keresés módosítható; adatforráshibánál jelzés és visszalépés jelenik meg. A Kedvencek továbbra is elérhetők.</li></ul>
+<span id="3.6"></span><h3 id="h.p8rt0f9tgart">3.6. UC-05 – Kedvenc gombafajok kezelése</h3>
+<p><strong>UC-05 – Kedvencek kezelése.</strong> A Kedvencek az aktuális rendszerterv egyik fő navigációs célpontja.</p>
+<p>A Kedvencek listája fajazonosítót, megjelenített és tudományos nevet használ. Ezek a helyi fajsorhoz kapcsolódnak, és internet nélkül, alkalmazás-újraindítás után is elérhetők. Egy faj legfeljebb egyszer szerepelhet a kedvencek között. A fajadatlap helyi alapadatokkal offline is megnyílik; a külső adatblokkok csak kapcsolat esetén töltődnek.</p>
+<ul><li>FR-07.1 A fajadatlap kapcsolója az AppController.toggleFavourite(shroomId) műveletet indítja; a FavouriteManager hozzáadást vagy eltávolítást végez.</li>
+<li>FR-07.2 Egy fajhoz legfeljebb egy kedvenc tartozhat; az egyediséget az elsődleges kulcs biztosítja.</li>
+<li>FR-07.3 Sikeres mentés után frissül a jelölés; hiba esetén nem vált át, és „A mentés nem sikerült.” üzenet jelenik meg.</li>
+<li>Eltávolításhoz visszavonás tartozik. A kedvenc jelölés nem módosítja a faj ehetőségi vagy természetvédelmi adatait.</li>
+<li>Elfogadási feltétel: újraindítás és hálózati kiesés után a név és a tudományos név látható, és a helyi alapadatokkal a fajadatlap is megnyitható.</li></ul>
+<span id="3.9"></span><h3 id="h.uo5vlcs71bi">3.9. Use case kapcsolatok, prioritások és nyitott függőségek</h3>
 <p><strong>Use case kapcsolatok: Az UC-01 és UC-03 találataiból megnyitható az UC-02 fajadatlap. A fajadatlapról a faj a Kedvencek listájára menthető (UC-05). Ezek navigációs vagy feltételes kapcsolatok.</strong></p>
 <p><strong>Prioritások és kötelező terjedelem: </strong>Magas – UC-01, UC-02 és UC-03. Alacsony – UC-05. </p>
 <p><strong>Átfogó biztonsági és adatvédelmi szabály: </strong>A kötelező biztonsági figyelmeztetéseket és az ismert veszélyek jelzéseit minden felhasználó számára meg kell jeleníteni. A rendszer egyetlen ponton sem minősítheti a kép alapján talált gombát automatikusan bizonyítottan ehetőnek. Az alkalmazás a fotót csak jóváhagyás után küldi a Kindwise-nak. A külső API hibáját egyértelműen jelzi.</p>
 <p><strong>Nyitott technikai függőségek: </strong>A megvalósítás előtt ellenőrizni kell a Kindwise és az iNaturalist használati feltételeit és kéréskorlátait, valamint tisztázni kell a Kindwise API-kulcs kezelését és a szükséges krediteket.</p>
 <p><strong>Kapcsolódó fejezetek</strong>: A használhatósági célértékeket a 4., a rendelkezésre állási és hibakezelési elvárásokat az 5., a teljesítményt a 6., a jogosultságkezelési és technikai korlátokat a 7–8., a külső komponenseket és interfészeket a 10–11. fejezet részletezi.</p>
-<span id="h.o3azen6mb0gc"></span><h1 id="4">4. Használhatóság</h1>
+<span id="4"></span><h2 id="h.o3azen6mb0gc">4. Használhatóság</h2>
 <p>Ebben a fejezetben azokat a használhatósági és felhasználói élményhez kapcsolódó nem-funkcionális követelményeket részletezzük, amelyek biztosítják, hogy az alkalmazás a kezdő természetjáróktól a tapasztalt gombászokig minden célcsoport számára gyorsan megtanulható, hatékony és kényelmesen kezelhető legyen.</p>
-<span id="h.90ywzf42v4k9"></span><h2 id="4.1">4.1. Feladatvégrehajtási idő összehasonlítása</h2>
+<span id="4.1"></span><h3 id="h.90ywzf42v4k9">4.1. Feladatvégrehajtási idő összehasonlítása</h3>
 <p>A használhatósági teszt az előzetes tájékozódás idejét hasonlítja össze nyomtatott határozóval és a GombAPP használatával. Az alábbi idők becslések, amelyeket teszteléssel kell ellenőrizni.</p>
-<p><strong>Hagyományos módszer (Nyomtatott határozókönyvvel):</strong></p>
+<p><strong>Hagyományos módszer (Nyomtatott határozókönyvvel):<br></strong></p>
 <p>Egy ismeretlen gomba azonosítása a morfológiai kulcsok fellapozásával, a határozóbélyegek ellenőrzésével és a lehetséges fajok áttekintésével átlagosan <strong>10–20 percet</strong> vesz igénybe a terepen. Ráadásul az összetéveszthető fajok kiszűrése bizonytalan marad, a lelet pontos helyének manuális feljegyzése pedig külön időt igényel.</p>
-<p><strong>GombApp alkalmazással:</strong></p>
-<ul><li>Fotó készítése vagy kiválasztása és a beküldés jóváhagyása: becslés szerint 5–10 másodperc.</li><li>A felismerés válaszidejét a jóváhagyott fotó beküldésétől a fajjelöltek megjelenéséig kell mérni, különböző hálózati feltételek mellett.</li><li>Fajadatlap megtekintése és a faj mentése a Kedvencekhez: becslés szerint 15–30 másodperc.</li></ul>
-<p>A teljes feladat végrehajtási idejét használhatósági teszttel kell meghatározni.</p>
-<span id="h.hsv9vfu2rwok"></span><h2 id="4.2">4.2. Betanulási idő</h2>
-<ul><li><strong>Kezdő felhasználók:</strong></li></ul>
-<p>A mobilalkalmazás kezelése nem igényel informatikai vagy biológiai előképzettséget. Egy átlagos okostelefon-használó számára a betanulási idő legfeljebb <strong>5–10 perc</strong>. Ezen idő alatt a felhasználó képes önállóan elkészíteni az első gombafotót, elindítani a képalapú fajmeghatározást, és értelmezni a kapott találati listát a biztonsági figyelmeztetésekkel együtt.</p>
-<ul><li><strong>Gyakorlott felhasználók / rendszeres túrázók:</strong></li></ul>
-<p>A digitális alkalmazásokban jártas vagy a korábbi határozókat ismerő felhasználók számára a rendszer azonnal, intuitív módon kezelhető; a betanulási idő <strong>1–2 percre</strong> korlátozódik. A teszt során azt kell ellenőrizni, hogy a felhasználó segítség nélkül megnyitja-e a fajadatlapot és el tudja-e menteni a fajt a Kedvencekhez.</p>
-<span id="h.t6ljaoukvoc"></span><h2 id="4.3">4.3. A gyors betanulást segítő rendszertulajdonságok</h2>
+<p><strong>GombApp alkalmazással:<br></strong></p>
+<ul><li>Fotó készítése vagy kiválasztása és a beküldés jóváhagyása: becslés szerint 5–10 másodperc.</li>
+<li>A felismerés válaszidejét a jóváhagyott fotó beküldésétől a fajjelöltek megjelenéséig kell mérni, különböző hálózati feltételek mellett.</li>
+<li>Fajadatlap megtekintése és a faj mentése a Kedvencekhez: becslés szerint 15–30 másodperc.</li>
+</ul><p>A teljes feladat végrehajtási idejét használhatósági teszttel kell meghatározni.</p>
+<span id="4.2"></span><h3 id="h.hsv9vfu2rwok">4.2. Betanulási idő</h3>
+<ul><li><strong>Kezdő felhasználók:<br></strong></li>
+</ul><p>A mobilalkalmazás kezelése nem igényel informatikai vagy biológiai előképzettséget. Egy átlagos okostelefon-használó számára a betanulási idő legfeljebb <strong>5–10 perc</strong>. Ezen idő alatt a felhasználó képes önállóan elkészíteni az első gombafotót, elindítani a képalapú fajmeghatározást, és értelmezni a kapott találati listát a biztonsági figyelmeztetésekkel együtt.</p>
+<ul><li><strong>Gyakorlott felhasználók / rendszeres túrázók:<br></strong></li>
+</ul><p>A digitális alkalmazásokban jártas vagy a korábbi határozókat ismerő felhasználók számára a rendszer azonnal, intuitív módon kezelhető; a betanulási idő <strong>1–2 percre</strong> korlátozódik. A teszt során azt kell ellenőrizni, hogy a felhasználó segítség nélkül megnyitja-e a fajadatlapot és el tudja-e menteni a fajt a Kedvencekhez.</p>
+<span id="4.3"></span><h3 id="h.t6ljaoukvoc">4.3. A gyors betanulást segítő rendszertulajdonságok</h3>
 <p>A kezdő felhasználók magabiztos eligazodását a felületen az alábbi beépített tulajdonságok támogatják:</p>
-<ul><li><strong>Minimális kattintásszám (One-Tap indítás):</strong> A kamera és a fotózás funkció közvetlenül a főképernyőről, egyetlen érintéssel elérhető.</li><li><strong>Egységes és közérthető nyelvezet:</strong> Kerüljük az absztrakt informatikai szakkifejezéseket és a nehezen megérthető latin taxonómiai leírásokat; a gombák magyar nevei és a köznyelvi morfológiai jellemzők szerepelnek az előtérben.</li><li><strong>Vizuális állapot-visszajelzés és ikonográfia:</strong> A folyamat állapotát, a hibát és a fajjelöltek tájékoztató jellegét szöveg is jelzi. A szín önmagában nem közvetíthet fogyaszthatósági információt.</li></ul>
-<span id="h.7qtlp73745d"></span><h2 id="4.4">4.4. Hasonlóság a felhasználók által korábban használt alkalmazásokkal</h2>
-<ul><li><strong>Konzisztens mobil UX minták:</strong> A GombApp felhasználói felülete szigorúan követi a modern Android operációs rendszereken megszokott elrendezési és tervezési irányelveket.</li><li><strong>Kamerakezelési hasonlóság:</strong> A fotózási felület működése teljes mértékben megegyezik a standard Android kameraalkalmazások logikájával, így a felhasználó számára az alkalmazás kezelése már az első pillanattól ismerős és reflexszerű.</li></ul>
-<span id="h.dcucdgfqdwy9"></span><h2 id="4.5">4.5. Összhang a terepi munka során párhuzamosan használt alkalmazásokkal</h2>
+<ul><li><strong>Felismerés indítása:</strong> A főoldali kártya egy érintéssel az S2 képernyőt nyitja meg, ahol külön választható a kamera vagy a galéria.</li>
+<li><strong>Egységes és közérthető nyelvezet:</strong> Kerüljük az absztrakt informatikai szakkifejezéseket és a nehezen megérthető latin taxonómiai leírásokat; a gombák magyar nevei és a köznyelvi morfológiai jellemzők szerepelnek az előtérben.</li>
+<li><strong>Vizuális állapot-visszajelzés és ikonográfia:</strong> A folyamat állapotát, a hibát és a fajjelöltek tájékoztató jellegét szöveg is jelzi. A szín önmagában nem közvetíthet fogyaszthatósági információt.</li>
+</ul><span id="4.4"></span><h3 id="h.7qtlp73745d">4.4. Hasonlóság a felhasználók által korábban használt alkalmazásokkal</h3>
+<ul><li><strong>Konzisztens mobil UX minták:</strong> A GombApp felhasználói felülete szigorúan követi a modern Android operációs rendszereken megszokott elrendezési és tervezési irányelveket.</li>
+<li><strong>Kamerakezelési hasonlóság:</strong> A fotózási felület működése teljes mértékben megegyezik a standard Android kameraalkalmazások logikájával, így a felhasználó számára az alkalmazás kezelése már az első pillanattól ismerős és reflexszerű.</li>
+</ul><span id="4.5"></span><h3 id="h.dcucdgfqdwy9">4.5. Összhang a terepi munka során párhuzamosan használt alkalmazásokkal</h3>
 <p>A természetjárók és gombászok túrázás közben jellemzően egyéb szabadtéri alkalmazásokat is futtatnak telefonjukon (például túratérképeket, navigációs eszközöket vagy fitneszkövetőket):</p>
-<ul><li><strong>Erőforrás-takarékos háttérműködés:</strong> A GombApp minimális memóriát és processzoridőt használ, és a kamera bezárása után azonnal felszabadítja az erőforrásokat, így a háttérben futó GPS-nyomkövető vagy térképalkalmazás akadozás nélkül képes tovább üzemelni.</li><li><strong>Interakciós harmónia:</strong> Az alkalmazás támogatja az Android szabványos többalkalmazásos feladatváltását (multitasking). A felhasználó másodpercek alatt át tud lépni a túratérképből a GombApp kamerájába, majd az azonosítás és mentés után zökkenőmentesen visszatérhet az eredeti navigációs szoftverhez.</li><li><strong>Rendszerszintű szabványok:</strong> Az egységes Android jogosultságkezelésnek (kameraengedély és az Android képválasztója) köszönhetően a felhasználó nem találkozik váratlan biztonsági értesítésekkel vagy rendszerszintű ütközésekkel a párhuzamos programok futtatása közben.</li></ul>
-<span id="h.33s08kt8ezf1"></span><h1 id="5">5. Megbízhatóság</h1>
+<ul><li><strong>Erőforrás-takarékos háttérműködés:</strong> A GombApp minimális memóriát és processzoridőt használ, és a kamera bezárása után azonnal felszabadítja az erőforrásokat, így a háttérben futó GPS-nyomkövető vagy térképalkalmazás akadozás nélkül képes tovább üzemelni.</li>
+<li><strong>Interakciós harmónia:</strong> Az alkalmazás támogatja az Android szabványos többalkalmazásos feladatváltását (multitasking). A felhasználó másodpercek alatt át tud lépni a túratérképből a GombApp kamerájába, majd az azonosítás és mentés után zökkenőmentesen visszatérhet az eredeti navigációs szoftverhez.</li>
+<li><strong>Rendszerszintű szabványok:</strong> Az egységes Android jogosultságkezelésnek (kameraengedély és az Android képválasztója) köszönhetően a felhasználó nem találkozik váratlan biztonsági értesítésekkel vagy rendszerszintű ütközésekkel a párhuzamos programok futtatása közben.</li>
+</ul><span id="5"></span><h2 id="h.33s08kt8ezf1">5. Megbízhatóság</h2>
 <p>Ebben a fejezetben összefoglaljuk, hogy a GombAppnak milyen elvárásoknak kell megfelelnie ahhoz, hogy a felhasználók számára megbízhatóan és stabilan működjön. Fontos, hogy az alkalmazás lehetőség szerint mindig elérhető legyen, a felmerülő hibákat rövid időn belül javítani lehessen, és a gombák felismerése során kapott eredmények a lehető legpontosabbak legyenek.</p>
-<span id="h.91yc12oe3f03"></span><h2 id="5.1">5.1. Rendelkezésre állás</h2>
-<ul><li><strong>Rendelkezésre állás:</strong> A Kedvencek listája internet nélkül is elérhető. A felismerés a Kindwise, a fajadatok lekérése az iNaturalist elérhetőségétől függ.</li><li><strong>Karbantartás</strong>: A mobilalkalmazás kiadásai előtt ellenőrizni kell mindkét külső integráció működését.</li><li><strong>Hálózati kiesés kezelése:</strong> Ha a külső szolgáltatás vagy az internet nem érhető el, a rendszernek egyértelmű hibajelzést kell adnia, és nem mutathat valótlan sikeres azonosítást. A Kedvencek helyben elérhetők. A kapcsolat helyreállása után a felhasználó újra kiválaszthatja a képet, és kézzel indíthatja el a felismerést.</li></ul>
-<span id="h.l6ai4a2bz56i"></span><h2 id="5.2">5.2. MTBF – A hibák között eltelt átlagos idő</h2>
+<span id="5.1"></span><h3 id="h.91yc12oe3f03">5.1. Rendelkezésre állás</h3>
+<ul><li><strong>Rendelkezésre állás:</strong> A Kedvencek listája internet nélkül is elérhető. A felismerés a Kindwise, a fajadatok lekérése az iNaturalist elérhetőségétől függ.</li>
+<li><strong>Karbantartás</strong>: A mobilalkalmazás kiadásai előtt ellenőrizni kell mindkét külső integráció működését.</li>
+<li><strong>Hálózati kiesés kezelése:</strong> Ha a külső szolgáltatás vagy az internet nem érhető el, a rendszernek egyértelmű hibajelzést kell adnia, és nem mutathat valótlan sikeres azonosítást. A Kedvencek helyben elérhetők. A kapcsolat helyreállása után a felhasználó újra kiválaszthatja a képet, és kézzel indíthatja el a felismerést.</li>
+</ul><span id="5.2"></span><h3 id="h.l6ai4a2bz56i">5.2. MTBF – A hibák között eltelt átlagos idő</h3>
 <p><strong>Mobilalkalmazás (Android):</strong> A cél, hogy az alkalmazás a használat során a lehető legritkábban álljon le váratlanul. Elvárás, hogy az összeomlás nélkül lezajló munkamenetek aránya meghaladja a <strong>99%-ot.</strong> Emellett célként legalább 100 óra aktív használati időt határozunk meg két alkalmazásösszeomlás között.</p>
-<span id="h.53mm0h3tfc9e"></span><h2 id="5.3">5.3. MTTR – A hibák kijavításához szükséges átlagos idő</h2>
+<span id="5.3"></span><h3 id="h.53mm0h3tfc9e">5.3. MTTR – A hibák kijavításához szükséges átlagos idő</h3>
 <p>·     	<strong>Külső szolgáltatói hiba esetén az alkalmazás jelzi az érintett funkció átmeneti elérhetetlenségét. A szolgáltatás helyreállítási ideje a szolgáltatótól függ.</strong></p>
 <p>·     	<strong>Mobilalkalmazás hibái:</strong> Ha az alkalmazásban olyan hiba jelentkezik, amely megnehezíti a használatot, de nem teszi teljesen működésképtelenné, a javításhoz szükséges fejlesztési idő célértéke legfeljebb <strong>24 óra</strong>.</p>
-<span id="h.lw1nslvkt3m4"></span><h2 id="5.4">5.4. A rendszer eredményeinek pontossága</h2>
+<span id="5.4"></span><h3 id="h.lw1nslvkt3m4">5.4. A rendszer eredményeinek pontossága</h3>
 <p>·     	<strong>Felismerési pontosság:</strong> A GombAPP a Kindwise mushroom.id szolgáltatását használja fajjelöltek előállítására, ezért az eredmények a feltöltött kép minőségétől és a szolgáltatás által elérhető adatoktól is függenek.A felismerési pontosság célértékét ismert fajhoz tartozó tesztképek és az elérhető találati lista alapján kell meghatározni.Ezt az értéket teszteléssel kell ellenőrizni, és nem tekinthető előre garantált eredménynek.</p>
 <p>·     	<strong>Biztonsági korlátozások:</strong> A rendszer nem garantálhat 100%-os pontosságot, és szakértői ellenőrzés nélkül nem jelölhet egy gombát biztosan ehetőként. Minden felismerésnél egyértelműen jelezni kell, hogy az alkalmazás nem helyettesíti a szakértői vizsgálatot. A biztonsági figyelmeztetéseknek akkor is meg kell jelenniük, ha a rendszer valamelyik faj felismerését nagy valószínűségűnek ítéli.</p>
-<span id="h.x1qb3a9h65o1"></span><h1 id="6">6. Teljesítmény</h1>
+<span id="6"></span><h2 id="h.x1qb3a9h65o1">6. Teljesítmény</h2>
 <p>Ez a fejezet azt mutatja be, milyen gyorsan és mekkora terhelés mellett kell működnie a GombAppnak. Fontos szempont, hogy az alkalmazás a gombaszezon forgalmasabb időszakaiban is megfelelően működjön, és a felhasználók gyengébb hálózati lefedettség mellett is el tudják végezni az alapvető műveleteket.</p>
-<span id="h.s2ja8gz3jn9f"></span><h2 id="6.1">6.1. Válaszidők</h2>
+<span id="6.1"></span><h3 id="h.s2ja8gz3jn9f">6.1. Válaszidők</h3>
 <p>A kényelmes használat érdekében az alkalmazásnak a legfontosabb műveletekre rövid időn belül reagálnia kell. A helyi műveleteket támogatott Android-teszteszközön, a külső lekérdezéseket dokumentált hálózati feltételek mellett kell mérni.</p>
 <p>·     	<strong>Az alkalmazás indítása:</strong> Az alkalmazás elindításától számítva legfeljebb 3 másodpercen belül meg kell jelennie a nyitóképernyőnek, ahonnan elérhető a kamera és a képválasztó.</p>
 <p>·     	<strong>Navigáció és felhasználói műveletek:</strong> A képernyők közötti váltásnak és a gombnyomásokra adott visszajelzéseknek lehetőleg 0,5 másodpercen belül meg kell történniük, hogy az alkalmazás használata folyamatosnak érződjön.</p>
 <p>·     	<strong>Képfelismerés:</strong> A válaszidőt a jóváhagyott kép beküldésétől a Kindwise-fajjelöltek megjelenítéséig kell mérni. A célértéket különböző képméretek és hálózati feltételek mellett végzett mérések alapján kell meghatározni. A várakozás ideje alatt egyértelmű töltésjelzőnek vagy folyamatjelző sávnak kell tájékoztatnia a felhasználót.</p>
 <p>·     	<strong>Kedvencek: </strong>A helyi lista megnyitása a támogatott teszteszközön internetkapcsolat nélkül is legfeljebb 1 másodpercet vehet igénybe.</p>
 <p>Ezek a válaszidők fejlesztési célértékek, amelyeket teszteléssel kell ellenőrizni. A tényleges képfelismerési idő a hálózat sebességétől és a külső szolgáltatás válaszidejétől is függhet.</p>
-<span id="h.t315ulq7d45m"></span><h2 id="6.2">6.2. Áteresztőképesség (Throughput)</h2>
+<span id="6.2"></span><h3 id="h.t315ulq7d45m">6.2. Áteresztőképesség (Throughput)</h3>
 <p>A csúcsidőszaki kérésmennyiséget a Kindwise és az iNaturalist kéréskorlátaihoz, illetve a Kindwise-kreditkerethez kell viszonyítani. Az alkalmazás egy felismeréshez egy aktív kérést indít, és elkerüli az ismételt gombnyomásból eredő párhuzamos beküldést.</p>
-<span id="h.59hiudd7agm"></span><h2 id="6.3">6.3. Kapacitás</h2>
-<p>A helyi tárolási igényt a mentett kedvenc fajok száma és a listához tárolt adatok mérete alapján kell becsülni. A külső szolgáltatások kapacitását a várható felismerések és fajadat-lekérések alapján kell megtervezni.</p>
-<span id="h.o3lkrd99f4rh"></span><h2 id="6.4">6.4. Korlátozott használhatóság idején elvárható mutatók</h2>
-<p>A gombászás során a felhasználók gyakran olyan területre jutnak, ahol gyenge vagy hiányzik a mobilhálózat. </p>
-<p>Hálózati kieséskor az alkalmazás jelzi, hogy a felismerés vagy a fajadatlap átmenetileg nem érhető el. A Kedvencek továbbra is megnyithatók. A kapcsolat visszatérésekor a felhasználó kézzel indíthat új felismerést. A Kindwise- és iNaturalist-kérések időtúllépésekor az alkalmazás megszünteti a várakozásjelzést és érthető hibaüzenetet ad.</p>
-<span id="h.dc396np6ppvw"></span><h2 id="6.5">6.5. Erőforrásigények</h2>
-<p>A mobilalkalmazást legalább 2 GB RAM-mal rendelkező támogatott Android-teszteszközön is ellenőrizni kell. A telepítési méret kiindulási célértéke legfeljebb 50 MB. A kamerakezelést, a képválasztást, a képküldést és a Kedvencek betöltését méréssel kell ellenőrizni. A helyi tárhelyigény becslése a mentett kedvenc fajok adatain alapul.</p>
-<span id="h.l84ajxh4sqrh"></span><h1 id="7">7. Támogatottság</h1>
+<span id="6.3"></span><h3 id="h.59hiudd7agm">6.3. Kapacitás</h3>
+<p>A helyi tárhelyigényt a tartós fotók, azonosítási előzmények, helyi fajsorok és kedvencjelölések alapján kell becsülni. A munkamenet-gyorsítótár ettől külön adatkör. A külső szolgáltatások kapacitása a felismerési és fajadat-kérések, valamint a kvóták és a Kindwise-kreditek függvénye.</p>
+<span id="6.4"></span><h3 id="h.o3lkrd99f4rh">6.4. Korlátozott használhatóság idején elvárható mutatók</h3>
+<p>Hálózat nélkül az S4 „Küldés és felismerés” gombja inaktív, a „Mentés későbbre” működik. A Kedvencek listája és a fajadatlap helyi nevei megnyithatók; a külső blokkok csak kapcsolat esetén töltődnek. Időtúllépéskor a várakozás véget ér és érthető hibaüzenet jelenik meg. Új beküldéshez új felhasználói jóváhagyás kell.</p>
+<span id="6.5"></span><h3 id="h.dc396np6ppvw">6.5. Erőforrásigények</h3>
+<p>A mobilalkalmazást legalább 2 GB RAM-mal rendelkező támogatott Android-teszteszközön is ellenőrizni kell. A telepítési méret kiindulási célértéke legfeljebb 50 MB. A kamerakezelést, a képválasztást, a képküldést és a Kedvencek betöltését méréssel kell ellenőrizni. A helyi tárhelyigény becslése a tartós fotók, azonosítási előzmények, fajadatok és kedvencek méretén alapul.</p>
+<span id="7"></span><h2 id="h.l84ajxh4sqrh">7. Támogatottság</h2>
 <p>A GombApp fejlesztése során fontos szempont, hogy az alkalmazás a későbbiekben is könnyen karbantartható és megbízhatóan működtethető legyen. Ehhez olyan megoldásokat kell alkalmazni, amelyek megkönnyítik a hibák megtalálását, a szükséges javítások elvégzését és az új funkciók beépítését. Az alábbi követelmények ezt a célt szolgálják.</p>
-<span id="h.1nitai4eiemp"></span><h2 id="7.1">7.1. Kódolási szabályok és elnevezések</h2>
+<span id="7.1"></span><h3 id="h.1nitai4eiemp">7.1. Kódolási szabályok és elnevezések</h3>
 <p>Ahhoz, hogy a fejlesztők könnyen eligazodjanak egymás munkájában, fontos, hogy a programkód egységes formában készüljön. Ez különösen akkor hasznos, ha később más fejlesztőnek kell módosítania vagy továbbfejlesztenie az alkalmazást.</p>
 <p>·     	<strong>A kód nyelve:</strong> A változók, osztályok és függvények neveit, valamint a kódhoz írt megjegyzéseket angolul kell megadni. </p>
 <p>·     	<strong>Androidos alkalmazás (Java/Kotlin):</strong> A fejlesztés során követjük a Google által meghatározott kódolási szabályokat. Így camelCase-t használunk, az osztálynevek nagybetűvel, a változók és metódusok nevei pedig kisbetűvel kezdődnek.</p>
-<span id="h.ix81074mvw41"></span><h2 id="7.2">7.2. Karbantartói és üzemeltetői funkciók</h2>
+<span id="7.2"></span><h3 id="h.ix81074mvw41">7.2. Karbantartói és üzemeltetői funkciók</h3>
 <p>A karbantartók kiadás előtt ellenőrzik a Kindwise és az iNaturalist integrációját, követik a szolgáltatói változásokat és kéréskorlátokat, valamint a Kindwise kreditfelhasználását. A Kedvencek listáját a felhasználó az alkalmazásban kezeli.</p>
-<span id="h.9ay81l2szozb"></span><h2 id="7.3">7.3. Rendszernaplózás</h2>
+<span id="7.3"></span><h3 id="h.9ay81l2szozb">7.3. Rendszernaplózás</h3>
 <p>A mobilalkalmazás diagnosztikája a hibafajtát, az érintett szolgáltatást és a válaszidőt rögzítheti. A napló nem tartalmazhat fotót, helyadatot, API-kulcsot vagy személyes azonosítót.</p>
-<span id="h.pw1z8h7cxbvw"></span><h2 id="7.4">7.4. A karbantartást segítő eszközök</h2>
+<span id="7.4"></span><h3 id="h.pw1z8h7cxbvw">7.4. A karbantartást segítő eszközök</h3>
 <p>A hibák reprodukálásához az Android Studio diagnosztikai eszközeit és rögzített minta-API-válaszokat használunk. Tesztelni kell a hálózati kiesést, az időtúllépést és a Kedvencek offline működését.</p>
-<span id="h.gilxf28edybd"></span><h1 id="8">8. Tervezési korlátozások</h1>
+<span id="8"></span><h2 id="h.gilxf28edybd">8. Tervezési korlátozások</h2>
 <p>A GombApp fejlesztése során előre meghatározott technológiákat, fejlesztőeszközöket és módszereket használunk. Ezek kijelölik a projekt kereteit, és segítenek abban, hogy az alkalmazás különböző részei megfelelően működjenek együtt. A fejlesztés során az alábbi szempontokat kell figyelembe venni.</p>
-<span id="h.5rwksmp9uoqk"></span><h2 id="8.1">8.1. A rendszer felépítésére vonatkozó előírások</h2>
+<span id="8.1"></span><h3 id="h.5rwksmp9uoqk">8.1. A rendszer felépítésére vonatkozó előírások</h3>
 <p>A GombAPP önálló Android-alkalmazás. A felület, az API-integráció és a helyi adattárolás külön feladatkör az alkalmazáson belül. Az alkalmazás közvetlenül, HTTPS-en éri el a Kindwise és az iNaturalist API-ját. A Kedvencek az eszközön tárolódnak.</p>
-<span id="h.u55bh4ogucgz"></span><h2 id="8.2">8.2. Programozási nyelvek</h2>
+<span id="8.2"></span><h3 id="h.u55bh4ogucgz">8.2. Programozási nyelvek</h3>
 <p>A programozási nyelv kiválasztásánál az Android-funkciók elérése és a karbantarthatóság a fő szempont.</p>
 <p>·     	<strong>Androidos alkalmazás:</strong> Java vagy Kotlin nyelven készül, mivel ezekkel közvetlenül elérhetők az Android rendszer funkciói.</p>
-<span id="h.feq5sbs2nenj"></span><h2 id="8.3">8.3. Fejlesztőeszközök és munkakörnyezetek</h2>
+<span id="8.3"></span><h3 id="h.feq5sbs2nenj">8.3. Fejlesztőeszközök és munkakörnyezetek</h3>
 <p>A fejlesztés során különböző programokat használunk a kódoláshoz, a tervezéshez, az adatbázis kialakításához és a feladatok követéséhez. Ezek segítségével a munka átláthatóbbá és könnyebben szervezhetővé válik.</p>
 <p>·     	<strong>Android Studio:</strong> Az Androidos mobilalkalmazás fejlesztésére és tesztelésére szolgál.</p>
 <p>·     	<strong>Figma:</strong> A felhasználói felületek megtervezésére és a működésüket bemutató prototípusok elkészítésére használjuk.</p>
 <p>·     	<strong>Miro és/vagy ERDPlus: A helyi adatok és kapcsolataik megtervezését segítik.</strong></p>
 <p>·     	<strong>Trello:</strong> A projekt feladatainak nyomon követésére, a határidők kezelésére és a fejlesztési folyamat megszervezésére szolgál.</p>
-<span id="h.lac9v2kfcypp"></span><h2 id="8.4">8.4. Újrafelhasználható elemek és külső szolgáltatások (API)</h2>
+<span id="8.4"></span><h3 id="h.lac9v2kfcypp">8.4. Újrafelhasználható elemek és külső szolgáltatások (API)</h3>
 <p>A fejlesztés során külső szolgáltatásokat is felhasználunk, hogy ne kelljen minden funkciót saját magunknak elkészíteni.</p>
-<ul><li><strong>Képfelismerés és fajadatok: A jóváhagyott fotót az alkalmazás közvetlenül a Kindwise mushroom.id API-nak küldi. A lexikon az elérhető fajadatokat és a fajoldal hivatkozását az iNaturalistból tölti be.</strong></li><li>A projekt során nem tervezünk készíteni és betanítani saját képfelismerő mesterséges intelligenciát, hanem a már meglévő külső szolgáltatásra támaszkodunk. Ez lehetővé teszi, hogy az alkalmazás a feltöltött kép alapján segítsen a lehetséges fajok azonosításában, majd további információkat jelenítsen meg róluk. A kapott találatok értékelésénél figyelembe vesszük az elérhető fajadatokat és a felismerés bizonytalanságát is.</li><li>Fontos, hogy a Kindwise által adott fajjelölt nem tekinthető minden esetben biztos fajazonosításnak, különösen a mérgező és az ehető gombák megkülönböztetésekor. Ezért a GombApp célja a felismerés támogatása és az ismeretterjesztés, nem pedig a hivatalos gombaszakértői vizsgálat helyettesítése.</li></ul>
-<span id="h.1jbtzrx6yjcp"></span><h2 id="8.5">8.5. Fejlesztési módszertan</h2>
+<ul><li><strong>Képfelismerés és fajadatok: A jóváhagyott fotót az alkalmazás közvetlenül a Kindwise mushroom.id API-nak küldi. A lexikon az elérhető fajadatokat és a fajoldal hivatkozását az iNaturalistból tölti be.</strong></li>
+<li>A projekt során nem tervezünk készíteni és betanítani saját képfelismerő mesterséges intelligenciát, hanem a már meglévő külső szolgáltatásra támaszkodunk. Ez lehetővé teszi, hogy az alkalmazás a feltöltött kép alapján segítsen a lehetséges fajok azonosításában, majd további információkat jelenítsen meg róluk. A kapott találatok értékelésénél figyelembe vesszük az elérhető fajadatokat és a felismerés bizonytalanságát is.</li>
+<li>Fontos, hogy a Kindwise által adott fajjelölt nem tekinthető minden esetben biztos fajazonosításnak, különösen a mérgező és az ehető gombák megkülönböztetésekor. Ezért a GombApp célja a felismerés támogatása és az ismeretterjesztés, nem pedig a hivatalos gombaszakértői vizsgálat helyettesítése.</li>
+</ul><span id="8.5"></span><h3 id="h.1jbtzrx6yjcp">8.5. Fejlesztési módszertan</h3>
 <p>A projekt a hagyományos vízesésmodell alapján valósul meg. Ez azt jelenti, hogy a fejlesztés előre meghatározott, egymásra épülő szakaszokból áll, és minden szakasz lezárása után kezdődik a következő.</p>
 <p>A fejlesztés főbb lépései a következők:</p>
-<ul><li><strong>Követelményelemzés:</strong> Meghatározzuk, hogy milyen problémára nyújt megoldást a GombApp, és milyen funkciókat kell tartalmaznia.</li><li><strong>Tervezés:</strong> Elkészítjük az alkalmazás felépítését, a felhasználói felületek terveit Figmában, valamint a Kedvencek helyi tárolásának tervét.</li><li><strong>Megvalósítás:</strong> A jóváhagyott tervek alapján elkezdődik a programozás és a különböző funkciók kialakítása.</li><li><strong>Tesztelés:</strong> Ellenőrizzük, hogy az alkalmazás megfelelően működik-e, és javítjuk az esetlegesen felmerülő hibákat.</li><li><strong>Üzembe helyezés:</strong> Elkészítjük az alkalmazás használatra szánt változatát, és elérhetővé tesszük a felhasználók számára.</li><li><strong>Karbantartás:</strong> A kiadás után szükség szerint javítjuk a hibákat, és elvégezzük a működés fenntartásához szükséges módosításokat.</li></ul>
-<p>A vízesésmodell alkalmazásakor minden szakaszt dokumentálunk, és a következő szakasz csak az előző lezárása után kezdődik meg. Például a tényleges programozás a felhasználói felület és a helyi adattárolás terveinek véglegesítése után indul el. Ez a megközelítés segít abban, hogy a fejlesztés rendezett keretek között, előre meghatározott lépések mentén haladjon.</p>
-<span id="h.nrt6mafvvgr9"></span><h1 id="9">9. On-line dokumentáció és Help rendszer</h1>
+<ul><li><strong>Követelményelemzés:</strong> Meghatározzuk, hogy milyen problémára nyújt megoldást a GombApp, és milyen funkciókat kell tartalmaznia.</li>
+<li><strong>Tervezés:</strong> Elkészítjük az alkalmazás felépítését, a felhasználói felületek terveit Figmában, valamint a Kedvencek helyi tárolásának tervét.</li>
+<li><strong>Megvalósítás:</strong> A jóváhagyott tervek alapján elkezdődik a programozás és a különböző funkciók kialakítása.</li>
+<li><strong>Tesztelés:</strong> Ellenőrizzük, hogy az alkalmazás megfelelően működik-e, és javítjuk az esetlegesen felmerülő hibákat.</li>
+<li><strong>Üzembe helyezés:</strong> Elkészítjük az alkalmazás használatra szánt változatát, és elérhetővé tesszük a felhasználók számára.</li>
+<li><strong>Karbantartás:</strong> A kiadás után szükség szerint javítjuk a hibákat, és elvégezzük a működés fenntartásához szükséges módosításokat.</li>
+</ul><p>A vízesésmodell alkalmazásakor minden szakaszt dokumentálunk, és a következő szakasz csak az előző lezárása után kezdődik meg. Például a tényleges programozás a felhasználói felület és a helyi adattárolás terveinek véglegesítése után indul el. Ez a megközelítés segít abban, hogy a fejlesztés rendezett keretek között, előre meghatározott lépések mentén haladjon.</p>
+<span id="9"></span><h2 id="h.nrt6mafvvgr9">9. On-line dokumentáció és Help rendszer</h2>
 <p>A rendszerhez nem készül nyomtatott kézikönyv; minden információ kizárólag digitális formátumban, az alkalmazáson belül, a projekt weboldalán és a fejlesztői felületeken érhető el.</p>
-<p><strong>Felhasználói Help rendszer (Alkalmazáson belül)</strong></p>
-<ul><li><strong>Közérthetőség:</strong> Az alkalmazás teljesen magyar nyelvű, amely kerüli a bonyolult informatikai és gombászati szakkifejezéseket, így bárki számára könnyen érthető és használható.</li><li><strong>Beépített útmutató (Onboarding):</strong> Lépésről lépésre haladó, rövid bemutató az első használatkor a fő funkciókról, amely később bármikor újraindítható.</li><li><strong>Képes segédlet:</strong> Vizuális útmutató a helyes, felismerésre alkalmas gombafotók elkészítéséhez (fényviszonyok, élesség, kalap, lemezek és tönk láthatósága).</li><li><strong>Beépített Súgó / GYIK:</strong> Az alkalmazáson belüli súgó bemutatja a fotó kiválasztását és jóváhagyását, a fajjelöltek értelmezését, az iNaturalist-fajadatlapot és az offline Kedvencek használatát. Hálózati hiba után a felismerést a felhasználó indíthatja újra.</li></ul>
-<p><strong>Fejlesztői és karbantartási dokumentáció</strong><strong></strong></p>
-<ul><li><strong>A műszaki dokumentáció ismerteti az Android-alkalmazás felépítését, a közvetlen API-integrációkat, a fotótovábbítást, a Kedvencek helyi tárolását, valamint a hibakezelést és a kiadás lépéseit.</strong></li><li><strong>Repozitórium alapú dokumentáció:</strong> A forráskód mellett elhelyezett, a kóddal együtt frissülő Markdown fájlok (pl. README.md a GitHubon/GitLabon) a fejlesztési környezet beállításaihoz és a verziónaplókhoz.</li></ul>
-<h1>10. Felhasznált kész komponensek</h1>
-<ul><li>iNaturalist API<ul><li>Típus: Szabad felhasználású (nyílt API)</li><li>Forrás:<a href="http://api.inaturalist.org/"> </a><a href="http://api.inaturalist.org/">iNaturalist API</a></li><li>Felhasználás szabályai: A GombAPP az iNaturalist API-t fajadatok és fajoldal-hivatkozások lekérésére használja. A szolgáltató aktuális használati feltételeit és kéréskorlátait figyelembe kell venni.</li><li>Kötelezettségek és következmények: A hálózati hibákat és a korlátozások túllépését a kódnak kezelnie kell. A fajadatlapon fel kell tüntetni az iNaturalist-forráshivatkozást. Átvett tartalom esetén a felhasználási feltételeket és a tartalom licencét külön kell ellenőrizni.</li></ul></li><li>Android CameraX API és SDK<ul><li>Típus: Szabad felhasználású</li><li>Forrás:<a href="https://developer.android.com/"> </a><a href="https://developer.android.com/">Android Developer Page</a></li><li>Felhasználás szabályai: Apache License 2.0. Ingyenesen, korlátozás nélkül felhasználható kereskedelmi célokra is.</li><li>Kötelezettségek és következmények: A licence minimális kötelezettségekkel jár (eredeti licencefájl mellékelése forráskód-terjesztéskor). A Google Play Store irányelveit be kell tartani a publikáláskor.</li></ul></li><li>Kindwise mushroom.id API – külső képfelismerés<ul><li>Forrás:<a href="https://www.kindwise.com/mushroom-id"> </a><a href="https://www.kindwise.com/mushroom-id">Kindwise Mushroom.id</a></li><li>Típus: Külső, kreditalapú képfelismerő szolgáltatás. Az Android-alkalmazás közvetlenül ezt hívja a jóváhagyott fotó elemzéséhez.</li><li> Beszerzés és költségek: Az API-hozzáférés feltételeit, kvótáit és üzemeltetési költségeit a fejlesztés második fázisában fel kell mérni.</li><li>Szabályok és kötelezettségek: Szigorú ÁSZF, a kiadott titkos API kulcsok védelme kötelező. A szolgáltatás elérhetetlensége vagy az API-kvóta kimerülése esetén az alkalmazásnak egyértelmű hibajelzést kell adnia.</li></ul>
-</li></ul>
-<h1>11. Interfészek</h1>
+<p><strong>Felhasználói Help rendszer (Alkalmazáson belül)<br></strong></p>
+<ul><li><strong>Közérthetőség:</strong> Az alkalmazás teljesen magyar nyelvű, amely kerüli a bonyolult informatikai és gombászati szakkifejezéseket, így bárki számára könnyen érthető és használható.</li>
+<li><strong>Beépített útmutató (Onboarding):</strong> Lépésről lépésre haladó, rövid bemutató az első használatkor a fő funkciókról, amely később bármikor újraindítható.</li>
+<li><strong>Képes segédlet:</strong> Vizuális útmutató a helyes, felismerésre alkalmas gombafotók elkészítéséhez (fényviszonyok, élesség, kalap, lemezek és tönk láthatósága).</li>
+<li><strong>Beépített Súgó / GYIK:</strong> Az alkalmazáson belüli súgó bemutatja a fotó kiválasztását és jóváhagyását, a fajjelöltek értelmezését, a Kindwise és az iNaturalist adataiból összeállított fajadatlapot és az offline Kedvencek használatát. Hálózati hiba után a felismerést a felhasználó indíthatja újra.</li>
+</ul><p><strong>Fejlesztői és karbantartási dokumentáció</strong><strong><br></strong></p>
+<ul><li><strong>A műszaki dokumentáció ismerteti az Android-alkalmazás felépítését, a közvetlen API-integrációkat, a fotótovábbítást, a Kedvencek helyi tárolását, valamint a hibakezelést és a kiadás lépéseit.</strong></li>
+<li><strong>Repozitórium alapú dokumentáció:</strong> A forráskód mellett elhelyezett, a kóddal együtt frissülő Markdown fájlok (pl. README.md a GitHubon/GitLabon) a fejlesztési környezet beállításaihoz és a verziónaplókhoz.</li>
+</ul><span id="10"></span><h2 id="h.7i8rkjgt8j56">10. Felhasznált kész komponensek</h2>
+<ul><li>iNaturalist API</li>
+<li>Típus: Szabad felhasználású (nyílt API)</li>
+<li>Forrás:<a href="http://api.inaturalist.org/"> </a><a href="http://api.inaturalist.org/">iNaturalist API</a></li>
+<li>Felhasználás szabályai: A GombAPP az iNaturalist API-t fajadatok és fajoldal-hivatkozások lekérésére használja. A szolgáltató aktuális használati feltételeit és kéréskorlátait figyelembe kell venni.</li>
+<li>Kötelezettségek és következmények: A hálózati hibákat és a korlátozások túllépését a kódnak kezelnie kell. A fajadatlapon fel kell tüntetni az iNaturalist-forráshivatkozást. Átvett tartalom esetén a felhasználási feltételeket és a tartalom licencét külön kell ellenőrizni.</li>
+<li>Android CameraX API és SDK</li>
+<li>Típus: Szabad felhasználású</li>
+<li>Forrás:<a href="https://developer.android.com/"> </a><a href="https://developer.android.com/">Android Developer Page</a></li>
+<li>Felhasználás szabályai: Apache License 2.0. Ingyenesen, korlátozás nélkül felhasználható kereskedelmi célokra is.</li>
+<li>Kötelezettségek és következmények: A licence minimális kötelezettségekkel jár (eredeti licencefájl mellékelése forráskód-terjesztéskor). A Google Play Store irányelveit be kell tartani a publikáláskor.</li>
+<li>Kindwise mushroom.id API – külső képfelismerés</li>
+<li>Forrás:<a href="https://www.kindwise.com/mushroom-id"> </a><a href="https://www.kindwise.com/mushroom-id">Kindwise Mushroom.id</a></li>
+<li>Típus: Külső, kreditalapú képfelismerő szolgáltatás. Az Android-alkalmazás közvetlenül ezt hívja a jóváhagyott fotó elemzéséhez.</li>
+<li> Beszerzés és költségek: Az API-hozzáférés feltételeit, kvótáit és üzemeltetési költségeit a fejlesztés második fázisában fel kell mérni.</li>
+<li>Szabályok és kötelezettségek: Szigorú ÁSZF, a kiadott titkos API kulcsok védelme kötelező. A szolgáltatás elérhetetlensége vagy az API-kvóta kimerülése esetén az alkalmazásnak egyértelmű hibajelzést kell adnia.</li>
+</ul><span id="11"></span><h2 id="h.i6x2k7yust33">11. Interfészek</h2>
 <p>Ez a fejezet a GombApp és környezete közötti kapcsolódási pontokat specifikálja. Rögzíti, hogyan lép interakcióba az alkalmazás a végfelhasználókkal (felhasználói interfészek), milyen fizikai eszközökre támaszkodik (hardware interfészek), miként integrálódik a külső szolgáltatásokkal (software interfészek), és milyen hálózati csatornákon keresztül zajlik az adatcsere (kommunikációs interfészek). </p>
-<h2>11.1. Felhasználói interfészek<br></h2>
-<p><strong>A GombAPP felhasználói felülete a lakossági felhasználóknak szánt Android mobilalkalmazás.</strong></p>
-<ul><li><strong>Szabványok és stílus</strong>: A mobilalkalmazás a Google Material Design 3 irányelveit követi természetközeli földszínekkel, világos és sötét (Dark) témával, valamint akadálymentesített, legalább 48x48 dp-s érintési felületekkel. <br></li><li><strong>Felhasználói csoportok elvárásai:</strong><ul><li><strong>Kezdő gombász</strong>: Egyszerű, egy kézzel is kezelhető felület, gyors kamerás felismerés és azonnali vizuális visszajelzések.</li><li><strong>Tapasztalt gombász:</strong> Fajok keresése a lexikonban és mentése a Kedvencek listájára.</li></ul></li><li><strong>A leglényegesebb UI elemek tervei:</strong><ul><li><strong>Mobilalkalmazás</strong>: Alsó navigációs sáv a fő modulok eléréséhez, segédkeretes kamera valós idejű fényviszony-ellenőrzéssel, valamint galériás képválasztás, valamint fajjelöltlista és fajadatlap. A felület szövegesen jelzi a találat tájékoztató jellegét és a szakellenőri vizsgálat szükségességét.</li><li><strong>Rendszervisszajelzések:</strong> Technikai kivételkódok helyett közérthető, magyar nyelvű hibaüzenetek, a sikeres mentéseknél pedig diszkrét, felbukkanó (toast) értesítések.</li></ul>
-</li></ul>
-<h2>11.2. Hardware interfészek</h2>
-<ul><li><strong>Hátlapi kamera:</strong> A gombák makró fotózására szolgál. A rendszer az Android CameraX API-t használja az egységes kezelés és az automatikus fókusz érdekében.</li><li><strong>Helyi háttértár: Az alkalmazás az eszközön tárolja a Kedvencek listáját. Meglévő fotó az Android képválasztójával nyitható meg.</strong></li></ul>
-<h2>11.3. Software interfészek</h2>
-<ul><li><strong>Kindwise mushroom.id API: Az Android-alkalmazás HTTPS-en közvetlenül beküldi a jóváhagyott fotót, majd megjeleníti a kapott rangsorolt fajjelölteket.</strong></li><li><strong>iNaturalist API: Az Android-alkalmazás közvetlenül kéri le az elérhető fajneveket, rendszertani adatokat és a fajoldal hivatkozását.</strong></li><li><strong>Külső szolgáltatások hibakezelése: </strong>A sikertelen API-hívásokat egyértelmű felhasználói visszajelzéssel és megfelelő naplózással kell kezelni.</li></ul>
-<h2>11.4. Kommunikációs interfészek</h2>
-<ul><li>Mobiltelefonos kliens: A felhasználóval való kapcsolattartás elsődleges csatornája egy natív Android mobilkliens. Biztosítja a grafikus felületet, és eléri a használt hardveres perifériákat (kamera). A jóváhagyott fotót és a fajadat-lekéréseket közvetlenül a megfelelő külső API-nak továbbítja.</li><li>Vezeték nélküli hálózat: Az Android-alkalmazás Wi-Fi-n vagy mobilinterneten, titkosított HTTPS-kapcsolaton éri el a külső API-kat. Az adatcsere formátumát az adott szolgáltatás interfésze határozza meg.</li></ul>
-<h1>12. Alkalmazott szabványok</h1>
+<span id="11.1"></span><h3 id="h.fv3mhei8e7w4">11.1. Felhasználói interfészek</h3>
+<p>A felület Material Design 3 alapelveket, természetközeli földszíneket, világos és sötét témát, magyar feliratokat és legalább 48 × 48 dp érintési felületeket alkalmaz. Az alsó navigáció célpontjai: Főoldal, Felismerés, Lexikon, Kedvencek.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Képernyő</th><th scope="col">Feladat</th></tr></thead><tbody><tr><td>S1 – Főoldal</td><td>Felismerést indító kártya, biztonsági tájékoztató, súgó.</td></tr>
+<tr><td>S2 – Ismeretlen gomba?</td><td>Fotózási útmutató, kamera vagy galéria.</td></tr>
+<tr><td>S3 – Kamera</td><td>CameraX előnézet és engedélymagyarázat.</td></tr>
+<tr><td>S4 – Előnézet és jóváhagyás</td><td>Küldés, mentés későbbre vagy elvetés.</td></tr>
+<tr><td>S5 – Feldolgozás</td><td>Folyamatjelző és megszakítás.</td></tr>
+<tr><td>S6 – Lehetséges találatok</td><td>Legfeljebb öt rendezett jelölt és állandó biztonsági sáv.</td></tr>
+<tr><td>S7 – Fajadatlap</td><td>Fajadatok, biztonsági blokk, licenc és Kedvenc-kapcsoló.</td></tr>
+<tr><td>S8 – Lexikon</td><td>Szöveges keresés, lapozott lista és üres állapot.</td></tr>
+<tr><td>S9 – Kedvencek</td><td>Offline lista, eltávolítás és visszavonás.</td></tr></tbody></table></div>
+<span id="11.2"></span><h3 id="h.216zyp2h2cma">11.2. Hardware interfészek</h3>
+<p>Új fotóhoz kamera és kameraengedély szükséges; a CameraX biztosítja az előnézetet. Galériakép az Android képválasztójával adható meg. A háttértárban a PhotoStore tartós fotókat, a StorageRepository helyi fajadatokat, azonosítási előzményeket és kedvenceket kezel.</p>
+<span id="11.3"></span><h3 id="h.rqmehzm38u40">11.3. Software interfészek</h3>
+<p>A KindwiseHandler POST /api/v1/identification kéréssel, Api-Key fejléccel küldi a jóváhagyott képet. A részletes fajadatok és az iNaturalist-azonosító külön Kindwise-fajlekérdezésből érkeznek. Az INaturalistHandler a taxonkeresést és a taxonadatok lekérdezését végzi. A HttpClient GET/POST műveleteket, a ConfigManager a címek és a Kindwise-kulcs elérését biztosítja. A MushroomMapper a külső adatokat egységesíti.</p>
+<span id="11.4"></span><h3 id="h.vp4szc286y9b">11.4. Kommunikációs interfészek</h3>
+<ul><li>Mobiltelefonos kliens: A felhasználóval való kapcsolattartás elsődleges csatornája egy natív Android mobilkliens. Biztosítja a grafikus felületet, és eléri a használt hardveres perifériákat (kamera). A jóváhagyott fotót és a fajadat-lekéréseket közvetlenül a megfelelő külső API-nak továbbítja.</li>
+<li>Vezeték nélküli hálózat: Az Android-alkalmazás Wi-Fi-n vagy mobilinterneten, titkosított HTTPS-kapcsolaton éri el a külső API-kat. Az adatcsere formátumát az adott szolgáltatás interfésze határozza meg.</li>
+</ul><span id="12"></span><h2 id="h.r87h4c68mczh">12. Alkalmazott szabványok</h2>
 <p>Ebben a fejezetben rögzítjük a fejlesztési folyamat, az architektúra tervezése, a tesztelés, valamint az alkalmazás mindennapi üzemeltetése és használata során betartandó kötelező jogi előírásokat, hatósági rendeleteket és az önként vállalt technológiai szabványokat.</p>
-<h2>12.1. Kötelezően alkalmazandó szabványok</h2>
+<span id="12.1"></span><h3 id="h.q8bshmcfhzdv">12.1. Kötelezően alkalmazandó szabványok</h3>
 <p>Ezek az előírások jogszabályi kötelezettségből, hatósági felügyeletből vagy közvetlen élet- és adatvédelmi követelményekből fakadnak:</p>
 <p>I   	Adatvédelmi és adatbiztonsági jogszabályok:</p>
-<ul><li>GDPR (EU 2016/679 általános adatvédelmi rendelet): A felhasználók személyes adatainak (például a jóváhagyott fotón vagy annak metaadataiban szereplő adatok) kezelése során a beépített és alapértelmezett adatvédelem , a célhoz kötöttség, valamint az adattakarékosság elvének betartása kötelező.</li><li>2011. évi CXII. törvény (Infotv.): Az információs önrendelkezési jogról és az információszabadságról szóló hazai jogszabály maradéktalan érvényesítése.</li></ul>
-<p>II	Élelmiszerlánc-biztonsági és gombaellenőrzési rendeletek:</p>
-<ul><li>107/2011. (XI. 10.) VM rendelet (és kapcsolódó jogszabályok): Az étkezési célra forgalomba kerülő vadon termett gombák gyűjtéséről, feldolgozásáról és forgalomba hozataláról. Az alkalmazás nem tekinthető hivatalos bevizsgáló eszköznek; a jogszabályi keretek miatt kötelező rögzíteni és minden határozási képernyőn kötelezően megjeleníteni, hogy az alkalmazás kizárólag előzetes tájékozódásra szolgál, és nem helyettesíti a hatósági gombavizsgáló szakértő vizsgálatát.</li></ul>
-<p>III.     Természetvédelmi jogszabályok:</p>
-<ul><li>1996. évi LIII. törvény (Tktv.): A természet védelméről szóló törvény, különös tekintettel a védett természeti területeken való gyűjtési szabályokra.</li><li>13/2001. (V. 9.) KöM rendelet: A védett és a fokozottan védett növény- és állatfajokról, valamint a védett gombafajokról. Az alkalmazás a fajadatlapon ellenőrzött forrás alapján jelzi a védettséget. Hiányzó adatból nem következtet arra, hogy a faj gyűjthető.</li></ul>
-<h2>12.2. Választás alapján alkalmazott szabványok</h2>
+<ul><li>GDPR (EU 2016/679 általános adatvédelmi rendelet): A felhasználók személyes adatainak (például a jóváhagyott fotón vagy annak metaadataiban szereplő adatok) kezelése során a beépített és alapértelmezett adatvédelem , a célhoz kötöttség, valamint az adattakarékosság elvének betartása kötelező.</li>
+<li>2011. évi CXII. törvény (Infotv.): Az információs önrendelkezési jogról és az információszabadságról szóló hazai jogszabály maradéktalan érvényesítése.</li>
+</ul><p>II	Élelmiszerlánc-biztonsági és gombaellenőrzési rendeletek:</p>
+<ul><li>107/2011. (XI. 10.) VM rendelet (és kapcsolódó jogszabályok): Az étkezési célra forgalomba kerülő vadon termett gombák gyűjtéséről, feldolgozásáról és forgalomba hozataláról. Az alkalmazás nem tekinthető hivatalos bevizsgáló eszköznek; a jogszabályi keretek miatt kötelező rögzíteni és minden határozási képernyőn kötelezően megjeleníteni, hogy az alkalmazás kizárólag előzetes tájékozódásra szolgál, és nem helyettesíti a hatósági gombavizsgáló szakértő vizsgálatát.</li>
+</ul><p>III.     Természetvédelmi jogszabályok:</p>
+<ul><li>1996. évi LIII. törvény (Tktv.): A természet védelméről szóló törvény, különös tekintettel a védett természeti területeken való gyűjtési szabályokra.</li>
+<li>13/2001. (V. 9.) KöM rendelet: A védett és a fokozottan védett növény- és állatfajokról, valamint a védett gombafajokról. Az alkalmazás a fajadatlapon ellenőrzött forrás alapján jelzi a védettséget. Hiányzó adatból nem következtet arra, hogy a faj gyűjthető.</li>
+</ul><span id="12.2"></span><h3 id="h.zbaoddik9q9b">12.2. Választás alapján alkalmazott szabványok</h3>
 <p>A fejlesztőcsapat a magas szoftverminőség, a karbantarthatóság és a szabványos interfészek biztosítása érdekében az alábbi iparági és technológiai ajánlásokat veszi alapul:</p>
-<ul><li>Kommunikációs és adatcsere-szabványok:<ul><li>REST (Representational State Transfer) vezérelvek: Állapotmentes, kliens-szerver típusú kommunikáció szabványos HTTP/HTTPS metódusokkal (GET, POST).</li><li>JSON (RFC 8259): Strukturált, szöveges adatcsere-formátum az Android-alkalmazás és a külső szolgáltatások (Kindwise mushroom.id és iNaturalist) között.</li><li>TLS 1.2 / TLS 1.3 (RFC 8446): Titkosított hálózati adatátvitel kötelező alkalmazása az Android-alkalmazás és a külső API-k között a HTTPS protokollon keresztül.</li></ul></li><li>Minőségbiztosítási és tesztelési normák:<ul><li>Vízesésmodell : A klasszikus szakaszos fejlesztési folyamat követése világosan elhatárolt tervezési, implementációs és tesztelési mérföldkövekkel.</li><li>80%-os kódlefedettség (Code Coverage): Belső minőségbiztosítási célkitűzés az automatizált unit és integrációs tesztek végrehajtásánál a backend és az API integrációs modulok stabilitásának garantálására.</li></ul>
-</li></ul>
-</main>
-</body>
-</html>
+<ul><li>Kommunikációs és adatcsere-szabványok:</li>
+<li>REST (Representational State Transfer) vezérelvek: Állapotmentes, kliens-szerver típusú kommunikáció szabványos HTTP/HTTPS metódusokkal (GET, POST).</li>
+<li>JSON (RFC 8259): Strukturált, szöveges adatcsere-formátum az Android-alkalmazás és a külső szolgáltatások (Kindwise mushroom.id és iNaturalist) között.</li>
+<li>TLS 1.2 / TLS 1.3 (RFC 8446): Titkosított hálózati adatátvitel kötelező alkalmazása az Android-alkalmazás és a külső API-k között a HTTPS protokollon keresztül.</li>
+<li>Minőségbiztosítási és tesztelési normák:</li>
+<li>Vízesésmodell : A klasszikus szakaszos fejlesztési folyamat követése világosan elhatárolt tervezési, implementációs és tesztelési mérföldkövekkel.</li>
+<li>80%-os kódlefedettség (Code Coverage): Belső minőségbiztosítási célkitűzés az automatizált unit és integrációs tesztek végrehajtásánál az Android-alkalmazás vezérlési, tárolási és API-integrációs rétegének ellenőrzésére.</li>
+</ul></article></main></body></html>

@@ -1,117 +1,55 @@
 <!DOCTYPE html>
-<html lang="hu">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GombApp projektterv</title>
-  <style>
-    body {
-      width: 66.66%;
-      margin: 40px auto;
-      font-family: sans-serif;
-      line-height: 1.6;
-      color: #222;
-    }
-
-    h1 {
-      font-size: 2rem;
-      border-bottom: 2px solid #333;
-      padding-bottom: 8px;
-      margin-bottom: 28px;
-    }
-
-    h2 {
-      font-size: 1.35rem;
-      color: #1a4d2e;
-      border-left: 4px solid #1a4d2e;
-      padding-left: 8px;
-    }
-
-    /* Változó méretű térközök a címek és bekezdések körül */
-    h1 + p {
-      margin-bottom: 36px;
-    }
-
-    h2.tagok {
-      margin-top: 30px;
-      margin-bottom: 12px;
-    }
-
-    h2.fejlesztes {
-      margin-top: 48px;
-      margin-bottom: 20px;
-    }
-
-    h2.eszkozok {
-      margin-top: 35px;
-      margin-bottom: 10px;
-    }
-
-    h2.produktumok {
-      margin-top: 50px;
-      margin-bottom: 24px;
-    }
-
-    h2.teszteles {
-      margin-top: 25px;
-      margin-bottom: 14px;
-    }
-
-    h2.szallitas {
-      margin-top: 42px;
-      margin-bottom: 18px;
-    }
-
-    h2.forrasok {
-      margin-top: 32px;
-      margin-bottom: 8px;
-    }
-
-    p {
-      margin-top: 0;
-      margin-bottom: 20px;
-      text-align: justify;
-    }
-
-    p.extra-hezag {
-      margin-bottom: 32px;
-    }
-  </style>
-  <link rel="stylesheet" href="../navigation.css">
-</head>
-<body class="project-page">
-<nav class="site-nav" aria-label="Fő navigáció">
-  <div class="site-nav__inner">
-    <a class="site-nav__brand" href="../index.html">GombApp · BKV</a>
-    <div class="site-nav__links">
-      <a href="../index.html">Feladatok</a>
-      <a href="projektterv.html" aria-current="page">Projektterv</a>
-      <a href="vizio.html">Vízió</a>
-      <a href="szoftver-kovetelmeny.html">Követelményspecifikáció</a>
-      <a href="felhasznaloi-dokumentacio.html">Felhasználói dokumentáció</a>
-      <a href="analizis-modell.html">Analízis modell</a>
-    </div>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Projektterv – GombApp</title><link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../documents.css"></head><body><nav class="site-nav" aria-label="Fő navigáció"><div class="site-nav__inner"><a class="site-nav__brand" href="../index.html">GombApp · BKV</a><div class="site-nav__links"><a href="../index.html">Feladatok</a><a href="projektterv.html" aria-current="page">Projektterv</a><a href="vizio.html">Vízió</a><a href="szoftver-kovetelmeny.html">Követelményspecifikáció</a><a href="felhasznaloi-dokumentacio.html">Felhasználói dokumentáció</a><a href="analizis-modell.html">Analízis modell</a><a href="rendszertervezes.html">Rendszertervezés</a></div></div></nav><main class="documentation"><header class="document-header document-cover">
+  <div class="document-cover__metadata">
+    <p><span>Csoport neve:</span> Boldog Kicsi Vendégmunkások (BKV)</p>
+    <p><span>Feladat sorszáma:</span> H1</p>
+    <p><span>Feladat címe:</span> Projektterv</p>
   </div>
-</nav>
-<main class="project-document">
-<h1>GombApp projektterv</h1>
-<span id="h.45jiv5hswyyh"></span><h1 id="1">1. Bevezetés</h1>
-<p>A GombApp egy olyan mobilalkalmazás, amely segít a gombák biztonságos felismerésében, megelőzve a mérgezéseket, az app nemcsak fajmeghatározó, a gombákhoz tartoznak részletes információt. Ezentúl a felhasználók feljegyezhetik a saját túráikon talált fajokat a kedvencekbe.</p>
-<span id="h.if0tuj9oi14j"></span><h1 id="2">2. A csoport tagjai</h1>
-<p>Csapatunk a Boldog Kicsi Vendégmunkások, azaz a BKV. A fejlesztési feladatokat öttagú csapatunk látja el: Boda Noémi tervezi a felületeket, Gaál Botond a frontendet fejleszti, Tóth Sebestyén Bence a backendet valósítja meg, Jancsurák Napsugár kezeli az adatbázist, Biliczki Bence pedig a tesztelésért felel. </p>
-<span id="h.msfq6esc5eta"></span><h1 id="3">3. Fejlesztési terv</h1>
-<p>A fejlesztési tervet három mérföldkőre bontottuk. Az első hónap célja a tervezési feladatok és az adatbázis-architektúra elkészítése, amelynek eredményeként elkészül a részletes rendszerterv és az adatbázis-séma. A második hónapban az alapfunkciók programozására és a felhasználói felület integrálására kerül sor, létrehozva egy működőképes béta verziót (MVP). A harmadik hónap a tesztelésé és a finomhangolásé, a hibák javításával előáll a végleges release.</p>
-<span id="h.9tywv64s91hk"></span><h1 id="4">4. Használni tervezett nyelvek, környezetek és eszközök</h1>
-<p>A fejlesztési folyamat a klasszikus vízesés modellt követi, világosan elkülönülő szakaszokra bontva a tervezést és a kivitelezést. A feladatok kiosztását és állapotát a Trello rendszerében menedzseljük. Fejlesztés előtt a UI/UX designokat Figmában, az ER-t pedig ERDPlusban tervezzük meg. A mobilalkalmazás fejlesztése Android Studio környezetben zajlik Java és Kotlin nyelven. A backend Python nyelven Visual Studio/Pycharm környezetben történik, az adatok tárolását és kezelését pedig egy XAMPP-on futó MySQL adatbázisban végezzük. A gombák azonosításáért az iNaturalist API integrációja felel. </p>
-<span id="h.f43dw2rwnzvv"></span><h1 id="5">5. Tervezett részeredmények</h1>
+  <h1 class="document-cover__title">PROJEKTTERV</h1>
+  <div class="document-cover__supervisor">
+    <p>Gyakorlatvezető:</p>
+    <p class="document-cover__supervisor-name">Sátán Ádám</p>
+  </div>
+  <p class="document-cover__members-label">Csoport tagok:</p>
+  <div class="table-scroll document-cover__members" tabindex="0" role="region" aria-label="Csoporttagok">
+    <table>
+      <caption class="visually-hidden">A BKV csoport tagjai és elérhetőségeik</caption>
+      <thead class="visually-hidden"><tr><th scope="col">Név</th><th scope="col">Neptun-kód</th><th scope="col">E-mail-cím</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Biliczki Bence</th><td>EY25VM</td><td><a href="mailto:bence.biliczki@student.uni-miskolc.hu">bence.biliczki@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Jancsurák Napsugár</th><td>DBANML</td><td><a href="mailto:napsugar.jancsurak@student.uni-miskolc.hu">napsugar.jancsurak@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Boda Noémi</th><td>HLNWIU</td><td><a href="mailto:noemi.boda@student.uni-miskolc.hu">noemi.boda@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Gaál Botond</th><td>COP0ZM</td><td><a href="mailto:botond.gaal@student.uni-miskolc.hu">botond.gaal@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Tóth Sebestyén Bence</th><td>EEBYCX</td><td><a href="mailto:sebestyen.bence.toth@student.uni-miskolc.hu">sebestyen.bence.toth@student.uni-miskolc.hu</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</header><nav class="document-toc" aria-label="Tartalomjegyzék">
+<h2>Tartalomjegyzék</h2>
+<ul>
+<li><a href="#h.45jiv5hswyyh">1. Bevezetés</a></li>
+<li><a href="#h.if0tuj9oi14j">2. A csoport tagjai</a></li>
+<li><a href="#h.msfq6esc5eta">3. Fejlesztési terv</a></li>
+<li><a href="#h.9tywv64s91hk">4. Használni tervezett nyelvek, környezetek és eszközök</a></li>
+<li><a href="#h.f43dw2rwnzvv">5. Tervezett részeredmények</a></li>
+<li><a href="#h.3vfi3tdofqbs">6. Tesztelési követelmények</a></li>
+<li><a href="#h.vouxrxe9nund">7. Bemutatás és szállítás</a></li>
+<li><a href="#h.5yk2f1jpmy0y">8. Információforrások</a></li>
+</ul>
+</nav><article id="document-content"><span id="1"></span><h2 id="h.45jiv5hswyyh">1. Bevezetés</h2>
+<p>A GombAPP önálló, fiók nélkül használható Android-alkalmazás. Kamerával készített vagy galériából kiválasztott fotóból, felhasználói jóváhagyás és internetkapcsolat mellett ad előzetes fajjelölteket a Kindwise mushroom.id segítségével. A Lexikon és a fajadatlap a Kindwise és az iNaturalist elérhető adatait használja. A fotók, azonosítási előzmények és kedvencek helyben tárolódnak. A találat nem igazolja a gomba fogyaszthatóságát.</p>
+<span id="2"></span><h2 id="h.if0tuj9oi14j">2. A csoport tagjai</h2>
+<p>Csapatunk a Boldog Kicsi Vendégmunkások (BKV). Boda Noémi a felületterveken, Gaál Botond az Android-felületen, Tóth Sebestyén Bence az alkalmazás vezérlési és API-integrációs rétegén, Jancsurák Napsugár a helyi adattárolási modellen, Biliczki Bence a tesztelésen dolgozik.</p>
+<span id="3"></span><h2 id="h.msfq6esc5eta">3. Fejlesztési terv</h2>
+<p>Az első hónap feladata a rendszerterv, a képernyők és a helyi adattárolási modell kidolgozása. A második hónapban a kamerás és galériás képválasztás, a jóváhagyás, a Kindwise-felismerés, a fajadatlap, a lexikonkeresés és a Kedvencek működő változata készül el. A harmadik hónap a hibakezelés, az offline mentés és visszaolvasás, a különböző Android-eszközök és a külső integrációk tesztelésére, majd a hibajavításra szolgál.</p>
+<span id="4"></span><h2 id="h.9tywv64s91hk">4. Használni tervezett nyelvek, környezetek és eszközök</h2>
+<p>A fejlesztés vízesésmodell szerint, Trello-feladatkövetéssel zajlik. A felületek Figmában, az adatkapcsolatok ERDPlusban tervezhetők. A mobilalkalmazás Java vagy Kotlin nyelven, Android Studióban készül; a felület Material Design 3 alapelveket, a kamera CameraX-et használ. Az Android-alkalmazás HTTPS-en közvetlenül hívja a Kindwise mushroom.id és az iNaturalist API-ját. A StorageRepository és PhotoStore helyi adattárolást biztosít. A konkrét adatbázis-kezelő technológiát és az ER-, illetve relációs sémát a rendszerterv jelenlegi változata még nem rögzíti.</p>
+<span id="5"></span><h2 id="h.f43dw2rwnzvv">5. Tervezett részeredmények</h2>
 <p>A dokumentációt négy ütemben készítjük el. A funkciók működését leíró követelményspecifikáció a 2. hét végére írjuk össze. A UI/UX design tervet az 5. hét végére készül el. Az API fejlesztői dokumentációt a 8. hét végére dolgozzuk ki. Végül a 11. hét végére a  felhasználói kézikönyv is elkészül.</p>
-<span id="h.3vfi3tdofqbs"></span><h1 id="6">6. Tesztelési követelmények</h1>
-<p>A megbízható működést különböző tesztek készítésével és végrehajtásával garantáljuk, ahol 80%-os kódlefedettség elérése az elvárás. Ennek eléréséhez automatizált unit teszteket alkalmazunk az egyes komponensek vizsgálatára. Emelett automatizált integrációs tesztekkel is vizsgáljuk az alrendszerek együttműködését.</p>
-<span id="h.vouxrxe9nund"></span><h1 id="7">7. Bemutatás és szállítás</h1>
-<p>A 12. Héten a fejlesztés zárásaként kerül sor a projekt bemutatásra és szállítására. A prezentáció során mutatjuk be a teljesen működőképes mobilalkalmazást valós környezetben. Szemléltetjük a gombafelismerés folyamatát, valamint a személyes logbook használatát.</p>
-<p>A szállítás digitálisan történik, GitHubon keresztül. Itt elérhetővé tesszük az alkalmazást, a forráskódokat és a dokumentációkat is.</p>
-<span id="h.5yk2f1jpmy0y"></span><h1 id="8">8. Információforrások</h1>
-<p>A projekt működésének hátterét két információforrás biztosítja. Az egyik az iNaturalist API dokumentáció, ami a növény- és gombarendszertani adatok, fajmeghatározó algoritmusok és a biológiai referencia-adatbázis integrálásának hivatalos technikai útmutatója. A másik pedig a Wikipédia API, ami a felismert gombafajokhoz tartozó leírások, jellegzetességek dinamikus lekérdezésére szolgáló adatforrás.</p>
-</main>
-</body>
-</html>
+<span id="6"></span><h2 id="h.3vfi3tdofqbs">6. Tesztelési követelmények</h2>
+<p>Az automatizált egység- és integrációs tesztek kiterjednek a kép-előkészítésre, a küldés előtti jóváhagyásra, a hálózati és szolgáltatói hibákra, a felismerési eredmények mentésére, a lexikonkeresésre és a Kedvencek offline működésére. Ellenőrizni kell a nevek és kedvencek visszaolvasását újraindítás után, a hiányzó mezőket, a nem gombát ábrázoló képet, a mentési hibát és a kötelező figyelmeztetéseket. A belső kódlefedettségi cél 80%.</p>
+<span id="7"></span><h2 id="h.vouxrxe9nund">7. Bemutatás és szállítás</h2>
+<p>A 12. héten a bemutató a kamerás és galériás felismerést, a kép jóváhagyását és későbbre mentését, a rangsorolt találatokat, a fajadatlapot, a Lexikont és az offline Kedvenceket szemlélteti. A szállítás digitálisan, GitHubon történik; az Android-kiadáshoz a forráskód és a dokumentáció is elérhető.</p>
+<span id="8"></span><h2 id="h.5yk2f1jpmy0y">8. Információforrások</h2>
+<p>A képfelismerés és a részletes gombaadatok integrációját a Kindwise mushroom.id, a taxonkeresést, a neveket, a képeket és az elérhető természetvédelmi adatokat az iNaturalist interfészei határozzák meg. Az Android és CameraX dokumentációja a készülékfunkciók használatát támogatja. Az átvett fajadatokhoz a rendszerterv szerinti forrás- és licencadatok tartoznak.</p>
+</article></main></body></html>

@@ -1,683 +1,374 @@
 <!DOCTYPE html>
-<html lang="hu">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Analízis modell</title>
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-      }
-      h1 {
-        margin: 30px 20px ;
-      }
-      h2 {
-        margin: 20px 30px ;
-      }
-      h3 {
-        margin: 10px 40px;
-      }
-      p {
-        margin: 10px 40px;
-      }
-      table {
-        margin: 10px 40px;
-      }
-      ol {
-        margin: 5px 10px;
-      }
-      ul {
-        margin: 5px 10px;
-      }
-      li {
-        margin: 5px 10px;
-      }
-      .under_dev {
-        color: gray;
-      }
-      h4 { margin: 10px 40px; }
-      img { display: block; max-width: 100%; height: auto; }
-      li p { margin: 0; }
-      h1, h2, h3 { overflow-wrap: anywhere; }
-      .source-note { overflow-wrap: anywhere; }
-      .cover-title { overflow-wrap: anywhere; }
-      @media (max-width: 640px) {
-        p, table { margin-left: 16px; margin-right: 16px; }
-        h1 { margin-left: 16px; margin-right: 16px; }
-        h2, h3, h4 { margin-left: 20px; margin-right: 16px; }
-        table { width: calc(100% - 32px); table-layout: fixed; overflow-wrap: anywhere; }
-        td p { margin: 0; }
-      }
-
-      h4 { margin: 10px 40px; }
-      .table-scroll { overflow-x: auto; }
-      img { max-width: 100%; height: auto; }
-      figure { margin: 20px 40px; }
-      figcaption { margin-top: 10px; }
-      td p, th p, li p { margin: 0; }
-      main p, main li { overflow-wrap: anywhere; }
-      @media (max-width: 640px) { figure { margin: 16px; } }
-    </style>
-    <link rel="stylesheet" href="../navigation.css">
-</head>
-  <body>
-<nav class="site-nav" aria-label="Fő navigáció">
-  <div class="site-nav__inner">
-    <a class="site-nav__brand" href="../index.html">GombApp · BKV</a>
-    <div class="site-nav__links">
-      <a href="../index.html">Feladatok</a>
-      <a href="projektterv.html">Projektterv</a>
-      <a href="vizio.html">Vízió</a>
-      <a href="szoftver-kovetelmeny.html">Követelményspecifikáció</a>
-      <a href="felhasznaloi-dokumentacio.html">Felhasználói dokumentáció</a>
-      <a href="analizis-modell.html" aria-current="page">Analízis modell</a>
-    </div>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Analízis modell – GombApp</title><link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../documents.css"></head><body><nav class="site-nav" aria-label="Fő navigáció"><div class="site-nav__inner"><a class="site-nav__brand" href="../index.html">GombApp · BKV</a><div class="site-nav__links"><a href="../index.html">Feladatok</a><a href="projektterv.html">Projektterv</a><a href="vizio.html">Vízió</a><a href="szoftver-kovetelmeny.html">Követelményspecifikáció</a><a href="felhasznaloi-dokumentacio.html">Felhasználói dokumentáció</a><a href="analizis-modell.html" aria-current="page">Analízis modell</a><a href="rendszertervezes.html">Rendszertervezés</a></div></div></nav><main class="documentation"><header class="document-header document-cover">
+  <div class="document-cover__metadata">
+    <p><span>Csoport neve:</span> Boldog Kicsi Vendégmunkások (BKV)</p>
+    <p><span>Feladat sorszáma:</span> H4</p>
+    <p><span>Feladat címe:</span> Analízis modell</p>
   </div>
-</nav>
-
-
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="left" lang="hu-HU"><font style="font-size: 22pt;" size="6">Csoport
-neve: Boldog Kicsi Vendégmunkások (BKV)</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><font style="font-size: 22pt;" size="6">Feladat sorszáma: H4</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><font style="font-size: 22pt;" size="6">Feladat
-címe: Analízis modell</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font style="font-size: 26pt;" size="6"><b><span class="cover-title">ANALÍZIS MODELL</span></b></font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font size="4">Gyakorlatvezető::</font></p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font style="font-size: 22pt;" size="6">Sátán Ádám</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="left" lang="hu-HU"><font style="font-size: 16pt;" size="4">Csoport
-tagok:</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><br>
-
-</p>
-
-<table border="1" cellpadding="4" cellspacing="3" width="90%">
-
-	<colgroup><col width="118">
-	<col width="75">
-	<col width="264">
-	</colgroup><tbody >
-    <tr valign="top">
-
-		<td width="118">
-
-      <p align="left" lang="hu-HU"><font size="3">Biliczki Bence</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">EY25VM</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">bence.biliczki@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top">
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Jancsurák Napsugár</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">DBANML</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">napsugar.jancsurak@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top">
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Boda Noémi</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">HLNWIU</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">noemi.boda@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top" >
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Gaál Botond</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">COP0ZM</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">botond.gaal@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top" >
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Tóth Sebestyén Bence</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">EEBYCX</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">sebestyen.bence.toth@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-  </tbody>
-</table>
-
-<p style="margin-bottom: 0cm;" align="left"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="right" lang="hu-HU"><font size="4">2026. 11. 11.</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-
-
-
-
-    <hr>
-<h2>Verziótörténet</h2>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Dátum</strong></p>
-</th><th scope="col"><p><strong>Verzió</strong></p>
-</th><th scope="col"><p><strong>Módosítás</strong></p>
-</th><th scope="col"><p><strong>Szerző</strong></p>
-</th></tr>
-<tr><td></td><td></td><td></td><td></td></tr>
-</tbody></table></div>
-<hr>
+  <h1 class="document-cover__title">ANALÍZIS MODELL</h1>
+  <div class="document-cover__supervisor">
+    <p>Gyakorlatvezető:</p>
+    <p class="document-cover__supervisor-name">Sátán Ádám</p>
+  </div>
+  <p class="document-cover__members-label">Csoport tagok:</p>
+  <div class="table-scroll document-cover__members" tabindex="0" role="region" aria-label="Csoporttagok">
+    <table>
+      <caption class="visually-hidden">A BKV csoport tagjai és elérhetőségeik</caption>
+      <thead class="visually-hidden"><tr><th scope="col">Név</th><th scope="col">Neptun-kód</th><th scope="col">E-mail-cím</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Biliczki Bence</th><td>EY25VM</td><td><a href="mailto:bence.biliczki@student.uni-miskolc.hu">bence.biliczki@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Jancsurák Napsugár</th><td>DBANML</td><td><a href="mailto:napsugar.jancsurak@student.uni-miskolc.hu">napsugar.jancsurak@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Boda Noémi</th><td>HLNWIU</td><td><a href="mailto:noemi.boda@student.uni-miskolc.hu">noemi.boda@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Gaál Botond</th><td>COP0ZM</td><td><a href="mailto:botond.gaal@student.uni-miskolc.hu">botond.gaal@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Tóth Sebestyén Bence</th><td>EEBYCX</td><td><a href="mailto:sebestyen.bence.toth@student.uni-miskolc.hu">sebestyen.bence.toth@student.uni-miskolc.hu</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</header><nav class="document-toc" aria-label="Tartalomjegyzék">
 <h2>Tartalomjegyzék</h2>
-<nav aria-label="Tartalomjegyzék"><ul>
-<li style="margin-left: 0px"><a href="#1">1. Bevezetés</a></li>
-<li style="margin-left: 0px"><a href="#2">2. Kezdeti osztálydiagram</a></li>
-<li style="margin-left: 20px"><a href="#2.1">2.1. Osztálydiagram</a></li>
-<li style="margin-left: 20px"><a href="#2.2">2.2. Osztályok felsorolása</a></li>
-<li style="margin-left: 20px"><a href="#2.3">2.3. Alrendszerek</a></li>
-<li style="margin-left: 40px"><a href="#2.3.1">2.3.1. Felismerés alrendszer</a></li>
-<li style="margin-left: 40px"><a href="#2.3.2">2.3.2. Gombaismeret alrendszer</a></li>
-<li style="margin-left: 40px"><a href="#2.3.3">2.3.3. Kedvencek alrendszer</a></li>
-<li style="margin-left: 40px"><a href="#2.3.4">2.3.4. Technikai diagnosztika</a></li>
-<li style="margin-left: 0px"><a href="#3">3. Az első alrendszer modellje</a></li>
-<li style="margin-left: 20px"><a href="#3.1">3.1. Statikus modell</a></li>
-<li style="margin-left: 40px"><a href="#3.1.1">3.1.1. Kapcsolatok pontosítása</a></li>
-<li style="margin-left: 40px"><a href="#3.1.2">3.1.2. Attribútumok azonosítása</a></li>
-<li style="margin-left: 40px"><a href="#3.1.3">3.1.3. Bázisosztályok keresése</a></li>
-<li style="margin-left: 20px"><a href="#3.2">3.2. Dinamikus modell</a></li>
-<li style="margin-left: 40px"><a href="#3.2.1">3.2.1. UC-01 – Képalapú gombafelismerés</a></li>
-<li style="margin-left: 40px"><a href="#3.2.3">3.2.3. Modellezési döntések és kapcsolódások</a></li>
-<li style="margin-left: 20px"><a href="#3.3">3.3. Funkcionális modell</a></li>
-<li style="margin-left: 40px"><a href="#3.3.1">3.3.1. UC-01 – Képalapú felismerés adatfeldolgozása</a></li>
-<li style="margin-left: 40px"><a href="#3.3.3">3.3.3. Adatáramlások és alrendszerhatárok</a></li>
-<li style="margin-left: 40px"><a href="#3.3.4">3.3.4. Feldolgozási szabályok</a></li>
-<li style="margin-left: 20px"><a href="#3.4">3.4. Operációk azonosítása</a></li>
-<li style="margin-left: 40px"><a href="#3.4.1">3.4.1. Az operációk azonosításának szempontjai</a></li>
-<li style="margin-left: 40px"><a href="#3.4.2">3.4.2. A Felismerés alrendszer osztályainak operációi</a></li>
-<li style="margin-left: 40px"><a href="#3.4.3">3.4.3. Új vezérlőosztály és a modell pontosítása</a></li>
-<li style="margin-left: 40px"><a href="#3.4.4">3.4.4. Operációkkal kiegészített osztálydiagram</a></li>
-<li style="margin-left: 40px"><a href="#3.4.5">3.4.5. Elő- és utófeltételek, modellinvariánsok</a></li>
-<li style="margin-left: 20px"><a href="#3.5">3.5. Az analízismodell osztálydiagramja</a></li>
-<li style="margin-left: 40px"><a href="#3.5.1">3.5.1. Összesített osztálydiagram</a></li>
-<li style="margin-left: 40px"><a href="#3.5.2">3.5.2. Kapcsolatok és számosságok értelmezése</a></li>
-<li style="margin-left: 40px"><a href="#3.5.3">3.5.3. A modell határai és további pontosítások</a></li>
-<li style="margin-left: 20px"><a href="#3.6">3.6. Az analízismodell osztályainak listája</a></li>
-<li style="margin-left: 40px"><a href="#3.6.1">3.6.1. Fénykép</a></li>
-<li style="margin-left: 40px"><a href="#3.6.2">3.6.2. Azonosítás</a></li>
-<li style="margin-left: 40px"><a href="#3.6.3">3.6.3. Fajjelölt</a></li>
-<li style="margin-left: 40px"><a href="#3.6.4">3.6.4. Felismerésvezérlő</a></li>
-<li style="margin-left: 40px"><a href="#3.6.5">3.6.5. Gombafaj</a></li>
-<li style="margin-left: 40px"><a href="#3.6.7">3.6.7. Felhasználó</a></li>
-<li style="margin-left: 40px"><a href="#3.6.10">3.6.10. Kedvenc</a></li>
-</ul></nav>
-<p class="document-note">A szöveg a közös dokumentum javasolt módosításait is tartalmazza. A forrásban frissítésre jelölt diagramok korábbi változatukban szerepelnek.</p>
-<main id="document-content">
-<span id="h.kar2836cjzn1"></span><h1 id="1">1. Bevezetés</h1>
-<p>Az analízismodell a Vízió és a szoftverkövetelmény-specifikáció (SRS) alapján mutatja be a GombAPP fő funkcióit és a hozzájuk tartozó adatok kapcsolatait. Az Android-alkalmazás a felhasználó jóváhagyása után a Kindwise mushroom.id szolgáltatásnak küldi a kamerával készített vagy az eszközről kiválasztott fényképet. A szolgáltatás előzetes fajjelölteket ad. A fajlexikon és a fajadatlapok adatai az iNaturalistból érkeznek. A Kedvencek listája az eszközön tárolódik, így internetkapcsolat nélkül is megnyitható. </p>
-<h1 id="2">2. Kezdeti osztálydiagram</h1>
-<p>A GombAPP kezdeti osztálydiagramja az SRS felismerési (UC-01), fajadatlap-megtekintési (UC-02), lexikonkeresési (UC-03) és kedvenckezelési (UC-05) használati esetei alapján azonosítja a rendszer legfontosabb fogalmait és azok kapcsolatait. A modell áttekintő jellegű; a számosságok, attribútumok és operációk részletes meghatározására az alrendszerek elemzése során kerül sor.</p>
-<span id="h.83wawdmpofqa"></span><h2 id="2.1">2.1. Osztálydiagram</h2>
-<p>Az osztálydiagram a képalapú felismerés, a fajlexikon és a Kedvencek kezeléséhez szükséges osztályokat mutatja be.<img src="assets/analizis-modell-doc-1.png" alt="Analízis modell – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 602px; vertical-align: top;"> </p>
-<p>1. ábra. A korábbi osztálydiagram. Frissítendő a 2.2. pont szerinti osztályokra és kapcsolatokra.<em></em></p>
-<span id="h.j6p4kf509p26"></span><h2 id="2.2">2.2. Osztályok felsorolása</h2>
-<ul><li>Felhasználó<ul><li>Az alkalmazás használója, aki felismerést indít, fajadatlapot nyit meg és kedvenc fajokat ment.</li></ul></li><li>Fénykép<ul><li>A kamerával készített vagy az eszközről kiválasztott kép, amelyet a felhasználó online felismeréshez adhat meg.</li></ul></li><li>Azonosítás<ul><li>A fénykép alapján végzett előzetes fajfelismerés és annak feldolgozási állapota.</li></ul></li><li>Fajjelölt<ul><li>Az azonosítás egyik lehetséges eredménye.</li></ul></li><li>Gombafaj<ul><li>Az iNaturalistban azonosítható fajrekord. Az alkalmazás az elérhető fajneveket, rendszertani adatokat és a fajoldal hivatkozását jeleníti meg.</li></ul></li><li>Lexikonvezérlő<ul><li>Az iNaturalist fajadatait kéri le a kereséshez és a fajadatlaphoz</li></ul></li><li>Kedvenc<ul><li>Az eszközön tárolt bejegyzés, amely a kedvenc faj azonosítóját és megjelenített nevét tartalmazza.</li></ul>
-</li></ul>
-<span id="h.d8icpfxqgya5"></span><h2 id="2.3">2.3. Alrendszerek</h2>
-<p>Az osztályokat három alrendszerbe soroljuk: Felismerés, Gombaismeret és Kedvencek.</p>
-<p><img src="assets/analizis-modell-doc-2.png" alt="Analízis modell – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 504px; vertical-align: top;"> </p>
-<p>2. ábra. A korábbi alrendszerábra. Frissítendő a Felismerés, a Gombaismeret és a Kedvencek alrendszerekre.<em></em></p>
-<span id="h.lp5p1yb4e8b4"></span><h3 id="2.3.1">2.3.1. Felismerés alrendszer</h3>
-<p>Osztályai: Fénykép, Azonosítás, Fajjelölt. A kamerával készített vagy az eszközről kiválasztott fénykép online felismerését az UC-01 írja le. Az alkalmazás a jóváhagyott fotót közvetlenül a Kindwise mushroom.id szolgáltatásnak küldi..</p>
-<span id="h.lqdrtn9eb3j2"></span><h3 id="2.3.2">2.3.2. Gombaismeret alrendszer</h3>
-<p>Osztályai: Gombafaj, Fajleírás és Lexikonvezérlő. A Lexikonvezérlő a Fajadatforrás interfészen keresztül kéri le az iNaturalist adatait a fajadatlaphoz (UC-02) és a lexikonkereséshez (UC-03). A Gombafaj az azonosítható fajrekordot, a Fajleírás pedig az adatlap elérhető leíró tartalmát képviseli.</p>
-<span id="h.5odknredo0qg"></span><h3 id="2.3.3">2.3.3. Kedvencek alrendszer</h3>
-<p>A helyi lista bejegyzéseit a Kedvenc osztály képviseli. A Felhasználó a műveleteket kezdeményező szereplő. Az UC-05 szerint helyben menti, listázza és eltávolítja a kedvenc fajokat.</p>
-<span id="h.8bzuphxjy2oi"></span><h3 id="2.3.4">2.3.4. Technikai diagnosztika</h3>
-<p>A technikai diagnosztika az alkalmazás karbantartását segíti. A hibajelzések kezelése a három funkcionális alrendszert támogató feladat. </p>
-<p>A Kindwise mushroom.id és az iNaturalist a rendszerhatáron kívüli szolgáltatások. A Felismerés az előbbitől kap fajjelölteket, a Gombaismeret az utóbbitól kér le fajadatokat. A Kedvencek az eszközön tárolt fajazonosítók és nevek alapján működik. Az alrendszerek részletes modelljeit a következő fejezetek tartalmazzák.</p>
-<span id="h.4dkkctdrux12"></span><h1 id="3">3. Az első alrendszer modellje</h1>
-<p>Az elsőként vizsgált Felismerés alrendszer a fényképek rögzítését, a felhasználó által jóváhagyott képalapú azonosítást és a fajjelöltek kezelését fogja össze. A Felismerés az UC-01-et valósítja meg. A találati listából az iNaturalist fajadatlapja nyitható meg (UC-02), ahonnan a faj helyben menthető a Kedvencekhez (UC-05). A felismeréshez internetkapcsolat szükséges. A kapcsolat visszatérése után a felhasználó az eszközéről választ fényképet, és új kérést hagy jóvá.</p>
-<p>A statikus modell a kezdeti osztálydiagram három belső osztályát (Fénykép, Azonosítás, Fajjelölt) pontosítja. A Felhasználó és a Gombafaj más alrendszerekhez tartoznak, de az együttműködés megértéséhez itt is szerepelnek.</p>
-<span id="h.kjox9v7rikvd"></span><h2 id="3.1">3.1. Statikus modell</h2>
-<span id="h.ev3hglcmefgd"></span><h3 id="3.1.1">3.1.1. Kapcsolatok pontosítása</h3>
-<p>A kezdeti modell kapcsolatait az alábbi szerepkörökkel és számosságokkal egészítjük ki.</p>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Kapcsolat</strong></p>
-</th><th scope="col"><p><strong>Számosság</strong></p>
-</th><th scope="col"><p><strong>Jelentése</strong></p>
-</th></tr>
-<tr><td><p>Felhasználó – Azonosítás</p>
-</td><td><p>Egy felhasználóhoz 0.. azonosítás tartozhat; egy azonosítást 1 felhasználó kezdeményez.</p>
-</td><td><p>A felhasználó a fénykép ellenőrzése és a továbbítás jóváhagyása után indít azonosítást.</p>
-</td></tr>
-<tr><td><p>Fénykép – Azonosítás</p>
-</td><td><p>Egy fényképhez 0.. azonosítás tartozhat; egy azonosítás 1 fényképet dolgoz fel.</p>
-</td><td><p>Az eszközön lévő képhez nem szükséges azonosításnak tartoznia. Ugyanazzal a képpel a felhasználó új felismerést indíthat, ha ismét kiválasztja és jóváhagyja a beküldést.</p>
-</td></tr>
-<tr><td><p>Azonosítás – Fajjelölt</p>
-</td><td><p>Egy azonosítás 0.. fajjelöltet eredményezhet; minden fajjelölt 1 azonosításhoz tartozik.</p>
-</td><td><p>Sikertelen vagy találat nélküli feldolgozáskor nem keletkezik fajjelölt; több lehetséges találat esetén jelöltlista jön létre.</p>
-</td></tr>
-<tr><td><p>Fajjelölt – Gombafaj</p>
-</td><td><p>Egy fajjelölt 0..1 gombafajhoz rendelhető; egy gombafajra 0.. fajjelölt hivatkozhat.</p>
-</td><td><p>A külső szolgáltatás által javasolt faj csak akkor kapcsolódik lexikonrekordhoz, ha a megfeleltetés elvégezhető.</p>
-</td></tr>
-</tbody></table></div>
-<p>A pontosítás indokai:</p>
-<ul><li>Az UC-01 alapján egy felismerés több lehetséges fajt javasolhat, de találat nélkül is lezárulhat. Ez indokolja a <em>Fajjelölt</em> oldali 0..* számosságot.</li><li>A <em>Fajjelölt</em> és a <em>Gombafaj</em> külön fogalom: az előbbi egy nem igazolt felismerési javaslat, az utóbbi a lexikon fajrekordja. A közöttük lévő kapcsolat ezért opcionális.</li><li>Az <em>Azonosítás</em> és a <em>Fajjelölt</em> között kompozíciót alkalmazunk, mert a jelölt az adott felismerési eredmény része, önálló felismerési esemény nélkül nincs értelme.</li></ul>
-<p><strong>Biztonsági alapelv</strong></p>
-<p>A fajjelölt nem minősül biztos fajmeghatározásnak. A modellben nincs „fogyasztásra jóváhagyott” vagy „szakértő által igazolt” azonosítási állapot; a felhasználói felületen az SRS-ben előírt szakértői figyelmeztetést kell megjeleníteni.</p>
-<span id="h.y9hbjilyoewm"></span><h3 id="3.1.2">3.1.2. Attribútumok azonosítása</h3>
-<p>A statikus modellben az osztályokhoz egyelőre a működés szempontjából legfontosabb adatokat rendeljük. A végleges adattípusokat, tárolási módokat és validálási szabályokat a rendszertervezés részletezi.</p>
-<p>Fénykép</p>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Attribútum</strong></p>
-</th><th scope="col"><p><strong>Javasolt típus</strong></p>
-</th><th scope="col"><p><strong>Jelentése</strong></p>
-</th></tr>
-<tr><td><p>kepAzonosito</p>
-</td><td><p>Azonosító</p>
-</td><td><p>A fénykép egyedi azonosítója.</p>
-</td></tr>
-<tr><td><p>allomanyHivatkozas</p>
-</td><td><p>Szöveg</p>
-</td><td><p>A képfájl helyi elérési vagy tárolási hivatkozása.</p>
-</td></tr>
-<tr><td><p>rogzitesIdopontja</p>
-</td><td><p>DátumIdő</p>
-</td><td><p>A fénykép rögzítésének vagy kiválasztásának időpontja.</p>
-</td></tr>
-<tr><td></td><td></td><td></td></tr>
-<tr><td><p>mentesiAllapot</p>
-</td><td><p>Felsorolás</p>
-</td><td><p>Jelzi, hogy a kép rendelkezésre áll-e és mentése sikerült-e.</p>
-</td></tr>
-<tr><td></td><td></td><td></td></tr>
-</tbody></table></div>
-<p>Azonosítás</p>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Attribútum</strong></p>
-</th><th scope="col"><p><strong>Javasolt típus</strong></p>
-</th><th scope="col"><p><strong>Jelentése</strong></p>
-</th></tr>
-<tr><td><p>azonositasAzonosito</p>
-</td><td><p>Azonosító</p>
-</td><td><p>Egy felismerési próbálkozás egyedi azonosítója.</p>
-</td></tr>
-<tr><td><p>inditasIdopontja</p>
-</td><td><p>DátumIdő</p>
-</td><td><p>A jóváhagyott feldolgozás indításának időpontja.</p>
-</td></tr>
-<tr><td><p>feldolgozasiAllapot</p>
-</td><td><p>Felsorolás</p>
-</td><td><p>A felismerés állapota, pl. folyamatban, találattal lezárult, nincs találat, sikertelen.</p>
-</td></tr>
-<tr><td><p>hibaLeiras</p>
-</td><td><p>Opcionális szöveg</p>
-</td><td><p>Hiba esetén a feldolgozást akadályozó probléma rövid leírása.</p>
-</td></tr>
-</tbody></table></div>
-<p>Fajjelölt</p>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Attribútum</strong></p>
-</th><th scope="col"><p><strong>Javasolt típus</strong></p>
-</th><th scope="col"><p><strong>Jelentése</strong></p>
-</th></tr>
-<tr><td><p>jeloltAzonosito</p>
-</td><td><p>Azonosító</p>
-</td><td><p>Az adott felismerési eredményen belüli fajjelölt azonosítója.</p>
-</td></tr>
-<tr><td><p>javasoltNev</p>
-</td><td><p>Szöveg</p>
-</td><td><p>A külső felismerő által visszaadott fajmegnevezés, ha elérhető.</p>
-</td></tr>
-<tr><td><p>talalatiSorrend</p>
-</td><td><p>Egész szám</p>
-</td><td><p>A jelölt megjelenítési sorrendje a találati listában.</p>
-</td></tr>
-<tr><td><p>kulsoFajAzonosito</p>
-</td><td><p>Opcionális szöveg</p>
-</td><td><p>A szolgáltatás által használt taxon- vagy fajazonosító, ha elérhető.</p>
-</td></tr>
-<tr><td><p>bizonytalansagiInformacio</p>
-</td><td><p>Opcionális szöveg</p>
-</td><td><p>A szolgáltatás által ténylegesen biztosított bizonytalansági vagy értékelési információ.</p>
-</td></tr>
-</tbody></table></div>
-<p>Az attribútumok kiválasztásának indokai:</p>
-<ul><li>A képfájlra mutató hivatkozás a felhasználó által kiválasztott képet azonosítja az aktuális kéréshez.</li><li>A találat nélküli eredményt megkülönböztetjük a technikai hibától. Egy szabályosan feldolgozott, de találat nélküli kép nem azonos egy megszakadt vagy sikertelen kéréssel (UC-01).</li><li> A bizonytalansági információ opcionális. Számszerű bizonyossági érték csak akkor használható, ha a külső szolgáltatás ilyet valóban szolgáltat, és jelentése ismert (FR-01.3); ebből a rendszer nem vezethet le fogyaszthatósági garanciát.</li></ul>
-<span id="h.c0yaru82bwd"></span><h3 id="3.1.3">3.1.3. Bázisosztályok keresése</h3>
-<ul><li>Megvizsgáltuk, hogy a Fénykép, Azonosítás és Fajjelölt osztályokban található-e olyan közös feladat vagy adattartalom, amely egy bázisosztály létrehozását indokolja.</li><li>Mindhárom osztályhoz tartozhat azonosító, és több esetben időadat is szerepel. Ezek azonban általános nyilvántartási jellemzők, nem bizonyítanak közös szerepet vagy öröklési kapcsolatot. Az osztályok felelőssége eltérő: a <em>Fénykép</em> képadatot képvisel, az <em>Azonosítás</em> feldolgozási eseményt, a <em>Fajjelölt</em> pedig egy eredmény részét.</li><li>Döntés: a jelenlegi analízismodellben nem vezetünk be bázisosztályt. A három osztály önálló marad. Ha a részletes tervezéskor több, valóban közös működésű objektumot azonosítunk, az általánosítást akkor vizsgáljuk felül. A külső felismerő szolgáltatás sem bázisosztály: külön integrációs szereplő.</li></ul>
-<p>Pontosított osztálydiagram (átmeneti munkaábra):</p>
-<p><img src="assets/analizis-modell-doc-4.png" alt="Analízis modell – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 587px; vertical-align: top;"></p>
-<p><em>3. ábra. A Felismerés alrendszer pontosított osztálydiagramja. A Felhasználó, Gombafaj és Naplóbejegyzés más alrendszerekhez tartozó külső osztályok; ezek kapcsolatainak teljes kidolgozása a saját alrendszerükben történik. Az opcionális attribútumok a táblázatokban jelöltek, a diagramon az áttekinthetőség érdekében nem kaptak külön jelzést.</em></p>
-<p>A fentiek alapján a statikus modell rögzíti az azonosításhoz szükséges fő objektumokat és kapcsolataikat. Az állapotváltozásokat és a használati esetek időbeli lefutását a 3.2. Dinamikus modell vizsgálja; az osztályok operációit később, a 3.4. Operációk azonosítása fejezetben határozzuk meg.</p>
-<span id="h.l7lot36qhvta"></span><h2 id="3.2">3.2. Dinamikus modell</h2>
-<p>A dinamikus modell az UC-01 online felismerési folyamatát mutatja be a képkiválasztástól a találati lista vagy a hiba megjelenítéséig. A szekvenciadiagramok az együttműködő szereplőket és az üzenetek időbeli sorrendjét, az állapotdiagramok az Azonosítás és a Fénykép objektumok életciklusát rögzítik. A szekvenciadiagram résztvevői a felhasználó, az Android-alkalmazás és a Kindwise. Az alkalmazás közvetlenül a Kindwise-nak küldi a jóváhagyott képet.</p>
-<span id="h.lg1y8mfmzotm"></span><h3 id="3.2.1">3.2.1. UC-01 – Képalapú gombafelismerés</h3>
-<p><strong>Előfeltétel:</strong> a kliens működik, elérhető egy felhasználható fénykép, valamint online kapcsolat és külső felismerő szolgáltatás áll rendelkezésre. Kamerás rögzítéshez megfelelő engedély szükséges.</p>
-<p><strong>Szokásos működés:</strong></p>
-<ol><li>A felhasználó elindítja a felismerést, majd fényképet készít vagy korábban készített képet választ.</li><li>A kliens előnézetet mutat, és kifejezett felhasználói jóváhagyást kér a képfeldolgozáshoz.</li><li>Az Android-alkalmazás a jóváhagyott fényképet közvetlenül a Kindwise mushroom.id szolgáltatásnak küldi.</li><li>Az Android-alkalmazás feldolgozza a Kindwise válaszát, és a találatokból Fajjelölt objektumokat hoz létre. A jelöltek – ha lehetséges – Gombafaj lexikonrekordhoz rendelhetők, de ez nem jelent bizonyított azonosságot.</li><li>A kliens megjeleníti a lehetséges találatokat, a rendelkezésre álló bizonytalansági információt és a kötelező figyelmeztetést a gombaszakellenőri ellenőrzés szükségességéről.</li><li>A felhasználó a választott jelölt adatlapját megnyithatja; ez az UC-02 használati esethez tartozik.</li></ol>
-<p><img src="assets/analizis-modell-doc-6.png" alt="Analízis modell – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 573px; vertical-align: top;"></p>
-<p><em>4. ábra. UC-01 – Képalapú gombafelismerés szekvenciadiagramja.</em></p>
-<p>Az Azonosítás objektum a jóváhagyott kérés indításától Folyamatban állapotú. Ezt három különböző lezárás követheti: Találattal lezárult (egy vagy több fajjelölt), Nincs találat (szabályos feldolgozás, de nulla jelölt), illetve Sikertelen (kapcsolati vagy feldolgozási hiba). A technikai hiba tehát nem keverhető össze a találat nélküli eredménnyel; egyik lezárt állapot sem jelent szakértői igazolást vagy fogyasztási engedélyt.</p>
-<p><img src="assets/analizis-modell-doc-3.png" alt="Analízis modell – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 573px; vertical-align: top;"></p>
-<p><em>5. ábra. Az Azonosítás osztály állapotdiagramja (UC-01).</em></p>
-<span id="h.k5qzz23mt0f5"></span><h3 id="3.2.3">3.2.3. Modellezési döntések és kapcsolódások</h3>
-<ul><li>A Fénykép és az Azonosítás eltérő életciklusú objektumok. Az eszközön lévő fényképhez nem szükséges Azonosításnak tartoznia; minden elindított Azonosítás egy fényképet dolgoz fel, és nulla vagy több Fajjelölt objektumot eredményezhet (3.1.1). A lehetséges fajjelöltek csak opcionálisan kapcsolhatók Gombafaj rekordhoz.</li><li>A szekvenciadiagramok a szokásos folyamatokat mutatják. A kameraengedély hiánya, a sérült kép, a hálózati hiba és a tárhelyhiány az SRS szerinti kivételes esetek; következményeik az állapotmodellekben jelennek meg. A részletes adatáramlásokat a 3.3. Funkcionális modell, az osztályok operációit a 3.4. Operációk azonosítása tárgyalja.</li></ul>
-<span id="h.y07qivnjmi2x"></span><h2 id="3.3">3.3. Funkcionális modell</h2>
-<p>A Felismerés alrendszer funkcionális modellje a 3.2. Dinamikus modell folyamatait egészíti ki a feldolgozási lépések és adatáramlások leírásával. Az adatfolyam a jóváhagyott képből indul, és a Kindwise válaszából előállított fajjelöltlistával vagy hibaüzenettel zárul. A modell fogalmi szintű: a konkrét API-végpontok, adattípusok és adatformátumok a rendszertervezésben pontosítandók.</p>
-<span id="h.qh4a3l76vya8"></span><h3 id="3.3.1">3.3.1. UC-01 – Képalapú felismerés adatfeldolgozása</h3>
-<p><strong>Bemenet:</strong> a felhasználó által készített vagy kiválasztott fénykép, valamint a feldolgozáshoz adott külön jóváhagyás. <strong>Kimenet:</strong> nulla vagy több Fajjelölt, a felismerés feldolgozási állapota és a kötelező szakértői figyelmeztetés.</p>
-<p>A feldolgozás fő lépései:</p>
-<ol><li><strong>Kép fogadása és ellenőrzése.</strong> A mobilkliens előnézetet biztosít, és ellenőrzi, hogy a kiválasztott fájl támogatott, olvasható és továbbítható-e. Sérült vagy nem támogatott kép nem kerül a külső szolgáltatáshoz.</li><li><strong>Küldés jóváhagyása.</strong> A képfeldolgozás csak a felhasználó kifejezett megerősítését követően indulhat; annak elmaradásakor nincs külső adattovábbítás (FR-01.2).</li><li><strong>Azonosítási kérés előállítása.</strong> Az Android-alkalmazás előkészíti a jóváhagyott képet a közvetlen Kindwise-beküldéshez. A tömörítés és átméretezés paramétereit a fájlméret, a feltöltési idő és a felismerési eredmény együttes mérésével kell kiválasztani. Az Azonosítás objektum a 3.1. fejezet szerinti feldolgozási állapotot kap.</li><li><strong>Külső válasz feldolgozása.</strong> Az Android-alkalmazás értelmezi a Kindwise válaszátAz Android-alkalmazás értelmezi a Kindwise válaszát, és a kapott javaslatokból nulla vagy több Fajjelölt objektumot képez. A lehetséges fajokat a rendelkezésre álló adatok alapján rendezi; a kapcsolódó Gombafaj rekord megkeresése opcionális.</li><li><strong>Eredmény megjelenítése.</strong> Találat esetén fajjelöltlista és forrásból származó bizonytalansági információ, találat hiányában egyértelmű „nincs találat” üzenet jelenik meg. Technikai hiba esetén a folyamat „sikertelen” állapotban zárul.</li><li><strong>Biztonsági tájékoztatás.</strong> A felület minden releváns eredménynél jelzi, hogy a képalapú azonosítás előzetes javaslat, és a fogyasztáshoz gombaszakellenőri vizsgálat szükséges (FR-01.3–FR-01.4).</li></ol>
-<p><em>8. ábra. UC-01 – A képalapú felismerés fő feldolgozási lépései.</em></p>
-<p><em>9. ábra. UC-08 – Az offline tárolás és a későbbi feldolgozás adatkezelési folyamata.</em></p>
-<span id="h.h9j041l4cka5"></span><h3 id="3.3.3">3.3.3. Adatáramlások és alrendszerhatárok</h3>
-<p>Az alábbi adatfolyamdiagram a felismerés során részt vevő feldolgozásokat, a helyi adattárat és a külső rendszerek kapcsolódását szemlélteti. <strong>A P1–P5 jelű elemek feldolgozási lépések, nem a 3.1. szerinti önálló osztályok.</strong> Az ábra nem feltételez automatikus felhőszinkronizációt, és a külső felismerő pontos API-ját sem rögzíti.</p>
-<p><em>10. ábra. A Felismerés alrendszer fő adatáramlásai (fogalmi DFD).</em></p>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Forrás</strong></p>
-</th><th scope="col"><p><strong>Átadott adat</strong></p>
-</th><th scope="col"><p><strong>Cél / felhasználás</strong></p>
-</th></tr>
-<tr><td><p>Felhasználó / kamera</p>
-</td><td><p>Fénykép vagy képfájl</p>
-</td><td><p>Mobilkliens: előnézet és érvényességi ellenőrzés</p>
-</td></tr>
-<tr><td><p>Mobilkliens</p>
-</td><td><p>Kép, rögzítési időpont és kapcsolódó adatok</p>
-</td><td><p>Helyi tároló: offline mentés (UC-08)</p>
-</td></tr>
-<tr><td><p>Helyi tároló</p>
-</td><td><p>Fénykép és feldolgozási jelzés</p>
-</td><td><p>Mobilkliens: függő tételek megjelenítése</p>
-</td></tr>
-<tr><td><p>Felhasználó</p>
-</td><td><p>Kifejezett továbbítási jóváhagyás</p>
-</td><td><p>Android-alkalmazás: UC-01 indítása</p>
-</td></tr>
-<tr><td><p>Háttérrendszer</p>
-</td><td><p>Jóváhagyott és ellenőrzött képadat, kérésadatok</p>
-</td><td><p>Külső felismerő szolgáltatás</p>
-</td></tr>
-<tr><td><p>Külső felismerő</p>
-</td><td><p>Lehetséges fajjelöltek vagy feldolgozási hiba</p>
-</td><td><p>Android-alkalmazás: válaszértelmezés</p>
-</td></tr>
-<tr><td><p>Háttérrendszer</p>
-</td><td><p>Feldolgozási állapot, 0..* fajjelölt, elérhető bizonytalansági információ</p>
-</td><td><p>Mobilkliens: eredmény vagy hiba megjelenítése</p>
-</td></tr>
-<tr><td><p>Fajjelölt</p>
-</td><td><p>Opcionális fajazonosító / lexikonhivatkozás</p>
-</td><td><p>Gombaismeret alrendszer: fajadatlap megnyitása (UC-02)</p>
-</td></tr>
-</tbody></table></div>
-<span id="h.bz3nxa81zmof"></span><h3 id="3.3.4">3.3.4. Feldolgozási szabályok</h3>
-<ul><li>A <strong>„nincs találat”</strong> állapot értelmezhető külső válasz alapján keletkezik, és különbözik a <strong>„sikertelen”</strong> technikai állapottól (UC-01).</li><li>A felismerő által visszaadott jelölt <strong>nem igazolt fajazonosítás</strong>, és nem ad fogyasztási engedélyt; a figyelmeztetés megjelenítése kötelező (FR-01.4).</li><li>Bizalmi mutató csak akkor jeleníthető meg, ha a szolgáltatás ténylegesen visszaad ilyet, és a jelentése ismert. Hiányzó értéket a rendszer nem becsül vagy talál ki (FR-01.3).</li><li>Offline tárolásból <strong>nem következik automatikus külső feltöltés</strong>. Az online azonosításhoz minden alkalommal felhasználói jóváhagyás szükséges (FR-08.3).</li><li>A Fénykép helyben tárolható Azonosítás nélkül; egy Azonosítás egy fényképet dolgoz fel, és nulla vagy több Fajjelölt objektumot eredményezhet (3.1.1).</li></ul>
-<p>A funkcionális modellben elkülönített műveletek alapot biztosítanak az osztályok operációinak azonosításához a <strong>3.4. Operációk azonosítása</strong> fejezetben. A külső felismerő konkrét interfészének megfelelőségét a későbbi rendszertervezéskor külön ellenőrizni kell.</p>
-<span id="h.6cmba9qw208o"></span><h2 id="3.4">3.4. Operációk azonosítása</h2>
-<p>A 3.1. Statikus modellben meghatározott osztályokat a 3.2. Dinamikus modell állapotváltozásai és a 3.3. Funkcionális modell feldolgozási lépései alapján operációkkal egészítjük ki. Az operációk az UC-01 online felismerését fedik le: a kép ellenőrzését, a jóváhagyott kérés indítását, a válasz feldolgozását és a hiba jelzését. A megadott szignatúrák fogalmi javaslatok, nem végleges programozási interfészek.</p>
-<span id="h.9ke4c6196cn3"></span><h3 id="3.4.1">3.4.1. Az operációk azonosításának szempontjai</h3>
-<p>A Fénykép az aktuális kéréshez kiválasztott vagy elkészített képre hivatkozik. A kérés állapotát az Azonosítás kezeli. Az <strong>Azonosítás</strong> egy jóváhagyott feldolgozás állapotát és a hozzá tartozó jelölteket kezeli. A <strong>Fajjelölt</strong> a külső szolgáltatás előzetes javaslatát képviseli. Az UC-01 végrehajtásához az objektumok közötti együttműködést koordináló <strong>Felismerésvezérlő</strong> elemzési vezérlőosztály bevezetése indokolt. A helyi fájlrendszer, a hálózati hívás és a képernyőmegjelenítés technikai részletei a későbbi rendszertervezéshez tartoznak.</p>
-<p>A következő táblázatok az operációk javasolt bemeneteit, visszatérési típusait, felelősségét és követelménykapcsolatát rögzítik. A „logikai” típus igaz/hamis értéket, a „Lista&lt;T&gt;” gyűjteményt jelöl; a <strong>MentésiÁllapot</strong> és a <strong>KülsőVálasz</strong> egyelőre fogalmi adattípusok. Ezek végleges specifikációja a rendszertervezés feladata.</p>
-<span id="h.5s3ilzs6ghzq"></span><h3 id="3.4.2">3.4.2. A Felismerés alrendszer osztályainak operációi</h3>
-<h4>Fénykép</h4>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Operáció (javasolt szignatúra)</strong></p>
-</th><th scope="col"><p><strong>Felelősség / hatás</strong></p>
-</th><th scope="col"><p><strong>Forrás</strong></p>
-</th></tr>
-<tr><td><p>mentesiAllapototBeallit(allapot: MentésiÁllapot): void</p>
-</td><td><p>A tényleges helyi mentés eredményét rögzíti.</p>
-</td><td><p>UC-06, FR-08.1–FR-08.2</p>
-</td></tr>
-<tr><td><p>feldolgozasraJelol(): void</p>
-</td><td><p>A helyben tárolt fényképet későbbi feldolgozásra jelöli; nem indít feltöltést.</p>
-</td><td><p>UC-06, FR-08.2–FR-08.3</p>
-</td></tr>
-<tr><td><p>feldolgozasiJelolestTorol(): void</p>
-</td><td><p>Megszünteti a várakozó jelölést a felhasználó döntése vagy lezárás után.</p>
-</td><td><p>UC-06, A1</p>
-</td></tr>
-<tr><td><p>helybenElerheto(): logikai</p>
-</td><td><p>Jelzi, hogy a fényképfájl visszakereshető-e a helyi tárból.</p>
-</td><td><p>UC-06, FR-08.1</p>
-</td></tr>
-</tbody></table></div>
-<h4>Azonosítás</h4>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Operáció (javasolt szignatúra)</strong></p>
-</th><th scope="col"><p><strong>Felelősség / hatás</strong></p>
-</th><th scope="col"><p><strong>Forrás</strong></p>
-</th></tr>
-<tr><td><p>indit(): void</p>
-</td><td><p>A jóváhagyott felismerési eseményt „folyamatban” állapotba helyezi.</p>
-</td><td><p>UC-01, FR-01.2</p>
-</td></tr>
-<tr><td><p>fajjeloltetHozzaad(jelolt: Fajjelölt): void</p>
-</td><td><p>Hozzárendeli a külső válaszból előállított jelöltet az eredményhez.</p>
-</td><td><p>UC-01, 3.1.1</p>
-</td></tr>
-<tr><td><p>talalattalLezar(): void</p>
-</td><td><p>Legalább egy fajjelölt meglétekor találattal zárja az azonosítást.</p>
-</td><td><p>UC-01, 3.2.1</p>
-</td></tr>
-<tr><td><p>talalatNelkulLezar(): void</p>
-</td><td><p>Érvényes, de üres jelöltlista esetén „nincs találat” állapotra vált.</p>
-</td><td><p>UC-01, A2</p>
-</td></tr>
-<tr><td><p>hibavalLezar(leiras: Szöveg): void</p>
-</td><td><p>Hálózati, szolgáltatási vagy feldolgozási hibát rögzít, nem sikeres eredményt.</p>
-</td><td><p>UC-01, E2</p>
-</td></tr>
-<tr><td><p>fajjelolteketLekerdez(): Lista&lt;Fajjelölt&gt;</p>
-</td><td><p>Visszaadja az adott azonosításhoz tartozó jelölteket.</p>
-</td><td><p>UC-01, FR-01.3</p>
-</td></tr>
-</tbody></table></div>
-<h4>Fajjelölt</h4>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Operáció (javasolt szignatúra)</strong></p>
-</th><th scope="col"><p><strong>Felelősség / hatás</strong></p>
-</th><th scope="col"><p><strong>Forrás</strong></p>
-</th></tr>
-<tr><td><p>lexikonFajhozRendel(faj: Gombafaj): void</p>
-</td><td><p>Opcionálisan a megfelelő lexikonrekordhoz kapcsolja a javasolt fajt.</p>
-</td><td><p>UC-01 → UC-02</p>
-</td></tr>
-<tr><td><p>bizonytalansagElerheto(): logikai</p>
-</td><td><p>Csak a forrásból ténylegesen rendelkezésre álló bizonytalansági adatot tekinti megjeleníthetőnek.</p>
-</td><td><p>FR-01.3</p>
-</td></tr>
-<tr><td><p>lexikonHivatkozasElerheto(): logikai</p>
-</td><td><p>Jelzi, hogy a jelölthöz megnyitható fajadatlap kapcsolódik-e.</p>
-</td><td><p>UC-02</p>
-</td></tr>
-</tbody></table></div>
-<h4>Felismerésvezérlő</h4>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Operáció (javasolt szignatúra)</strong></p>
-</th><th scope="col"><p><strong>Felelősség / hatás</strong></p>
-</th><th scope="col"><p><strong>Forrás</strong></p>
-</th></tr>
-<tr><td><p>fenykepetEllenoriz(kep: Fénykép): logikai</p>
-</td><td><p>Az előnézet utáni érvényességi ellenőrzést kezdeményezi; hibás fájlt nem továbbít.</p>
-</td><td><p>UC-01, E3</p>
-</td></tr>
-<tr><td></td><td><p>A helyi tároló felé indít mentést, eredménye alapján frissíti a Fénykép állapotát.</p>
-</td><td><p>UC-06, FR-08.1</p>
-</td></tr>
-<tr><td><p>fuggobenKepeketLekerdez(): Lista&lt;Fénykép&gt;</p>
-</td><td><p>Összegyűjti a feldolgozásra jelölt, helyben elérhető fényképeket.</p>
-</td><td><p>UC-06, FR-08.2</p>
-</td></tr>
-<tr><td><p>azonositastIndit(kep: Fénykép, jovahagyva: logikai): Azonosítás</p>
-</td><td><p>Csak a ténylegesen megadott hozzájárulás után hoz létre és indít azonosítást.</p>
-</td><td><p>UC-01, FR-01.2, FR-08.3</p>
-</td></tr>
-<tr><td><p>kulsoValasztFeldolgoz(azonositas: Azonosítás, valasz: KülsőVálasz): void</p>
-</td><td><p>A külső válasz alapján jelölteket hoz létre, majd találattal, találat nélkül vagy hibával zár.</p>
-</td><td><p>UC-01, 3.3.1</p>
-</td></tr>
-<tr><td><p>eredmenyAtadas(azonositas: Azonosítás): void</p>
-</td><td><p>A kliens felé átadja az eredményt vagy hibát és a kötelező biztonsági figyelmeztetést.</p>
-</td><td><p>UC-01, FR-01.3–FR-01.4</p>
-</td></tr>
-</tbody></table></div>
-<span id="h.svovj1fgyrl6"></span><h3 id="3.4.3">3.4.3. Új vezérlőosztály és a modell pontosítása</h3>
-<ul><li>A <strong>Felismerésvezérlő</strong> &lt;&lt;control&gt;&gt; típusú elemzési osztály. Bevezetését az indokolja, hogy a fénykép ellenőrzése, a beküldés jóváhagyásának ellenőrzése, a Kindwise közvetlen meghívása és az eredmény megjelenítésre átadása több osztályt, illetve külső rendszert érint. Ezeket a feladatokat nem célszerű kizárólag a Fénykép vagy az Azonosítás fogalmi osztályra terhelni.</li><li>A vezérlő az <strong>UC-01</strong> során az érvényes kép és a felhasználó jóváhagyásának meglétét ellenőrzi, majd létrehozza az Azonosítás objektumot. Az Android-alkalmazás a KülsőFelismerő interfészen keresztül közvetlenül a Kindwise mushroom.id szolgáltatásnak küldi a jóváhagyott képet. Az UC-06 során a vezérlő a helyi tárolással együttműködve kezeli a függő fényképeket. A kapcsolat visszatérése után a felhasználó az eszközén lévő fotók közül választ, majd jóváhagyja az új felismerési kérést.</li><li>A Fénykép, Azonosítás és Fajjelölt osztályok a 3.1.3. döntésének megfelelően továbbra sem kapnak közös bázisosztályt. Az Azonosítás–Fajjelölt kompozíció és a Fajjelölt–Gombafaj opcionális megfeleltetés változatlan; a Gombafaj és a Felhasználó továbbra is más alrendszerhez tartozó, itt csak kapcsolódásként szereplő osztály.</li></ul>
-<span id="h.uncou45em5w3"></span><h3 id="3.4.4">3.4.4. Operációkkal kiegészített osztálydiagram</h3>
-<p>Az alábbi munkadiagram a Felismerés alrendszer három eredeti fogalmi osztályát és az új Felismerésvezérlőt mutatja, a műveletek áttekintő szignatúráival. A teljes, minden alrendszert összefogó analízisosztálydiagram helye a <strong>3.5. Az analízismodell osztálydiagramja</strong> fejezet.</p>
-<p><em>11. ábra. A Felismerés alrendszer operációkkal kiegészített osztálydiagramja (átmeneti munkamodell).</em></p>
-<span id="h.f7ezbm434do3"></span><h3 id="3.4.5">3.4.5. Elő- és utófeltételek, modellinvariánsok</h3>
-<ul><li><strong>Külső továbbítás feltétele:</strong> azonositastIndit csak megfelelő kép és az adott feldolgozáshoz kifejezetten megadott jóváhagyás mellett hozhat létre indított azonosítást. Minden új beküldéshez külön felhasználói jóváhagyás szükséges (FR-01.2).</li><li><strong>Lezáró állapotok kizárólagossága:</strong> egy Azonosítás csak egyik eredményállapotban zárulhat: találattal, találat nélkül vagy sikertelenül. A talalattalLezar legalább egy jelöltet, a talalatNelkulLezar nulla jelöltet feltételez; a hibavalLezar nem adhat sikeres azonosítást (UC-01).</li><li>Hibakezelés: megszakadt vagy sikertelen kérés esetén az Azonosítás hibás állapotba kerül. Új kéréshez a felhasználó képet választ, és ismét jóváhagyja a beküldést (UC-01).</li><li><strong>A fajjelölt bizonytalansága:</strong> a jelölt–lexikon kapcsolat opcionális, nem igazolja a fajt. Számszerű megbízhatóság csak értelmezhető, a külső felismerő által ténylegesen biztosított adatból származhat (FR-01.3).</li><li><strong>Biztonsági figyelmeztetés:</strong> az eredmény átadásakor a kliens számára biztosítani kell a kötelező gombaszakellenőri figyelmeztetést. A modell nem tartalmaz „fogyasztásra jóváhagyva” műveletet vagy állapotot (FR-01.4).</li></ul>
-<p>A jelen fejezetben azonosított operációk a 3.5. fejezet összesített osztálydiagramjának, valamint a 3.6. fejezet részletes osztálylistájának alapját képezik. A konkrét adattípusok, az ellenőrzés helye és az infrastruktúra-interfészek a rendszertervezésben pontosíthatók.</p>
-<span id="h.ocuwsoj3uub"></span><h2 id="3.5">3.5. Az analízismodell osztálydiagramja</h2>
-<p>A GombAPP összesített analízismodell-osztálydiagramja a <strong>2. Kezdeti osztálydiagram</strong> során azonosított osztályokat és a <strong>3.1–3.4.</strong> fejezetben részletezett Felismerés alrendszer eredményeit kapcsolja össze. A modell négy alrendszer <strong>12 osztályát</strong> tartalmazza: az eredeti 11 fogalmi osztályt és a <strong>3.4.3.</strong> pontban bevezetett &lt;&lt;control&gt;&gt; szerepű <strong>Felismerésvezérlő</strong> osztályt. Az ábra analízisszintű szerkezetet mutat, nem végleges adatbázis- vagy szoftverarchitektúrát.</p>
-<span id="h.vi09tnyc0x26"></span><h3 id="3.5.1">3.5.1. Összesített osztálydiagram</h3>
-<p>A diagram a négy alrendszer osztályait egyetlen UML-modellben jeleníti meg. A <strong>Felismerés</strong> osztályainál a 3.1. és 3.4. alapján meghatározott fontosabb attribútumok és operációk is szerepelnek. A további három alrendszer osztályait az eddig rendelkezésre álló fogalmi szinten ábrázoljuk; attribútumaik és operációik teljes listája még nincs kidolgozva. A Felismerés alrendszer operációinak teljes felsorolása és a részletes munkadiagram a <strong>3.4.2. és 3.4.4.</strong> pontban található.</p>
-<p><img src="assets/analizis-modell-doc-5.png" alt="Analízis modell – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 633px; vertical-align: top;"></p>
-<p><em>12. ábra. A GombAPP összesített analízismodell-osztálydiagramja. A Felismerés alrendszer részletesebben kidolgozott; a többi alrendszer fogalmi szintű. A szaggatott kapcsolatok együttműködést vagy még pontosítandó kapcsolatot jelölnek.</em></p>
-<p>A diagram szerkeszthető Mermaid-forrásának fogalmi megfelelője:</p>
-<span id="h.lbhkritgpmun"></span><h3 id="3.5.2">3.5.2. Kapcsolatok és számosságok értelmezése</h3>
-<ul><li>A Felismerés alrendszerben egy <strong>Fénykép</strong> azonosítás nélkül is létezhet, mert offline menthető (UC-08). Ugyanazon képhez nulla vagy több <strong>Azonosítás</strong> tartozhat, miközben minden Azonosítás egy fényképet dolgoz fel. Egy Azonosítás nulla vagy több <strong>Fajjelölt</strong> objektumot eredményezhet; a jelöltek az adott azonosítás kompozíciós részei. Egy jelölt nulla vagy egy <strong>Gombafaj</strong> lexikonrekordhoz kapcsolható. A kapcsolat nem jelent biztos fajazonosítást (UC-01, FR-01.3).</li><li>A <strong>Felhasználó</strong> a Felismerésvezérlőn keresztül kezdeményezheti a feldolgozást, de a külső képtovábbítás csak külön jóváhagyás után indulhat. A <strong>Naplóbejegyzés</strong> fényképet tartalmazhat, valamint lehetséges gombafajra hivatkozhat (UC-04). A <strong>Kedvenc</strong> a felhasználó és a kiválasztott gombafaj közötti mentett kapcsolatot képviseli (UC-05). Az Adminisztrátor a Rendszeresemény információit tekintheti át (UC-07).</li></ul>
-<span id="h.hy9hqgsy2wsy"></span><h3 id="3.5.3">3.5.3. A modell határai és további pontosítások</h3>
-<ul><li>A Felismerés alrendszer attribútumait, műveleteit és számosságait a 3.1–3.4. fejezetek részletezik. A kép offline mentéséhez és későbbi feldolgozásához kapcsolódó attribútumok és operációk az opcionális UC-06 bővítés modelljét alkotják, és az első kiadás részét képezik. A Gombaismeret, Személyes nyilvántartás és Üzemeltetés alrendszerek kapcsolatai a 2. fejezet fogalmi modelljéből származnak; végleges számosságukat és műveleteiket később pontosítjuk.</li><li>A külső felismerő szolgáltatás, a helyi tároló és a mobilkliens a folyamatmodellekben résztvevő technikai komponensek; nem azonosak a fenti fogalmi osztályokkal. A diagram nem tartalmaz szakértő által igazoltnak vagy fogyasztásra engedélyezettnek minősített gombaazonosítási állapotot. Az SRS szerinti gombaszakellenőri figyelmeztetés továbbra is kötelező (FR-01.4).</li></ul>
-<span id="h.iq2qkh5d1etn"></span><h2 id="3.6">3.6. Az analízismodell osztályainak listája</h2>
-<p>A fejezet a 3.5. Az analízismodell osztálydiagramja című rész 12 osztályát ismerteti. Osztályonként meghatározzuk a felelősséget, az együttműködő osztályokat, a lényeges attribútumokat és műveleteket. A Felismerés alrendszernél a 3.1–3.4. modell a kiindulópont; az UC-06 offline műveletei az első kiadás offline folyamatát írják le. A többi alrendszernél az attribútumok és operációk az SRS-ből levezetett, később pontosítandó fogalmi javaslatok.</p>
-<span id="h.b6hru7nyaimf"></span><h3 id="3.6.1">3.6.1. Fénykép</h3>
-<ul><li><strong>Alrendszer:</strong> Felismerés.</li><li><strong>Felelőssége, feladata:</strong> A felismeréshez és a személyes megfigyeléshez használható képet, annak rögzítési adatait, helyi mentési állapotát és későbbi feldolgozási jelölését képviseli. Egy Fénykép Azonosítás nélkül is létezhet (UC-08).</li><li><strong>Együttműködők:</strong> Azonosítás, Felismerésvezérlő; másik alrendszerből Naplóbejegyzés.</li><li><strong>Attribútumok (3.1.2):</strong><ul><li>kepAzonosito: Azonosító – a fénykép egyedi azonosítója.</li><li>allomanyHivatkozas: Szöveg – helyi fájl- vagy tárolási hivatkozás.</li><li>rogzitesIdopontja: DátumIdő – a kép készítésének vagy kiválasztásának ideje.</li><li>forras: KépForrás – kamera vagy képkiválasztás.</li><li>mentesiAllapot: MentésiÁllapot – a helyi mentés tényleges eredménye.</li></ul></li><li><strong>Operációk (3.4.2):</strong><ul><li>mentesiAllapototBeallit(allapot: MentésiÁllapot): void – a valós mentési eredmény rögzítése.</li><li>feldolgozasraJelol(): void – függő tételnek jelöli a képet, külső továbbítás nélkül.</li><li>feldolgozasiJelolestTorol(): void – megszünteti a későbbi feldolgozás jelzését.</li><li>helybenElerheto(): logikai – ellenőrzi a helyi visszakereshetőséget.</li></ul></li><li><strong>Megkötés:</strong> A feldolgozásra váró jelzés nem helyettesítheti a külső továbbításhoz szükséges külön felhasználói jóváhagyást (FR-08.3).</li></ul>
-<span id="h.gdoesiq09ta"></span><h3 id="3.6.2">3.6.2. Azonosítás</h3>
-<ul><li><strong>Alrendszer:</strong> Felismerés.</li><li><strong>Felelőssége, feladata:</strong> Egy jóváhagyás alapján elindított képfelismerési eseményt és annak feldolgozási állapotát képviseli. Egy fényképet dolgoz fel, és nulla vagy több Fajjelölt objektumot foghat össze. A „nincs találat” és a technikai hiba elkülönített lezárások (UC-01).</li><li><strong>Együttműködők:</strong> Fénykép, Fajjelölt, Felismerésvezérlő; az indító Felhasználó a másik alrendszerből.</li><li><strong>Attribútumok (3.1.2):</strong><ul><li> azonositasAzonosito: Azonosító – felismerési próbálkozás azonosítója.</li><li> inditasIdopontja: DátumIdő – a jóváhagyott feldolgozás kezdete.</li><li> feldolgozasiAllapot: FeldolgozásiÁllapot – folyamatban, találattal lezárult, nincs találat vagy sikertelen.</li><li> hibaLeiras: opcionális Szöveg – technikai hiba leírása, amennyiben előfordul.</li></ul></li><li><strong>Operációk (3.4.2):</strong><ul><li> indit(): void – feldolgozás indítása és állapotváltozás.</li><li> fajjeloltetHozzaad(jelolt: Fajjelölt): void – egy jelölt hozzárendelése az eredményhez.</li><li> talalattalLezar(): void – lezárás legalább egy jelölt esetén.</li><li> talalatNelkulLezar(): void – lezárás használható, de üres jelöltlista esetén.</li><li> hibavalLezar(leiras: Szöveg): void – sikertelen lezárás és hibarögzítés.</li><li> fajjelolteketLekerdez(): Lista&lt;Fajjelölt&gt; – a kapcsolódó fajjelöltek lekérdezése.</li></ul></li><li><strong>Megkötés:</strong> A találatos állapot sem minősít egyetlen fajt sem szakértő által igazoltnak vagy fogyasztásra alkalmasnak (FR-01.4).</li></ul>
-<span id="h.nszd3kqseybf"></span><h3 id="3.6.3">3.6.3. Fajjelölt</h3>
-<ul><li><strong>Alrendszer:</strong> Felismerés.</li><li><strong>Felelőssége, feladata:</strong> A külső képfelismerő által visszaadott egy lehetséges fajazonosságot képvisel. Az Azonosítás kompozíciós része, és legfeljebb egy Gombafaj lexikonrekorddal feleltethető meg.</li><li><strong>Együttműködők:</strong> Azonosítás, Felismerésvezérlő; opcionálisan Gombafaj.</li><li><strong>Attribútumok (3.1.2):</strong><ul><li> jeloltAzonosito: Azonosító – az adott felismerési eredményen belüli azonosító.</li><li> javasoltNev: Szöveg – a felismerő által adott fajmegnevezés.</li><li> talalatiSorrend: Egész szám – a jelölt megjelenítési sorrendje.</li><li> kulsoFajAzonosito: opcionális Szöveg – azonosító a külső forrásban, ha létezik.</li><li> bizonytalansagiInformacio: opcionális Szöveg – a forrás által ténylegesen biztosított, értelmezhető információ.</li></ul></li><li><strong>Operációk (3.4.2):</strong><ul><li> lexikonFajhozRendel(faj: Gombafaj): void – opcionális megfeleltetés a lexikon fajrekordjával.</li><li> bizonytalansagElerheto(): logikai – a valós forrásadatból származó bizonytalansági adat elérhetőségének jelzése.</li><li> lexikonHivatkozasElerheto(): logikai – megnyitható fajadatlaphoz tartozó hivatkozás ellenőrzése.</li></ul></li><li><strong>Megkötés:</strong> A lexikonhoz történő megfeleltetés nem igazolja a felhasználó által lefényképezett példány faját. Hiányzó bizalmi érték nem pótolható becsléssel (FR-01.3).</li></ul>
-<span id="h.ks4gdg8vae91"></span><h3 id="3.6.4">3.6.4. Felismerésvezérlő</h3>
-<ul><li><strong>Alrendszer:</strong> Felismerés; elemzési szerep: «control».</li><li><strong>Felelőssége, feladata:</strong> Összehangolja a kép ellenőrzését, az offline mentés kezdeményezését, a felhasználói jóváhagyás ellenőrzését, a külső felismerés elindítását, a válasz feldolgozását és az eredmény visszaadását (UC-01, UC-06). Nem helyettesíti a rendszertervezés technikai API- vagy adattároló komponenseit.</li><li><strong>Együttműködők:</strong> Fénykép, Azonosítás, Fajjelölt, Felhasználó; a feldolgozás során helyi tároló és külső felismerő szolgáltatás mint technikai résztvevők.</li><li><strong>Attribútumok:</strong> A 3.4. nem határozott meg tartós üzleti attribútumokat ehhez a vezérlőosztályhoz. A szolgáltatáshivatkozásokat és a kérés átmeneti adatait a későbbi rendszertervezés pontosítja; itt nem tekintjük őket végleges osztályattribútumnak.</li><li><strong>Operációk (3.4.2):</strong><ul><li> fenykepetEllenoriz(kep: Fénykép): logikai – a kép használhatóságának ellenőrzését koordinálja.</li><li> offlineMentestKezel(kep: Fénykép): logikai – a helyi mentést kezdeményezi és az eredményt kezeli.</li><li> fuggobenKepeketLekerdez(): Lista&lt;Fénykép&gt; – a várakozó, helyben elérhető képeket gyűjti össze.</li><li> azonositastIndit(kep: Fénykép, jovahagyva: logikai): Azonosítás – csak kifejezett jóváhagyással indítja a felismerést.</li><li> kulsoValasztFeldolgoz(azonositas: Azonosítás, valasz: KülsőVálasz): void – értelmezi a jelölteket és a lezárási állapotot.</li><li> eredmenyAtadas(azonositas: Azonosítás): void – továbbadja a találatot vagy hibát és a kötelező figyelmeztetést.</li></ul></li><li><strong>Megkötés:</strong> A sikertelen jóváhagyás nem hozhat létre elindított külső feldolgozást. A visszatérési típusok itt fogalmiak; a sikertelen indítás szerződését a részletes tervezés pontosítja.</li></ul>
-<span id="h.mo3xgy31o9xa"></span><h3 id="3.6.5">3.6.5. Gombafaj</h3>
-<ul><li><strong>Alrendszer:</strong> Gombaismeret.</li><li><strong>Felelőssége, feladata:</strong> A lexikon egy gombafajának azonosítható leíró rekordja; a fajadatlap, a keresés, a lehetséges hasonmások és a rendelkezésre álló toxikológiai információ megjelenítésének alapja (UC-02, UC-03). Nem egy konkrét lefényképezett példány igazolása.</li><li><strong>Együttműködők:</strong> Fajjelölt, Kedvenc; opcionálisan Naplóbejegyzés.</li><li><strong>Attribútumok – analízisszintű javaslat (FR-02.1–FR-02.3):</strong><ul><li> fajAzonosito: Azonosító – a lexikon stabil rekordazonosítója.</li><li> magyarNev: opcionális Szöveg, tudomanyosNev: opcionális Szöveg – rendelkezésre álló fajmegnevezések.</li><li> leiras: opcionális Szöveg, jellegzetesJegyek: opcionális Szöveg – ellenőrizhető forrásból származó fajleírás.</li><li> kepHivatkozasok: Lista&lt;Hivatkozás&gt; – rendelkezésre álló fajképek.</li><li> veszelyesHasonmasok: opcionális Lista&lt;FajHivatkozás&gt; – összetéveszthető fajok, ahol az adatforrás ezt alátámasztja.</li><li> toxikologiaiInformacio: opcionális Szöveg, forrasInformacio: opcionális Szöveg – nem kitalált biztonsági és forrásadat.</li></ul></li><li><strong>Operációk – később pontosítandó javaslat:</strong><ul><li> alapadatokatLekerdez(): FajAdatok – elérhető fajnév, képek és leírás visszaadása (UC-02).</li><li> biztonsagiInformaciotLekerdez(): BiztonsagiAdatok – toxikológiai és hasonmásadatok elkülönített elérése (UC-02).</li></ul></li><li><strong>Megkötés:</strong> Ismeretlen toxikológiai adatból nem következik ehetőség. A lexikonkeresés és az adatforrás műszaki megvalósítása nincs véglegesen az osztályhoz rendelve.</li></ul>
-<span id="h.f14u1mom5irs"></span><h3 id="3.6.7">3.6.7. Felhasználó</h3>
-<ul><li><strong>Alrendszer:</strong> Személyes nyilvántartás.</li><li><strong>Felelőssége, feladata:</strong> Az alkalmazás használója, aki felismerést kezdeményez, saját megfigyeléseket vezet és fajokat jelöl kedvencnek (UC-01, UC-05–UC-08). A 3.5. fogalmi osztálydiagramjában az egyéni adatokhoz tartozó kapcsolatokat képviseli, nem feltétlenül bejelentkezett fiókot.</li><li><strong>Együttműködők:</strong> Felismerésvezérlő, Azonosítás, Naplóbejegyzés, Kedvenc.</li><li><strong>Attribútumok – analízisszintű javaslat:</strong><ul><li> felhasznaloAzonosito: opcionális Azonosító – személyes adatok elkülönítésére szolgáló azonosító, ha a végleges felhasználókezelés ezt igényli.</li></ul></li><li><strong>Operációk – később pontosítandó javaslat:</strong><ul><li> sajatBejegyzeseketLekerdez(): Lista&lt;Naplóbejegyzés&gt; – saját naplóbejegyzések elérése (UC-04).</li><li> kedvenceketLekerdez(): Lista&lt;Kedvenc&gt; – saját kedvencek elérése (UC-07).</li></ul></li><li><strong>Megkötés:</strong> Egy személyes napló nem mutathat más felhasználóhoz tartozó adatot megfelelő jogosultság nélkül (FR-06.1). A hitelesítést nem azonosítjuk automatikusan e fogalmi osztály műveleteivel.</li></ul>
-<span id="h.qdjfbgq7et"></span><h3 id="3.6.10">3.6.10. Kedvenc</h3>
-<ul><li><strong>Alrendszer:</strong> Személyes nyilvántartás.</li><li><strong>Felelőssége, feladata:</strong> A felhasználó és egy kiválasztott Gombafaj közötti személyes jelölési kapcsolatot képviseli, amely hozzáadható, visszakereshető és eltávolítható (UC-07).</li><li><strong>Együttműködők:</strong> Felhasználó, Gombafaj.</li><li><strong>Attribútumok – analízisszintű javaslat:</strong><ul><li> felhasznaloHivatkozas: Azonosító – a jelölést birtokló felhasználó kapcsolata.</li><li> fajAzonosito: Azonosító – a kedvencként megjelölt faj kapcsolata.</li></ul></li><li> A két hivatkozás a fogalmi modellben kapcsolatként is ábrázolható; külön sorszám vagy mentési időpont nem követelmény az SRS-ben.</li><li><strong>Operációk – később pontosítandó javaslat:</strong><ul><li> jelolesEltavolit(): void – a kedvenckapcsolat megszüntetése.</li><li> jeloltFajtLekerdez(): Gombafaj – a kedvenc fajadatlapjának elérése.</li></ul></li><li><strong>Megkötés:</strong> Ugyanazon felhasználónál ugyanaz a faj legfeljebb egyszer lehet kedvenc (FR-07.2). A kedvenc jelölés nem változtatja meg a faj biztonsági státuszát.</li></ul>
-<h4>A fejezet összegzése</h4>
-<p>Az összesített osztálylista <strong>12 osztályból</strong> áll: a Felismerés alrendszerben négy, a Gombaismeret alrendszerben kettő, a Személyes nyilvántartás alrendszerben négy és az Üzemeltetés alrendszerben kettő osztály szerepel. A részletesen kidolgozott, 3.4-ben bevezetett operációk kizárólag az első alrendszerhez tartoznak. A további osztályok mezői és műveletei javaslatok az SRS alapján; véglegesítésükhöz az adott alrendszer önálló elemzése szükséges. A képfelismerés sem az osztályokban, sem a felhasználói folyamatban nem jelent biztos fajazonosítást vagy fogyasztási engedélyt.</p>
-</main>
-</body>
-</html>
+<ul>
+<li><a href="#h.kar2836cjzn1">1. Bevezetés</a></li>
+<li><a href="#h.x0r60qbzw11p">2. Kezdeti osztálydiagram</a><ul>
+<li><a href="#h.e6di2q2waaa3">2.1. Osztálydiagram</a></li>
+<li><a href="#h.vvb6rgeu1570">2.2. Osztályok felsorolása</a></li>
+<li><a href="#h.kr9g7iw6skz3">2.3. Alrendszerek</a></li>
+</ul></li>
+<li><a href="#h.d17sjmditn7y">3. Vezérlési alrendszer</a><ul>
+<li><a href="#h.rduixhri5nze">3.1. Statikus modell</a><ul>
+<li><a href="#h.cqz7slg9qti8">3.1.1. Kapcsolatok pontosítása</a></li>
+<li><a href="#h.71onnjkns59t">3.1.2. Attribútumok azonosítása</a></li>
+<li><a href="#h.9qu7bbs9oauk">3.1.3. Bázisosztályok keresése</a></li>
+</ul></li>
+<li><a href="#h.54kqtj4eh9zs">3.2. Dinamikus modell</a><ul>
+<li><a href="#h.rfbbtkhjzckc">3.2.1. Gomba azonosítása kamerával készített képről</a></li>
+<li><a href="#h.swbbmr4nfg5o">3.2.2. Gomba azonosítása galériából kiválasztott képről</a></li>
+<li><a href="#h.v1gug1dtkwpq">3.2.3. Gomba részletes adatainak megtekintése</a></li>
+<li><a href="#h.t0f7l58s8coa">3.2.4. Kedvenc hozzáadása és eltávolítása</a></li>
+<li><a href="#h.3ok9ux4j44x">3.2.5. Az azonosítás állapotai</a></li>
+</ul></li>
+<li><a href="#h.pzubmohr4dl2">3.3. Funkcionális modell</a><ul>
+<li><a href="#h.7lz8xw21yxuk">3.3.1. Kép megszerzése és átadása</a></li>
+<li><a href="#h.y4h64zqzdtuy">3.3.2. Azonosítás és adatfeldolgozás</a></li>
+<li><a href="#h.ihh0h2typt82">3.3.3. Eredmények kezelése és megjelenítése</a></li>
+<li><a href="#h.s202lvun9e6z">3.3.4. Kedvencek kezelése</a></li>
+</ul></li>
+<li><a href="#h.yl3ilasczwv2">3.4. Operációk azonosítása</a></li>
+<li><a href="#h.rbeuf2f3jcj1">3.5. Az analízis modell osztálydiagramja</a></li>
+<li><a href="#h.yq4ooqtvq7rq">3.6. Az analízis modell osztályainak listája</a><ul>
+<li><a href="#h.ytkc63kphd2m">3.6.1. AppController</a></li>
+<li><a href="#h.kd1opxglrrmw">3.6.2. IdentificationManager</a></li>
+<li><a href="#h.4jhtx3bdibhz">3.6.3. ImageProvider</a></li>
+<li><a href="#h.oz3i7dxgt335">3.6.4. FavouriteManager</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#section-4">4. Tárolási alrendszer</a><ul>
+<li><a href="#h.qdht2i7lk3rf">4.1. Statikus modell</a><ul>
+<li><a href="#h.petgljfayyc7">4.1.1. Kapcsolatok pontosítása</a></li>
+<li><a href="#h.r9197peselad">4.1.2. Attribútumok azonosítása</a></li>
+<li><a href="#h.fipcopoey06r">4.1.3. Bázisosztályok keresése</a></li>
+</ul></li>
+<li><a href="#h.kl8mgu1ay6xs">4.2. Dinamikus modell</a><ul>
+<li><a href="#h.b2vro2ragvdx">4.2.1. Azonosítási eredmények mentése</a></li>
+<li><a href="#h.7g8j2jlikarb">4.2.2. Azonosítási előzmények betöltése</a></li>
+<li><a href="#h.3lie3sq4kyzk">4.2.3. Kedvencek betöltése és módosítása</a></li>
+<li><a href="#h.ntlkn7a6kzbe">4.2.4. A tárolási műveletek állapotai</a></li>
+</ul></li>
+<li><a href="#h.hbwyi4u01tjr">4.3. Funkcionális modell</a><ul>
+<li><a href="#h.owhnxex8f81p">4.3.1. Azonosítási előzmények tárolása</a></li>
+<li><a href="#h.p2z6xzwjy0j">4.3.2. Azonosítási előzmények visszaolvasása</a></li>
+<li><a href="#h.hjt9163gig9f">4.3.3. Kedvencek tárolása és visszaolvasása</a></li>
+<li><a href="#h.t5jj75p6s26t">4.3.4. Tárolási hibák kezelése</a></li>
+</ul></li>
+<li><a href="#h.oyzcyfxojc6i">4.4. Operációk azonosítása</a></li>
+<li><a href="#h.2pir4b9c5nn2">4.5. Az analízis modell osztálydiagramja</a></li>
+<li><a href="#h.9h9gw42u71s4">4.6. Az analízis modell osztályainak listája</a><ul>
+<li><a href="#h.ps8i2zaex3ex">4.6.1. StorageRepository</a></li>
+<li><a href="#h.8oazoh62xrwm">4.6.2. Mushroom</a></li>
+</ul></li>
+</ul></li>
+<li><a href="#h.v1iz9arato0d">5. Webes kommunikációs alrendszer</a><ul>
+<li><a href="#h.17krsouylf02">5.1. Statikus modell</a><ul>
+<li><a href="#h.6vfq2hsq4uhq">5.1.1. Kapcsolatok pontosítása</a></li>
+<li><a href="#h.889ravigjcc4">5.1.2. Attribútumok azonosítása</a></li>
+<li><a href="#h.vu2ukn24xjcn">5.1.3. Bázisosztályok keresése</a></li>
+</ul></li>
+<li><a href="#h.hrudv5b9mcjw">5.2. Dinamikus modell</a><ul>
+<li><a href="#h.onmmylqhwx6a">5.2.1. Képalapú azonosítási kérés végrehajtása</a></li>
+<li><a href="#h.ef6jej6ean9q">5.2.2. Kiegészítő fajadatok lekérdezése</a></li>
+<li><a href="#h.u26h6zc94c10">5.2.3. A szolgáltatási adatok egységesítése</a></li>
+<li><a href="#h.5vv2zgeb0qyq">5.2.4. A kommunikációs folyamat állapotai</a></li>
+</ul></li>
+<li><a href="#h.9aqns5j8vwy5">5.3. Funkcionális modell</a><ul>
+<li><a href="#h.avje4gscylaq">5.3.1. Kérések összeállítása</a></li>
+<li><a href="#h.c00359ok2vm7">5.3.2. Hálózati adatátvitel</a></li>
+<li><a href="#h.6w92t4ltjn0g">5.3.3. Válaszok ellenőrzése és feldolgozása</a></li>
+<li><a href="#h.zi1kvh885eu">5.3.4. Leképezés az alkalmazás adatmodelljére</a></li>
+</ul></li>
+<li><a href="#h.s8psxkfxfx2h">5.4. Operációk azonosítása</a></li>
+<li><a href="#h.cobgj6zhn8lr">5.5. Az analízis modell osztálydiagramja</a></li>
+<li><a href="#h.rqwqtqqnsum4">5.6. Az analízis modell osztályainak listája</a><ul>
+<li><a href="#h.78ll0cy1qxzv">5.6.1. KindwiseHandler</a></li>
+<li><a href="#h.9o7gqexya5w9">5.6.2. INaturalistHandler</a></li>
+<li><a href="#h.chfs541xh7e">5.6.3. HttpClient</a></li>
+<li><a href="#h.nfip93e52x6n">5.6.4. ConfigManager</a></li>
+<li><a href="#h.u1ia7jv1y0hk">5.6.5. MushroomMapper</a></li>
+<li><a href="#h.rz0s662cfcvz">5.6.6. IdentificationRequest</a></li>
+<li><a href="#h.bshrwvocs6d3">5.6.7. IdentificationResponse</a></li>
+<li><a href="#h.lqaegbwzvkrt">5.6.8. Suggestion</a></li>
+<li><a href="#h.glkevearmsfv">5.6.9. INaturalistResponse</a></li>
+</ul></li>
+</ul></li>
+</ul>
+</nav><article id="document-content"><span id="1"></span><h2 id="h.kar2836cjzn1">1. Bevezetés</h2>
+<p>Az analízismodell az önálló, fiók nélkül működő Android-alkalmazás aktuális rendszertervét bontja vezérlési, tárolási és webes kommunikációs feladatokra. A felismerést a Kindwise végzi; a fajadatlap a Kindwise és az iNaturalist adatait használja. A fotók, azonosítási előzmények, fajsorok és kedvencek helyben tárolódnak. A felhasználói folyamatokat az S1–S9 képernyők írják le.</p>
+<span id="2"></span><h2 id="h.x0r60qbzw11p">2. Kezdeti osztálydiagram</h2>
+<p>A fő együttműködők a felület és ViewModel, az AppController, az ImageProvider és ImageProcessor, az IdentificationManager, a FavouriteManager, a StorageRepository és PhotoStore, valamint a két külső API-kezelő, a HttpClient, a ConfigManager és a MushroomMapper.</p>
+<span id="2.1"></span><h3 id="h.e6di2q2waaa3">2.1. Osztálydiagram</h3>
+<p>A vezérlés elkülöníti a kép előkészítését és jóváhagyását a külső azonosítástól. A fajadatlap betöltése a helyi fajsorból és a hozzá elérhető külső azonosítókból indul.</p>
+<p><img src="assets/terv-attekintes.svg" alt="A rendszer fő komponensei és adatkapcsolatai." loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p class="figure-caption">A rendszer fő komponensei és adatkapcsolatai.</p>
+<span id="2.2"></span><h3 id="h.vvb6rgeu1570">2.2. Osztályok felsorolása</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Komponens</th><th scope="col">Feladat</th></tr></thead><tbody><tr><td>AppController és ViewModel</td><td>S1–S9 navigáció, képválasztás, előnézet, jóváhagyás és eredménymegjelenítés.</td></tr>
+<tr><td>ImageProvider / ImageProcessor</td><td>Kép biztosítása, tájoláskorrekció, átméretezés és metaadatmentes JPEG előállítása PreparedImage-ként a cacheDir-ben.</td></tr>
+<tr><td>IdentificationManager</td><td>Fotó mentése, azonosítás és eredménykezelés.</td></tr>
+<tr><td>FavouriteManager</td><td>Kedvencek listázása, hozzáadása és eltávolítása.</td></tr>
+<tr><td>StorageRepository / PhotoStore</td><td>Helyi fajsorok, kedvencek, azonosítások és tartós fotók kezelése.</td></tr>
+<tr><td>KindwiseHandler</td><td>Azonosítás, részletes fajadatok és iNaturalist-azonosító lekérése.</td></tr>
+<tr><td>INaturalistHandler</td><td>Lexikonkeresés és taxonadatok.</td></tr>
+<tr><td>HttpClient / ConfigManager</td><td>HTTP-műveletek, szolgáltatói címek és API-kulcs.</td></tr>
+<tr><td>MushroomMapper</td><td>Külső adatblokkokból Mushroom objektum előállítása.</td></tr>
+<tr><td>IdentificationRequest / IdentificationResponse / Suggestion</td><td>Az azonosítás kérés-, válasz- és jelöltadatai.</td></tr>
+<tr><td>Mushroom</td><td>Fajnevek, azonosítók és elérhető adatblokkok.</td></tr></tbody></table></div>
+<span id="2.3"></span><h3 id="h.kr9g7iw6skz3">2.3. Alrendszerek</h3>
+<p>A vezérlési és megjelenítési alrendszer a képernyők, az előnézet, a jóváhagyás és a műveletek irányítója. A tárolási alrendszer a fotók, előzmények, helyi fajadatok és kedvencek tartós kezelését végzi. A webes kommunikációs alrendszer a Kindwise és iNaturalist kéréseit, válaszait és adatleképezését kezeli.</p>
+<span id="3"></span><h2 id="h.d17sjmditn7y">3. Vezérlési alrendszer</h2>
+<p>A vezérlés a Főoldal, Felismerés, Lexikon és Kedvencek navigációs célpontokat szolgálja ki. A kamerás út S1 → S2 → S3 → S4 → S5 → S6 → S7, a galériás út az S3 helyett az Android képválasztóját használja. Az S8 és S9 közvetlenül S7-re vezethet. Előkészítés és jóváhagyás a ViewModel feladata; a hálózati azonosítás csak jóváhagyás után indul.</p>
+<span id="3.1"></span><h3 id="h.rduixhri5nze">3.1. Statikus modell</h3>
+<span id="3.1.1"></span><h4 id="h.cqz7slg9qti8">3.1.1. Kapcsolatok pontosítása</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Komponens</th><th scope="col">Együttműködők</th></tr></thead><tbody><tr><td>AppController / ViewModel</td><td>ImageProvider, ImageProcessor, IdentificationManager, FavouriteManager; helyi fajsor és külső fajadatok betöltése.</td></tr>
+<tr><td>IdentificationManager</td><td>StorageRepository, PhotoStore, KindwiseHandler.</td></tr>
+<tr><td>FavouriteManager</td><td>StorageRepository és a fajazonosítóval elérhető helyi fajsor.</td></tr></tbody></table></div>
+<span id="3.1.2"></span><h4 id="h.71onnjkns59t">3.1.2. Attribútumok azonosítása</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Állapot/adat</th><th scope="col">Szerep</th></tr></thead><tbody><tr><td>PreparedImage</td><td>Metaadatmentes JPEG a cacheDir-ben, a jóváhagyás előtt.</td></tr>
+<tr><td>ViewModel állapota</td><td>Képforrás, előnézet, felhasználói döntés, feldolgozás és képernyő-visszajelzés.</td></tr>
+<tr><td>IdentificationManager állapota</td><td>Idle, Sending, Parsing, Completed, NoResult vagy Failed.</td></tr>
+<tr><td>IdentificationResult</td><td>A feldolgozás eredménye az S6 megjelenítéséhez.</td></tr>
+<tr><td>Munkamenet-gyorsítótár</td><td>Már betöltött Mushroom objektumok; nem helyettesíti a tartós fajsort.</td></tr></tbody></table></div>
+<span id="3.1.3"></span><h4 id="h.9qu7bbs9oauk">3.1.3. Bázisosztályok keresése</h4>
+<p>Az eltérő felelősségű vezérlők között a terv nem ír elő öröklést. Az előkészítés, a tárolás és a HTTP-kommunikáció külön együttműködők feladata.</p>
+<span id="3.2"></span><h3 id="h.54kqtj4eh9zs">3.2. Dinamikus modell</h3>
+<span id="3.2.1"></span><h4 id="h.rfbbtkhjzckc">3.2.1. Gomba azonosítása kamerával készített képről</h4>
+<ol><li>Az S2-n a felhasználó kamerát választ. Az ImageProvider és az ImageProcessor előkészíti a képet.</li>
+<li>Az S4 megmutatja az előnézetet: küldés, mentés későbbre vagy elvetés választható.</li>
+<li>Küldéskor a savePhoto tartós fotót hoz létre. Csak jóváhagyás és kapcsolat esetén indul az identifyPhoto().</li>
+<li>A KindwiseHandler elküldi az IdentificationRequest-et. A válaszból a rendszer kiértékeli az is_mushroom jelzést és a fajjelölteket.</li>
+<li>A StorageRepository.saveIdentification() egy műveletben ment; a mentési hibát a felület jelzi, a kapott találati lista megjelenik.</li>
+<li>Az IdentificationResult az S6-hoz kerül. Részletes külső fajadatok az S7 megnyitásakor töltődnek.</li></ol>
+<p><img src="assets/terv-felismeres.svg" alt="A felismerés és a fajadatlap megnyitásának folyamata." loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p class="figure-caption">A felismerés és a fajadatlap megnyitásának folyamata.</p>
+<span id="3.2.2"></span><h4 id="h.swbbmr4nfg5o">3.2.2. Gomba azonosítása galériából kiválasztott képről</h4>
+<p>Galériakép esetén az Android képválasztója helyettesíti a kamerát. Utána ugyanaz az előkészítés és S4-jóváhagyás következik. Kiválasztás megszakításakor nincs azonosítás. Elvetéskor az ideiglenes fájl törlődik; „Mentés későbbre” esetén tartós fotó keletkezik, külső kérés nélkül.</p>
+<span id="3.2.3"></span><h4 id="h.v1gug1dtkwpq">3.2.3. Gomba részletes adatainak megtekintése</h4>
+<p>A fajadatlap a találati listából, a Lexikonból és a Kedvencekből is megnyitható. A StorageRepository.getMushroom() a helyi fajsort adja vissza; új találatnál vagy lexikonfajnál az upsertSpecies hozza létre vagy frissíti a sort. A Kindwise-azonosítóhoz a Kindwise fajlekérdezése biztosítja az iNaturalist-azonosítót. A KindwiseHandler.getMushroomDetails() és az INaturalistHandler.getTaxonDetails() a rendelkezésre álló azonosítók szerint tölti be a külső adatokat. A MushroomMapper.toDomain() ezeket Mushroom objektummá alakítja, amely a munkamenet-gyorsítótárba kerül.</p>
+<p>Egy adatforrás hibája csak a hozzá tartozó blokkot érinti; a hiányzó mező „Nincs adat”, a sikertelen lekérdezés „Nem tölthető be” jelzést kap. Mindkét külső forrás hibájánál hibaüzenet és visszalépés jelenik meg, a helyi név látható marad. Hiányzó ehetőségből vagy védettségi adatból nem következik fogyaszthatóság vagy gyűjthetőség.</p>
+<span id="3.2.4"></span><h4 id="h.t0f7l58s8coa">3.2.4. Kedvenc hozzáadása és eltávolítása</h4>
+<p>Az AppController.toggleFavourite(shroomId) a FavouriteManager alapján választ addFavourite vagy removeFavourite műveletet. Egy fajhoz az elsődleges kulcs miatt legfeljebb egy kedvenc tartozik. A sikeres művelet frissíti a jelölést; mentési hibánál nem vált át a kapcsoló, és megjelenik „A mentés nem sikerült.” üzenet. Az S9 listában az eltávolításhoz visszavonás tartozik.</p>
+<span id="3.2.5"></span><h4 id="h.3ok9ux4j44x">3.2.5. Az azonosítás állapotai</h4>
+<p>A ViewModel előkészítési és jóváhagyási állapotai külön vannak az IdentificationManager alábbi állapotaitól.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Állapot</th><th scope="col">Jelentés és átmenet</th></tr></thead><tbody><tr><td>Idle</td><td>Nincs aktív azonosítás; identifyPhoto() hatására Sending.</td></tr>
+<tr><td>Sending</td><td>A kérés úton van; ezután Parsing, hiba esetén Failed, megszakításkor Idle.</td></tr>
+<tr><td>Parsing</td><td>A válasz feldolgozása és mentése; utána Completed, NoResult vagy Failed.</td></tr>
+<tr><td>Completed</td><td>Legalább egy jelölt tárolva; az eredmény átvétele után Idle.</td></tr>
+<tr><td>NoResult</td><td>Érvényes válasz nélküli, vagy a kép nem gombát ábrázol; ezután Idle.</td></tr>
+<tr><td>Failed</td><td>Az azonosítás sikertelen; ezután Idle.</td></tr></tbody></table></div>
+<p><img src="assets/terv-allapotok.svg" alt="Az IdentificationManager állapotátmenetei. A visszatérés az eredmény vagy hiba átvétele után Idle." loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p class="figure-caption">Az IdentificationManager állapotátmenetei. A visszatérés az eredmény vagy hiba átvétele után Idle.</p>
+<span id="3.3"></span><h3 id="h.pzubmohr4dl2">3.3. Funkcionális modell</h3>
+<span id="3.3.1"></span><h4 id="h.7lz8xw21yxuk">3.3.1. Kép megszerzése és átadása</h4>
+<p>ImageProvider → ImageProcessor → PreparedImage a cacheDir-ben → S4 előnézet és döntés. Az előkészítés dekódolást, tájoláskorrekciót, átméretezést és metaadatmentes JPEG előállítását tartalmazza. A Base64 data:image/jpeg;base64,… szöveg a tartós fájlból, a küldéshez készül el; nem a kamera visszatérési formátuma.</p>
+<span id="3.3.2"></span><h4 id="h.y4h64zqzdtuy">3.3.2. Azonosítás és adatfeldolgozás</h4>
+<p>A jóváhagyott, tartós fotóból IdentificationRequest készül similarImages=false beállítással. A KindwiseHandler a ConfigManager és HttpClient segítségével POST-kérést indít. A szolgáltatói válasz feldolgozását a jelöltek és az is_mushroom mező kiértékelése követi. A fajadatlap részletes adatkiegészítése ettől külön, az S7 megnyitásához tartozik.</p>
+<span id="3.3.3"></span><h4 id="h.ihh0h2typt82">3.3.3. Eredmények kezelése és megjelenítése</h4>
+<p>A StorageRepository.saveIdentification() tárolja az azonosítás eredményét. Az S6 legfeljebb öt, valószínűség szerint rendezett jelöltet mutat; a szolgáltató által adott valószínűség csak kerekítve szerepel. A biztonsági sáv nagy értéknél is megmarad. Mentési hibánál a találati lista látható marad és külön hibajelzés jelenik meg.</p>
+<span id="3.3.4"></span><h4 id="h.s202lvun9e6z">3.3.4. Kedvencek kezelése</h4>
+<p>A Kedvencek listája fajazonosítót, megjelenített és tudományos nevet használ. Ezek a helyi fajsorhoz kapcsolódnak, és internet nélkül, alkalmazás-újraindítás után is elérhetők. Egy faj legfeljebb egyszer szerepelhet a kedvencek között. A fajadatlap helyi alapadatokkal offline is megnyílik; a külső adatblokkok csak kapcsolat esetén töltődnek.</p>
+<span id="3.4"></span><h3 id="h.yl3ilasczwv2">3.4. Operációk azonosítása</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Komponens</th><th scope="col">Művelet</th><th scope="col">Feladat</th></tr></thead><tbody><tr><td>ImageProvider</td><td>Kamera vagy galéria</td><td>A képforrás biztosítása.</td></tr>
+<tr><td>ImageProcessor</td><td>Kép előkészítése</td><td>PreparedImage létrehozása.</td></tr>
+<tr><td>IdentificationManager</td><td>identifyPhoto()</td><td>A jóváhagyott tartós fotó azonosításának irányítása.</td></tr>
+<tr><td>StorageRepository / PhotoStore</td><td>savePhoto</td><td>Tartós fotó mentése.</td></tr>
+<tr><td>StorageRepository</td><td>saveIdentification</td><td>Az azonosítás mentése egy műveletben.</td></tr>
+<tr><td>AppController</td><td>toggleFavourite(shroomId)</td><td>Kedvencjelölés váltása.</td></tr>
+<tr><td>FavouriteManager</td><td>getFavourites(), addFavourite, removeFavourite</td><td>Offline lista és módosítás.</td></tr>
+<tr><td>StorageRepository</td><td>getMushroom(), upsertSpecies</td><td>Helyi fajsor elérése, létrehozása vagy frissítése.</td></tr></tbody></table></div>
+<span id="3.5"></span><h3 id="h.rbeuf2f3jcj1">3.5. Az analízis modell osztálydiagramja</h3>
+<p><img src="assets/terv-vezerles.svg" alt="A vezérlés és a kép-előkészítés együttműködő komponensei." loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p class="figure-caption">A vezérlés és a kép-előkészítés együttműködő komponensei.</p>
+<span id="3.6"></span><h3 id="h.yq4ooqtvq7rq">3.6. Az analízis modell osztályainak listája</h3>
+<span id="3.6.1"></span><h4 id="h.ytkc63kphd2m">3.6.1. AppController</h4>
+<p>Az AppController összekapcsolja az S1–S9 képernyőket, a képválasztást, a jóváhagyást, az azonosítást és a fajadatlap megnyitását. A ViewModel kezeli az előnézetet és a felhasználói döntést. A toggleFavourite(shroomId) a FavouriteManageren keresztül módosítja a kedvencjelölést. A fajadatlap megnyitása a helyi fajsorból indul, nem kizárólag az aktuális találati listából.</p>
+<span id="3.6.2"></span><h4 id="h.kd1opxglrrmw">3.6.2. IdentificationManager</h4>
+<p>Az IdentificationManager csak jóváhagyott fotóra indít külső azonosítást, egyszerre egy aktív kéréssel. A tartós fotóból állítja elő a Base64-képadatot és az IdentificationRequest-et, kiértékeli a választ, kezdeményezi a saveIdentification műveletet, és IdentificationResult-ot ad át a felületnek. Állapotai a 3.2.5. pontban szerepelnek.</p>
+<span id="3.6.3"></span><h4 id="h.4jhtx3bdibhz">3.6.3. ImageProvider</h4>
+<p>Az ImageProvider a CameraX kameraképet vagy az Android képválasztójának eredményét biztosítja. Az ImageProcessor külön végzi a dekódolást, tájoláskorrekciót, átméretezést és a metaadatmentes JPEG előállítását. Az eredmény PreparedImage a cacheDir-ben. A megszakítás vagy sérült kép nem indít külső feldolgozást.</p>
+<span id="3.6.4"></span><h4 id="h.oz3i7dxgt335">3.6.4. FavouriteManager</h4>
+<p>A FavouriteManager a helyi fajazonosítók szerinti egyedi kedvencjelölést kezeli. A getFavourites() az S9-hez megjeleníthető neveket és tudományos neveket is biztosítja a helyi fajsorokból. Az addFavourite és removeFavourite eredménye csak sikeres tárolás után látszik végleges változásként. A helyi adatok újraindítás után is elérhetők.</p>
+<span id="4"></span><h2 id="section-4"> 4. Tárolási alrendszer</h2>
+<p>A StorageRepository és a PhotoStore a helyi fajsorokat, a kedvencjelöléseket, a tartós fotókat és az azonosítási előzményeket kezeli. A munkamenet-gyorsítótár ettől külön működik. A jelenlegi rendszerterv a konkrét adatbázis-kezelőt, az ER-diagramot és a relációs sémát még nem adja meg.</p>
+<span id="4.1"></span><h3 id="h.qdht2i7lk3rf">4.1. Statikus modell</h3>
+<span id="4.1.1"></span><h4 id="h.petgljfayyc7">4.1.1. Kapcsolatok pontosítása</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Hozzáférés</th><th scope="col">Tárolt tartalom</th></tr></thead><tbody><tr><td>IdentificationManager → StorageRepository / PhotoStore</td><td>savePhoto: tartós fotó; saveIdentification: azonosítási eredmény.</td></tr>
+<tr><td>Fajadatlap → StorageRepository</td><td>getMushroom és upsertSpecies: helyi fajazonosítók és nevek.</td></tr>
+<tr><td>FavouriteManager → StorageRepository</td><td>Egyedi kedvencjelölés és az offline listához szükséges helyi adatok.</td></tr></tbody></table></div>
+<span id="4.1.2"></span><h4 id="h.r9197peselad">4.1.2. Attribútumok azonosítása</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Adatkör</th><th scope="col">Tartalom</th></tr></thead><tbody><tr><td>PreparedImage</td><td>Átmeneti, előkészített JPEG a cacheDir-ben.</td></tr>
+<tr><td>Tartós fotó</td><td>Küldéskor vagy „Mentés későbbre” döntéskor savePhoto-val mentett fájl.</td></tr>
+<tr><td>Azonosítás</td><td>A felismertetés eredménye, saveIdentification művelettel tárolva.</td></tr>
+<tr><td>Helyi fajsor</td><td>Kindwise- és/vagy iNaturalist-azonosító, megjelenített név, tudományos név.</td></tr>
+<tr><td>Kedvencjelölés</td><td>Egyedi kapcsolat a helyi fajhoz; a lista a helyi nevekkel jelenik meg.</td></tr>
+<tr><td>Munkamenet-gyorsítótár</td><td>Összeállított Mushroom objektumok az ismételt hálózati hívás elkerülésére.</td></tr></tbody></table></div>
+<span id="4.1.3"></span><h4 id="h.fipcopoey06r"><strong>4.1.3. Bázisosztályok keresése<br></strong></h4>
+<p>A StorageRepository tárolási műveleteket biztosít, a Mushroom pedig az alkalmazásban kezelt gombaadatokat írja le. A két osztály felelőssége és adatszerkezete eltérő, ezért közös bázisosztály kialakítása nem indokolt.</p>
+<p>A jelenlegi modell egyetlen tárolási megvalósítással számol, így több tárolóosztály közös bázisosztályának vagy interfészének bevezetése sem szükséges. Az osztálydiagramot nem egészítjük ki általánosítási kapcsolattal.</p>
+<span id="4.2"></span><h3 id="h.kl8mgu1ay6xs"><strong>4.2. Dinamikus modell<br></strong></h3>
+<span id="4.2.1"></span><h4 id="h.b2vro2ragvdx"><strong>4.2.1. Azonosítási eredmények mentése<br></strong></h4>
+<p>A saveIdentification az azonosítás eredményét egyetlen műveletben menti. A tartós fotó savePhoto-val már a küldés előtt létrejön. A tárolási hiba StorageError; ha a találati eredmény mentése hibázik, az eredménylista megjelenik, a felület pedig jelzi a mentési problémát. A rendszerterv nem írja elő, hogy az előzmények pusztán Mushroom[] gyűjteményként tárolódjanak.</p>
+<span id="4.2.2"></span><h4 id="h.7g8j2jlikarb"><strong>4.2.2. Azonosítási előzmények betöltése<br></strong></h4>
+<p>A rendszerterv helyben tárolt azonosítási előzményeket ír elő, de az S1–S9 képernyők között nem nevez meg külön Napló vagy Előzmények menüpontot. Az előzmények visszaolvasásának pontos nyilvános műveletét és felületi elérését a jelenlegi terv nem határozza meg; ezt nem helyettesíti az aktuális találati lista.</p>
+<span id="4.2.3"></span><h4 id="h.3lie3sq4kyzk"><strong>4.2.3. Kedvencek betöltése és módosítása<br></strong></h4>
+<p>A Kedvencek listája fajazonosítót, megjelenített és tudományos nevet használ. Ezek a helyi fajsorhoz kapcsolódnak, és internet nélkül, alkalmazás-újraindítás után is elérhetők. Egy faj legfeljebb egyszer szerepelhet a kedvencek között. A fajadatlap helyi alapadatokkal offline is megnyílik; a külső adatblokkok csak kapcsolat esetén töltődnek.</p>
+<p><img src="assets/terv-kedvencek.svg" alt="Kedvencjelölés mentése és az offline lista megnyitása." loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p class="figure-caption">Kedvencjelölés mentése és az offline lista megnyitása.</p>
+<span id="4.2.4"></span><h4 id="h.ntlkn7a6kzbe"><strong>4.2.4. A tárolási műveletek állapotai<br></strong></h4>
+<p>A tárolási művelet sikeres vagy StorageError eredménnyel zárul. Elvetéskor az ideiglenes kép törlődik. Tartós fotó mentési hibája és az elkészült találatok mentési hibája külön helyen keletkezhet; a felület a hibát jelzi. A terv nem ír elő külön tartós tárolóállapot-osztályt.</p>
+<span id="4.3"></span><h3 id="h.hbwyi4u01tjr"><strong>4.3. Funkcionális modell<br></strong></h3>
+<span id="4.3.1"></span><h4 id="h.owhnxex8f81p"><strong>4.3.1. Azonosítási előzmények tárolása<br></strong></h4>
+<p>Adatáramlás: előnézet és jóváhagyás → savePhoto → külső azonosítás → IdentificationResponse és Suggestion → saveIdentification → IdentificationResult és találati lista. A fotó „Mentés későbbre” döntéssel külső azonosítás nélkül is tartósan elmenthető.</p>
+<span id="4.3.2"></span><h4 id="h.p2z6xzwjy0j"><strong>4.3.2. Azonosítási előzmények visszaolvasása<br></strong></h4>
+<p>A helyi fajadatok getMushroom() művelettel visszaolvashatók. A helyi előzményekhez a terv külön visszaolvasási interfészt és képernyőt nem rögzít; ez további részletezést igényel.</p>
+<span id="4.3.3"></span><h4 id="h.hjt9163gig9f"><strong>4.3.3. Kedvencek tárolása és visszaolvasása<br></strong></h4>
+<p>A kedvencjelölés azonosító szerint egyedi, de az offline megjelenítés a helyi fajsor neveit is igényli. A getFavourites() az S9 számára névvel és tudományos névvel használható eredményt ad. A Kedvencekről megnyitott S7 helyi alapadatokkal hálózat nélkül is működik.</p>
+<span id="4.3.4"></span><h4 id="h.t5jj75p6s26t"><strong>4.3.4. Tárolási hibák kezelése<br></strong></h4>
+<p>Sikertelen kedvencmentéskor a kapcsoló nem vált át, és a felület „A mentés nem sikerült.” üzenetet ad. A találatok mentési hibája nem tünteti el a kapott eredménylistát. A felhasználó kézzel próbálhatja újra a mentést.</p>
+<span id="4.4"></span><h3 id="h.oyzcyfxojc6i"><strong>4.4. Operációk azonosítása<br></strong></h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Művelet</th><th scope="col">Feladat</th></tr></thead><tbody><tr><td>savePhoto</td><td>A kép tartós tárolása küldéskor vagy későbbre mentéskor.</td></tr>
+<tr><td>saveIdentification</td><td>Az azonosítási eredmény egy műveletben történő mentése.</td></tr>
+<tr><td>getMushroom()</td><td>A helyi fajazonosítók és nevek visszaadása.</td></tr>
+<tr><td>upsertSpecies</td><td>Helyi fajsor létrehozása vagy frissítése.</td></tr>
+<tr><td>getFavourites() / addFavourite / removeFavourite</td><td>A FavouriteManageren keresztül történő kedvenckezelés.</td></tr></tbody></table></div>
+<span id="4.5"></span><h3 id="h.2pir4b9c5nn2"><strong>4.5. Az analízis modell osztálydiagramja<br></strong></h3>
+<p><img src="assets/terv-tarolas.svg" alt="A helyi tárolás komponensei és logikai adatkörei; a fizikai séma még nincs rögzítve." loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p class="figure-caption">A helyi tárolás komponensei és logikai adatkörei; a fizikai séma még nincs rögzítve.</p>
+<span id="4.6"></span><h3 id="h.9h9gw42u71s4"><strong>4.6. Az analízis modell osztályainak listája<br></strong></h3>
+<span id="4.6.1"></span><h4 id="h.ps8i2zaex3ex"><strong>4.6.1. StorageRepository<br></strong></h4>
+<p>A StorageRepository egységes hozzáférést ad a helyi fajsorokhoz, azonosítási eredményekhez és kedvencjelölésekhez. A PhotoStore a tartós fotókkal működik együtt. A fő műveletek: savePhoto, saveIdentification, getMushroom és upsertSpecies. A tárolási megvalósítás és a fizikai adattípusok későbbi részletezésre várnak.</p>
+<span id="4.6.2"></span><h4 id="h.8oazoh62xrwm"><strong>4.6.2. Mushroom<br></strong></h4>
+<p>A Mushroom a fajadatlaphoz összeállított adatmodell: nevek, külső fajazonosítók és az elérhető leíró, képi, ehetőségi és természetvédelmi adatblokkok. Az ismeretlen ehetőséget meg kell különböztetni az ismert értéktől; hiányzó mezőből nem keletkezhet ehetőségi állítás. A kép a forrás által adott hivatkozás és licenc alapján jeleníthető meg; az iNaturalist-kép URL-je nem Base64-képadat. A részletes típusokat a rendszerterv nem rögzíti.</p>
+<span id="5"></span><h2 id="h.v1iz9arato0d"><strong>5. Webes kommunikációs alrendszer<br></strong></h2>
+<p>A webes kommunikációs alrendszer a Kindwise azonosítási és fajlekérdezési műveleteit, valamint az iNaturalist keresését és taxonlekérdezését kezeli. A HttpClient a GET/POST kéréseket, a ConfigManager a címeket és az API-kulcsot, a MushroomMapper az adatok egyesítését biztosítja.</p>
+<span id="5.1"></span><h3 id="h.17krsouylf02"><strong>5.1. Statikus modell<br></strong></h3>
+<span id="5.1.1"></span><h4 id="h.6vfq2hsq4uhq"><strong>5.1.1. Kapcsolatok pontosítása<br></strong></h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Komponens</th><th scope="col">Kapcsolat</th></tr></thead><tbody><tr><td>KindwiseHandler → HttpClient, ConfigManager</td><td>Azonosítási POST, fajadat-GET és Api-Key fejléc.</td></tr>
+<tr><td>INaturalistHandler → HttpClient, ConfigManager</td><td>Taxonkeresés és taxonadatok GET-kérései.</td></tr>
+<tr><td>MushroomMapper</td><td>A rendelkezésre álló adatblokkokból Mushroom létrehozása.</td></tr>
+<tr><td>IdentificationResponse → Suggestion</td><td>A feldolgozott azonosítási válasz fajjelöltjei.</td></tr></tbody></table></div>
+<p>A szolgáltatók fajazonosítóit nem tekintjük azonosnak. A Kindwise-fajlekérdezés inaturalist_id mezője biztosítja a megfeleltetést, ha elérhető; az nem feltételezhető automatikusan a Suggestion.rawDetails mezőben.</p>
+<span id="5.1.2"></span><h4 id="h.889ravigjcc4"><strong>5.1.2. Attribútumok azonosítása<br></strong></h4>
+<p>Az IdentificationRequest a tartós fájlból előállított Base64 data-URI-t és a similarImages=false beállítást hordozza. A hitelesítés Api-Key HTTP-fejlécben történik a ConfigManager értékével. Az IdentificationResponse és Suggestion a szolgáltatás tényleges válaszadatait tartalmazza; a részletes adatlapmezők külön fajlekérdezésből érkeznek.</p>
+<span id="5.1.3"></span><h4 id="h.vu2ukn24xjcn"><strong>5.1.3. Bázisosztályok keresése<br></strong></h4>
+<p>A KindwiseHandler és az INaturalistHandler egyaránt használ HTTP-kommunikációt és konfigurációs adatokat. A közös feladatokat azonban már a HttpClient és a ConfigManager biztosítja.</p>
+<p>A két kezelőosztály eltérő kéréseket állít össze, eltérő válaszokat dolgoz fel, és különböző szolgáltatási műveleteket kínál. Közös bázisosztály bevezetése a jelenlegi modellben nem indokolt.</p>
+<p>Az adatátviteli osztályok eltérő szerkezetű adatokat írnak le, ezért közöttük sem vezetünk be általánosítási kapcsolatot.</p>
+<span id="5.2"></span><h3 id="h.hrudv5b9mcjw"><strong>5.2. Dinamikus modell<br></strong></h3>
+<span id="5.2.1"></span><h4 id="h.onmmylqhwx6a"><strong>5.2.1. Képalapú azonosítási kérés végrehajtása<br></strong></h4>
+<ol><li>A jóváhagyott fotó Base64 data-URI-vá alakul, és IdentificationRequest készül similarImages=false beállítással.</li>
+<li>A KindwiseHandler a HttpClient és ConfigManager segítségével POST /api/v1/identification kérést küld Api-Key fejléccel.</li>
+<li>Hálózati hiba, időtúllépés, 4xx/5xx válasz, hibás JSON vagy status ≠ COMPLETED esetén Failed állapot következik.</li>
+<li>Az IdentificationManager kiértékeli a result.is_mushroom.binary jelzést és a jelöltek meglétét, majd rendezi a találatokat.</li>
+<li>A tárolást és a megjelenítést az IdentificationManager és a StorageRepository végzi.</li></ol>
+<p><img src="assets/terv-halozat.svg" alt="A Kindwise-kérés és a fajadatok külön betöltése." loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p class="figure-caption">A Kindwise-kérés és a fajadatok külön betöltése.</p>
+<span id="5.2.2"></span><h4 id="h.ef6jej6ean9q"><strong>5.2.2. Kiegészítő fajadatok lekérdezése<br></strong></h4>
+<p>A fajadatlap a találati listából, a Lexikonból és a Kedvencekből is megnyitható. A StorageRepository.getMushroom() a helyi fajsort adja vissza; új találatnál vagy lexikonfajnál az upsertSpecies hozza létre vagy frissíti a sort. A Kindwise-azonosítóhoz a Kindwise fajlekérdezése biztosítja az iNaturalist-azonosítót. A KindwiseHandler.getMushroomDetails() és az INaturalistHandler.getTaxonDetails() a rendelkezésre álló azonosítók szerint tölti be a külső adatokat. A MushroomMapper.toDomain() ezeket Mushroom objektummá alakítja, amely a munkamenet-gyorsítótárba kerül.</p>
+<p>Ha a Kindwise- és iNaturalist-azonosító már ismert, a két forrás lekérdezése párhuzamosan futhat. A lexikon iNaturalist-azonosítójú találatánál csak a ténylegesen rendelkezésre álló azonosítókkal indítható kérés; Kindwise-adat nem feltételezhető pusztán a faj kiválasztásától.</p>
+<span id="5.2.3"></span><h4 id="h.u26h6zc94c10"><strong>5.2.3. A szolgáltatási adatok egységesítése<br></strong></h4>
+<p>A MushroomMapper.toDomain() a rendelkezésre álló Kindwise- és iNaturalist-adatblokkokat egyesíti. A forrásadat hiánya nem technikai siker, és nem alapértelmezett ehetőség. A kész Mushroom a munkamenet-gyorsítótárba kerül.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Adat</th><th scope="col">Forrás</th></tr></thead><tbody><tr><td>Tudományos név</td><td>Kindwise suggestion.name vagy iNaturalist name</td></tr>
+<tr><td>Megjelenített név</td><td>iNaturalist preferred_common_name magyar területi beállítással, illetve Kindwise common_names</td></tr>
+<tr><td>Ehetőség, leírás, jellemzők</td><td>Kindwise fajlekérdezés; a leíráshoz citation és licenc</td></tr>
+<tr><td>Kép</td><td>iNaturalist default_photo vagy Kindwise image, forrás- és licencadatokkal</td></tr>
+<tr><td>Természetvédelmi besorolás</td><td>iNaturalist, ha elérhető</td></tr></tbody></table></div>
+<span id="5.2.4"></span><h4 id="h.5vv2zgeb0qyq"><strong>5.2.4. A kommunikációs folyamat állapotai<br></strong></h4>
+<p>A HttpClient a hálózati és HTTP-hibákat továbbítja a kezelőnek. Az azonosítás status ≠ COMPLETED válasza Failed eredmény. A részletes fajadatlap lekérdezései blokkonként hibázhatnak; ez nem azonos a teljes képfelismerés sikertelenségével. Egy külső forrás hibájánál a másik és a helyi név továbbra is használható.</p>
+<span id="5.3"></span><h3 id="h.9aqns5j8vwy5"><strong>5.3. Funkcionális modell<br></strong></h3>
+<span id="5.3.1"></span><h4 id="h.avje4gscylaq"><strong>5.3.1. Kérések összeállítása<br></strong></h4>
+<p>Az azonosítási POST Api-Key fejlécet és Base64-képadatot tartalmaz. A Kindwise fajlekérdezés common_names, description, edibility, characteristic, inaturalist_id és image részleteket kér. Az iNaturalist fajadat- és keresőkérései külön GET-műveletek.</p>
+<span id="5.3.2"></span><h4 id="h.c00359ok2vm7"><strong>5.3.2. Hálózati adatátvitel<br></strong></h4>
+<p>A HttpClient végrehajtja a GET- és POST-kéréseket, majd visszaadja a sikeres válasz törzsét. A hálózati hibákat és a sikertelen HTTP-válaszokat elkülöníthető hibaként továbbítja.</p>
+<p><strong>Adatáramlás:</strong> HTTP-kérés → külső szolgáltatás → HTTP-válasz → kezelőosztály.</p>
+<span id="5.3.3"></span><h4 id="h.6w92t4ltjn0g"><strong>5.3.3. Válaszok ellenőrzése és feldolgozása<br></strong></h4>
+<p>A kezelők ellenőrzik a HTTP-választ, a JSON feldolgozhatóságát és a szükséges mezőket. A képfelismerésben az is_mushroom jelzés és az üres jelöltlista külön értékelendő. A részletes adatlap hiányzó kiegészítő mezője „Nincs adat”; a forráshiba „Nem tölthető be”.</p>
+<span id="5.3.4"></span><h4 id="h.zi1kvh885eu"><strong>5.3.4. Leképezés az alkalmazás adatmodelljére<br></strong></h4>
+<p>Egy adatforrás hibája csak a hozzá tartozó blokkot érinti; a hiányzó mező „Nincs adat”, a sikertelen lekérdezés „Nem tölthető be” jelzést kap. Mindkét külső forrás hibájánál hibaüzenet és visszalépés jelenik meg, a helyi név látható marad. Hiányzó ehetőségből vagy védettségi adatból nem következik fogyaszthatóság vagy gyűjthetőség.</p>
+<p>Adatáramlás: rendelkezésre álló külső fajadatok és helyi nevek → MushroomMapper.toDomain() → Mushroom → munkamenet-gyorsítótár → S7.</p>
+<span id="5.4"></span><h3 id="h.s8psxkfxfx2h"><strong>5.4. Operációk azonosítása<br></strong></h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Modelladatok"><table><thead><tr><th scope="col">Komponens</th><th scope="col">Művelet</th></tr></thead><tbody><tr><td>KindwiseHandler</td><td>Azonosítási kérés feldolgozása; getMushroomDetails() a fajadatokhoz és az iNaturalist-azonosítóhoz.</td></tr>
+<tr><td>INaturalistHandler</td><td>getTaxonDetails(); searchTaxa(query, page).</td></tr>
+<tr><td>HttpClient</td><td>GET és POST.</td></tr>
+<tr><td>ConfigManager</td><td>Kindwise-kulcs és a szolgáltatások alapcímei.</td></tr>
+<tr><td>MushroomMapper</td><td>toDomain() a rendelkezésre álló fajadatblokkokból.</td></tr></tbody></table></div>
+<span id="5.5"></span><h3 id="h.cobgj6zhn8lr"><strong>5.5. Az analízis modell osztálydiagramja<br></strong></h3>
+<p><img src="assets/terv-webes.svg" alt="A webes kommunikáció komponensei és a különálló fajadat-lekérdezések." loading="lazy" style="width:100%;display:block;margin:8px 0;max-width:100%;height:auto"></p>
+<p class="figure-caption">A webes kommunikáció komponensei és a különálló fajadat-lekérdezések.</p>
+<span id="5.6"></span><h3 id="h.rqwqtqqnsum4"><strong>5.6. Az analízis modell osztályainak listája<br></strong></h3>
+<span id="5.6.1"></span><h4 id="h.78ll0cy1qxzv"><strong>5.6.1. KindwiseHandler<br></strong></h4>
+<p>A KindwiseHandler az Api-Key fejlécben hitelesített azonosítási POST-kérést, valamint a külön fajlekérdezést kezeli. A getMushroomDetails() a leíró és ehetőségi adatokat, képet és az inaturalist_id-t adja vissza, ha rendelkezésre állnak. Együttműködők: HttpClient, ConfigManager és a hívó vezérlés.</p>
+<span id="5.6.2"></span><h4 id="h.9o7gqexya5w9"><strong>5.6.2. INaturalistHandler<br></strong></h4>
+<p>Az INaturalistHandler.getTaxonDetails() az ismert iNaturalist-azonosítóhoz lekéri a neveket, képet, természetvédelmi besorolást és fajoldal-hivatkozást. A searchTaxa(query, page) a Fungi csoport aktív fajszintű taxonjai között keres, 30-as oldalankénti mérettel; magyar nevekre locale=hu használható. Üres keresésnél order_by=observations_count a rendezés.</p>
+<span id="5.6.3"></span><h4 id="h.chfs541xh7e"><strong>5.6.3. HttpClient<br></strong></h4>
+<p><strong>Felelőssége, feladata:</strong>Általános HTTP-kommunikáció biztosítása a szolgáltatásspecifikus kezelőosztályok számára.</p>
+<p><strong>Együttműködők:</strong>KindwiseHandler, INaturalistHandler, valamint a külső szolgáltatások.</p>
+<p><strong>Attribútumok<br></strong></p>
+<p>Az analízis jelenlegi szintjén nincs azonosított saját attribútuma.</p>
+<p><strong>Operációk<br></strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Analízis modell – táblázat"><table><tbody><tr><th scope="col"><p><strong>Név</strong></p>
+</th><th scope="col"><p><strong>Argumentumok</strong></p>
+</th><th scope="col"><p><strong>Működése, feladata</strong></p>
+</th></tr><tr><td><p>get</p>
+</td><td><p>url: string, headers: Map</p>
+</td><td><p>GET-kérést hajt végre, és siker esetén szövegként visszaadja a választörzset.</p>
+</td></tr><tr><td><p>post</p>
+</td><td><p>url: string, body: string, headers: Map</p>
+</td><td><p>POST-kérést hajt végre a megadott törzzsel és fejlécekkel, majd visszaadja a választörzset.</p>
+</td></tr></tbody></table></div>
+<p>Mindkét operáció elkülöníthetően jelzi a sikertelen adatátvitelt és a sikertelen HTTP-választ.</p>
+<span id="5.6.4"></span><h4 id="h.nfip93e52x6n"><strong>5.6.4. ConfigManager<br></strong></h4>
+<p><strong>Felelőssége, feladata:</strong>A külső szolgáltatások eléréséhez szükséges konfigurációs értékek egységes hozzáférésének biztosítása.</p>
+<p><strong>Együttműködők:</strong>KindwiseHandler, INaturalistHandler.</p>
+<p><strong>Attribútumok<br></strong></p>
+<p>A konfiguráció tárolásának technikai módját az analízis nem rögzíti, ezért saját attribútumot nem határozunk meg.</p>
+<p><strong>Operációk<br></strong></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Analízis modell – táblázat"><table><tbody><tr><th scope="col"><p><strong>Név</strong></p>
+</th><th scope="col"><p><strong>Argumentumok</strong></p>
+</th><th scope="col"><p><strong>Működése, feladata</strong></p>
+</th></tr><tr><td><p>getKindwiseApiKey</p>
+</td><td><p>–</p>
+</td><td><p>Visszaadja a Kindwise eléréséhez szükséges API-kulcsot.</p>
+</td></tr><tr><td><p>getKindwiseBaseUrl</p>
+</td><td><p>–</p>
+</td><td><p>Visszaadja a Kindwise szolgáltatás alapcímét.</p>
+</td></tr><tr><td><p>getINaturalistBaseUrl</p>
+</td><td><p>–</p>
+</td><td><p>Visszaadja az iNaturalist szolgáltatás alapcímét.</p>
+</td></tr></tbody></table></div>
+<span id="5.6.5"></span><h4 id="h.u1ia7jv1y0hk"><strong>5.6.5. MushroomMapper<br></strong></h4>
+<p>A MushroomMapper a rendelkezésre álló Kindwise- és iNaturalist-fajadatokból hoz létre Mushroom objektumot. Nem állít elő hiányzó szakmai adatot, és a képi URL-t nem tekinti Base64-adatnak. A forrás- és licencjelzés az adatlaphoz tartozó információ része.</p>
+<span id="5.6.6"></span><h4 id="h.rz0s662cfcvz"><strong>5.6.6. IdentificationRequest<br></strong></h4>
+<p>Az IdentificationRequest a tartós képből előállított data:image/jpeg;base64,… értéket és a similarImages=false beállítást képviseli. Az API-kulcs a ConfigManagerből származik és az Api-Key fejlécbe kerül. A rendszerterv a kérésosztály részletes adattípusait nem rögzíti.</p>
+<span id="5.6.7"></span><h4 id="h.bshrwvocs6d3"><strong>5.6.7. IdentificationResponse<br></strong></h4>
+<p>Az IdentificationResponse a feldolgozott azonosítási választ és a Suggestion jelölteket képviseli. A status és a result.is_mushroom.binary alapján különíthető el a szolgáltatási hiba és a nem gombát ábrázoló kép. A jelöltek hiánya külön felhasználói visszajelzést eredményez.</p>
+<span id="5.6.8"></span><h4 id="h.lqaegbwzvkrt"><strong>5.6.8. Suggestion<br></strong></h4>
+<p>A Suggestion egy nem igazolt fajjelölt: fajazonosítót, nevet és a szolgáltatás által adott valószínűséget hordozza. Nem tekintjük a részletes fajadatok vagy az iNaturalist-azonosító biztos forrásának; utóbbi a külön Kindwise-fajlekérdezésből származik. Az S6 legfeljebb öt rendezett jelöltet mutat.</p>
+<span id="5.6.9"></span><h4 id="h.glkevearmsfv"><strong>5.6.9. INaturalistResponse<br></strong></h4>
+<p>Az iNaturalist taxonválaszából a név, tudományos név, rendelkezésre álló kép, természetvédelmi besorolás és fajoldal-hivatkozás használható. A képhez szerző és licenc tartozhat. A válasz önmagában nem helyettesíti a Kindwise külön leíró és ehetőségi adatblokkjait; a hiányzó adatok jelzést kapnak.</p>
+</article></main></body></html>

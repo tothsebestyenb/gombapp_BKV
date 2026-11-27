@@ -1,344 +1,95 @@
 <!DOCTYPE html>
-<html lang="hu">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Felhasználói dokumentáció</title>
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-      }
-      h1 {
-        margin: 30px 20px ;
-      }
-      h2 {
-        margin: 20px 30px ;
-      }
-      h3 {
-        margin: 10px 40px;
-      }
-      p {
-        margin: 10px 40px;
-      }
-      table {
-        margin: 10px 40px;
-      }
-      ol {
-        margin: 5px 10px;
-      }
-      ul {
-        margin: 5px 10px;
-      }
-      li {
-        margin: 5px 10px;
-      }
-      .under_dev {
-        color: gray;
-      }
-
-      h4 { margin: 10px 40px; }
-      .table-scroll { overflow-x: auto; }
-      img { max-width: 100%; height: auto; }
-      figure { margin: 20px 40px; }
-      figcaption { margin-top: 10px; }
-      td p, th p, li p { margin: 0; }
-      main p, main li { overflow-wrap: anywhere; }
-      @media (max-width: 640px) { figure { margin: 16px; } }
-    .manual-screenshots { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 24px; }
-      .manual-screenshots img { display: block; width: 240px; max-width: 100%; height: auto; }
-      .manual-figure { margin: 20px 40px; }
-      .manual-figure figcaption { margin-top: 12px; }
-      @media (max-width: 640px) { .manual-figure { margin: 16px; } }
-    </style>
-    <link rel="stylesheet" href="../navigation.css">
-</head>
-  <body>
-<nav class="site-nav" aria-label="Fő navigáció">
-  <div class="site-nav__inner">
-    <a class="site-nav__brand" href="../index.html">GombApp · BKV</a>
-    <div class="site-nav__links">
-      <a href="../index.html">Feladatok</a>
-      <a href="projektterv.html">Projektterv</a>
-      <a href="vizio.html">Vízió</a>
-      <a href="szoftver-kovetelmeny.html">Követelményspecifikáció</a>
-      <a href="felhasznaloi-dokumentacio.html" aria-current="page">Felhasználói dokumentáció</a>
-      <a href="analizis-modell.html">Analízis modell</a>
-    </div>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Felhasználói dokumentáció – GombApp</title><link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../documents.css"></head><body><nav class="site-nav" aria-label="Fő navigáció"><div class="site-nav__inner"><a class="site-nav__brand" href="../index.html">GombApp · BKV</a><div class="site-nav__links"><a href="../index.html">Feladatok</a><a href="projektterv.html">Projektterv</a><a href="vizio.html">Vízió</a><a href="szoftver-kovetelmeny.html">Követelményspecifikáció</a><a href="felhasznaloi-dokumentacio.html" aria-current="page">Felhasználói dokumentáció</a><a href="analizis-modell.html">Analízis modell</a><a href="rendszertervezes.html">Rendszertervezés</a></div></div></nav><main class="documentation"><header class="document-header document-cover">
+  <div class="document-cover__metadata">
+    <p><span>Csoport neve:</span> Boldog Kicsi Vendégmunkások (BKV)</p>
+    <p><span>Feladat sorszáma:</span> H3</p>
+    <p><span>Feladat címe:</span> Felhasználói dokumentáció</p>
   </div>
-</nav>
-
-
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="left" lang="hu-HU"><font style="font-size: 22pt;" size="6">Csoport
-neve: Boldog Kicsi Vendégmunkások (BKV)</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><font style="font-size: 22pt;" size="6">Feladat
-sorszáma: H3</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><font style="font-size: 22pt;" size="6">Feladat
-címe: Felhasználói dokumentáció</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font style="font-size: 26pt;" size="6"><b><span lang="en-US">FELHASZNÁLÓI DOKUMENTÁCIÓ</span></b></font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font size="4">Gyakorlatvezető::</font></p>
-
-<p style="margin-bottom: 0cm;" align="center" lang="hu-HU"><font style="font-size: 22pt;" size="6">Sátán Ádám</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="left" lang="hu-HU"><font style="font-size: 16pt;" size="4">Csoport
-tagok:</font></p>
-
-<p style="margin-bottom: 0cm;" align="left"><br>
-
-</p>
-
-<table border="1" cellpadding="4" cellspacing="3" width="90%">
-
-	<colgroup><col width="118">
-	<col width="75">
-	<col width="264">
-	</colgroup><tbody >
-    <tr valign="top">
-
-		<td width="118">
-
-      <p align="left" lang="hu-HU"><font size="3">Biliczki Bence</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">EY25VM</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">bence.biliczki@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top">
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Jancsurák Napsugár</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">DBANML</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">napsugar.jancsurak@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top">
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Boda Noémi</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">HLNWIU</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">noemi.boda@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top" >
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Gaál Botond</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">COP0ZM</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">botond.gaal@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-	<tr valign="top" >
-
-		<td width="118" >
-
-      <p align="left" lang="hu-HU"><font size="3">Tóth Sebestyén Bence</font></p>
-
-		</td>
-
-		<td width="75" >
-
-      <p align="left" lang="hu-HU"><font size="3">EEBYCX</font></p>
-
-		</td>
-
-		<td width="264" >
-
-      <p align="left" lang="hu-HU"><font size="3">sebestyen.bence.toth@student.uni-miskolc.hu</font></p>
-
-		</td>
-
-	</tr>
-
-  </tbody>
-</table>
-
-<p style="margin-bottom: 0cm;" align="left"><br>
-
-</p>
-
-<p style="margin-bottom: 0cm;" align="right" lang="hu-HU"><font size="4">2026. 10. 30.</font></p>
-
-<p style="margin-bottom: 0cm;" align="center"><br>
-
-</p>
-
-
-
-
-
-    <hr>
-<h2>Verziótörténet</h2>
-<div class="table-scroll"><table border="1" cellpadding="4" cellspacing="3" width="90%"><tbody>
-<tr><th scope="col"><p><strong>Dátum</strong></p>
-</th><th scope="col"><p><strong>Verzió</strong></p>
-</th><th scope="col"><p><strong>Módosítás</strong></p>
-</th><th scope="col"><p><strong>Szerző</strong></p>
-</th></tr>
-<tr><td><p><strong>2026.10.26.</strong></p>
-</td><td><p><strong>1.0</strong></p>
-</td><td><p><strong>Kézikönyv és 9 Figma-kép</strong></p>
-</td><td><p><strong>Biliczki Bence</strong></p>
-</td></tr>
-<tr><td><p><strong>2026.10.30.</strong></p>
-</td><td><p><strong>1.1</strong></p>
-</td><td><p><strong>Felhasználói dokumentáció átdolgozása</strong></p>
-</td><td><p><strong>Gaál Botond,</strong></p>
-<p><strong>Tóth Sebestyén Bence</strong></p>
-</td></tr>
-</tbody></table></div>
-<hr>
+  <h1 class="document-cover__title">FELHASZNÁLÓI DOKUMENTÁCIÓ</h1>
+  <div class="document-cover__supervisor">
+    <p>Gyakorlatvezető:</p>
+    <p class="document-cover__supervisor-name">Sátán Ádám</p>
+  </div>
+  <p class="document-cover__members-label">Csoport tagok:</p>
+  <div class="table-scroll document-cover__members" tabindex="0" role="region" aria-label="Csoporttagok">
+    <table>
+      <caption class="visually-hidden">A BKV csoport tagjai és elérhetőségeik</caption>
+      <thead class="visually-hidden"><tr><th scope="col">Név</th><th scope="col">Neptun-kód</th><th scope="col">E-mail-cím</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Biliczki Bence</th><td>EY25VM</td><td><a href="mailto:bence.biliczki@student.uni-miskolc.hu">bence.biliczki@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Jancsurák Napsugár</th><td>DBANML</td><td><a href="mailto:napsugar.jancsurak@student.uni-miskolc.hu">napsugar.jancsurak@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Boda Noémi</th><td>HLNWIU</td><td><a href="mailto:noemi.boda@student.uni-miskolc.hu">noemi.boda@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Gaál Botond</th><td>COP0ZM</td><td><a href="mailto:botond.gaal@student.uni-miskolc.hu">botond.gaal@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Tóth Sebestyén Bence</th><td>EEBYCX</td><td><a href="mailto:sebestyen.bence.toth@student.uni-miskolc.hu">sebestyen.bence.toth@student.uni-miskolc.hu</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</header><nav class="document-toc" aria-label="Tartalomjegyzék">
 <h2>Tartalomjegyzék</h2>
-<nav aria-label="Tartalomjegyzék"><ul>
-<li style="margin-left: 0px"><a href="#1">1. Az alkalmazás célja és használati feltételei</a></li>
-<li style="margin-left: 20px"><a href="#1.1">1.1. Kinek és mire hasznos?</a></li>
-<li style="margin-left: 20px"><a href="#1.2">1.2. Szükséges eszközök és engedélyek</a></li>
-<li style="margin-left: 0px"><a href="#2">2. Telepítés, kezdőképernyő</a></li>
-<li style="margin-left: 0px"><a href="#3">3. Gombafelismerés és a fajadatlap használata</a></li>
-<li style="margin-left: 20px"><a href="#3.1">3.1. Hogyan használd a képfelismerőt</a></li>
-<li style="margin-left: 20px"><a href="#3.2">3.2. Az eredmények értelmezése</a></li>
-<li style="margin-left: 20px"><a href="#3.3">3.3. Fajadatlap</a></li>
-<li style="margin-left: 0px"><a href="#4">4. Lexikon</a></li>
-<li style="margin-left: 0px"><a href="#5">5. Kedvencek és offline fényképmentés</a></li>
-<li style="margin-left: 20px"><a href="#5.1">5.1. Kedvenc fajok</a></li>
-<li style="margin-left: 0px"><a href="#6">6. Biztonság, adatvédelem és hibaelhárítás</a></li>
-<li style="margin-left: 20px"><a href="#6.1">6.1. A személyes adatok kezelése</a></li>
-<li style="margin-left: 20px"><a href="#6.2">6.2. Gyakori problémák és megoldások</a></li>
-</ul></nav>
-<main id="document-content">
-<span id="h.bhtucdz5lkcq"></span><h1 id="1"><strong>1. Az alkalmazás célja és használati feltételei</strong></h1>
-<p>A GombAPP egy Androidra tervezett, magyar nyelvű gombahatározó és természetismereti mobilalkalmazás. A természetjárók és hobbi gombászok fényképek alapján előzetes fajazonosítási javaslatokat kaphatnak, böngészhetnek a gombák adatai, valamint saját fényképes gyűjteménynaplót vezethetnek.</p>
-<span id="h.r0f4uyudpoar"></span><h2 id="1.1"><strong>1.1. Kinek és mire hasznos?</strong></h2>
-<p>A kezdő érdeklődők egy egyszerű kereső- és felismerőfelületet használhatnak és gyűjthetik egy helyen a túrákon szerzett gombákat, míg a tapasztaltabb természetjárók akár a lexikonból is szerezhetnek számukra hasznos információkat. Az alkalmazás célja az ismeretszerzés és az élmények rendszerezése, nem pedig a fogyasztásra való alkalmasság tanúsítása.</p>
-<span id="h.s9lj90rp4led"></span><h2 id="1.2"><strong>1.2. Szükséges eszközök és engedélyek</strong></h2>
-<p>Az alkalmazás Android telefonon fut. Fényképezéshez kamerára és annak engedélyezésére, képfelismeréshez és a friss lexikonadatokhoz internetkapcsolatra van szükség. Ha a verziódban elérhető az offline fényképmentés, internet nélkül is elmentheted a képet későbbi felismerésre.</p>
-<p><strong>FONTOS: Egyetlen képalapú találat sem igazolja, hogy a gomba ehető. Vadon gyűjtött gombát fogyasztás előtt képzett gombaszakellenőrrel kell megvizsgáltatni.</strong></p>
-<span id="h.7m5nxcd2b9qd"></span><h1 id="2"><strong>2. Telepítés, kezdőképernyő</strong></h1>
-<p>Indítás után a főoldalon a „Milyen gombát láttál ma?” <em>(1.ábra)</em> kártya irányítja a felhasználót a felismeréshez. A képernyő alsó navigációján a Főoldal, Lexikon és Napló lapok választhatók.</p>
-<p>A főoldali felismerés gombra kattintva az „Ismeretlen gomba?” képernyő jelenik meg<em> (2. ábra)</em>. Itt a felhasználó útmutatást kap a pontosabb azonosításhoz, majd közvetlenül készíthet új fényképet vagy választhat egy meglévő képet a galériájából. </p>
-<p><img src="assets/felhasznaloi-dokumentacio-doc-5.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 194px; vertical-align: top;">  <img src="assets/felhasznaloi-dokumentacio-doc-4.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 193px; vertical-align: top;"></p>
-<p><em>1–2. ábra. A GombApp főoldala és a képfelismerés indítóképernyője</em></p>
-<span id="h.1qyzfe1h8lwk"></span><h1 id="3"><strong>3. Gombafelismerés és a fajadatlap használata</strong></h1>
-<span id="h.7u56bknmmuti"></span><h2 id="3.1"><strong>3.1. Hogyan használd a képfelismerőt</strong></h2>
-<ol><li> A főoldalon válaszd a „Felismerés” lehetőséget.<em> (1. ábra)</em></li><li> A „Fénykép készítése” gombbal nyisd meg a kamerát, vagy a „Kép kiválasztása a galériából” lehetőséggel adj meg meglévő fényképet.<em> (2. ábra)</em></li><li> Éles, jól megvilágított képet készíts a gombáról; ha lehetséges, mutasd meg a kalapot, a tönköt és a termőréteget is.</li><li> Ellenőrizd a kiválasztott fotót; az online elemzéshez a képfeldolgozás jóváhagyása és internetelérés szükséges.</li><li> Várd meg a lehetséges fajok listáját.<em> (3. ábra)</em></li><li> Vidd el a gombát hivatalos gombaszakellenőrhöz megvizsgáltatni! </li></ol>
-<span id="h.bq87y3zdcn44"></span><h2 id="3.2"><strong>3.2. Az eredmények értelmezése</strong></h2>
-<p>A „Lehetséges találatok” <em>(3.ábra)</em> képernyő fajjelölteket mutat. Ha több faj is szóba jöhet, a rendszer listát ad, és nem tekinti automatikusan biztosnak az első eredményt. A találat kiválasztásával megnyitható a faj adatlapja. A képernyőn látható fajnév és kép szemléltető adat, nem bizonyított terepi azonosítás.</p>
-<span id="h.n0yb32ae4sut"></span><h2 id="3.3"><strong>3.3. Fajadatlap</strong></h2>
-<p>Az adatlap <em>(4.ábra)</em> a faj magyar és tudományos nevét, a rendelkezésre álló külső jegyeket, élőhelyi és egyéb leíró információkat, valamint a veszélyes hasonmásokra vonatkozó figyelmeztetéseket gyűjti össze. Az adatlapról a találat a naplóhoz kapcsolható.</p>
-<p><img src="assets/felhasznaloi-dokumentacio-doc-1.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 191px; vertical-align: top;"><img src="assets/felhasznaloi-dokumentacio-doc-6.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 191px; vertical-align: top;"></p>
-<p><em>3.1–3.2. ábra. Lehetséges felismerési eredmény és részletes gombafaj-adatlap</em></p>
-<span id="h.oaw519t0cszp"></span><h1 id="4"><strong>4. Lexikon </strong><strong></strong></h1>
-<p>A „Lexikon” <em>(5 ábra) </em>lapon a keresőmezőbe tudományos fajnevet, illetve ha elérhető, magyar fajnevet is írhatsz. Ha a találatokhoz elérhetők élőhely- vagy évszakadatok, ezek alapján szűkítheted a listát. A találati listában az egyes fajokra koppintva ugyanaz a részletes fajadatlap nyílik meg, mint felismerés után. Nincs találat esetén a keresést és a szűrést módosítani lehet; a hiányzó biztonsági besorolás nem jelenti azt, hogy a gomba ehető. </p>
-<p><img src="assets/felhasznaloi-dokumentacio-doc-2.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 206px; vertical-align: top;"></p>
-<p><em>4. ábra. Gombalexikon</em></p>
-<span id="h.48b4xi9de8n7"></span><h1 id="5"><strong>5. Kedvencek és offline fényképmentés</strong></h1>
-<span id="h.dlxue7b4jm82"></span><h2 id="5.1"><strong>5.1. Kedvenc fajok</strong></h2>
-<p>Ha a verziódban elérhető a Kedvencek funkció, a fajadatlapról megjelölheted az érdekes fajokat. A kedvencek külön nézetben visszakereshetők, és a jelölés eltávolítható. Ugyanaz a faj csak egyszer szerepeljen a listában. A kedvenc státusz nem igazolja a faj fogyaszthatóságát.</p>
-<p><img src="assets/felhasznaloi-dokumentacio-doc-3.png" alt="Felhasználói dokumentáció – illusztráció" loading="lazy" style="display: inline-block; max-width: 100%; height: auto; width: 227px; vertical-align: top;"></p>
-<p><em>5. ábra. Kedvencek</em></p>
-<span id="h.5kpi808kwmqf"></span><h1 id="6"><strong>6</strong><strong>. Biztonság, adatvédelem és hibaelhárítás</strong></h1>
-<span id="h.uvnp0c47hy8l"></span><h2 id="6.1"><strong>6.1. A személyes adatok kezelése</strong><strong></strong></h2>
-<p>A külső képfeldolgozáshoz szükséges adatküldést a felhasználónak jóvá kell hagynia. A végleges kiadás előtt külön adatkezelési tájékoztatóban kell rögzíteni az adatkezelés pontos körét.</p>
-<span id="h.6r0n3hp4icb"></span><h2 id="6.2"><strong>6.2. Gyakori problémák és megoldások</strong></h2>
-<ul><li><strong>Nem nyílik meg a kamera:</strong> ellenőrizd az Android alkalmazásengedélyeit, vagy próbáld a galériából történő képkiválasztást.</li><li><strong>Nem érkezik felismerési eredmény:</strong> hiba esetén az internetkapcsolat hiánya, a külső szolgáltatás válaszadásának elmaradása vagy a fotó feldolgozhatatlansága állhat a háttérben. Ellenőrizd a hálózatot, készíts részletesebb fotót, vagy mentsd el a képet offline későbbre. </li><li><strong>Nem jelenik meg egy faj:</strong> módosítsd a keresőkifejezést; esetleg előfordulhat, hogy az adott rekordhoz még nincs elérhető adat.<strong></strong></li></ul>
-</main>
-</body>
-</html>
+<ul>
+<li><a href="#h.bhtucdz5lkcq">1. Az alkalmazás célja és használati feltételei</a><ul>
+<li><a href="#h.r0f4uyudpoar">1.1. Kinek és mire hasznos?</a></li>
+<li><a href="#h.s9lj90rp4led">1.2. Szükséges eszközök és engedélyek</a></li>
+</ul></li>
+<li><a href="#h.7m5nxcd2b9qd">2. Telepítés, kezdőképernyő</a></li>
+<li><a href="#h.1qyzfe1h8lwk">3. Gombafelismerés és a fajadatlap használata</a><ul>
+<li><a href="#h.7u56bknmmuti">3.1. Hogyan használd a képfelismerőt</a></li>
+<li><a href="#h.bq87y3zdcn44">3.2. Az eredmények értelmezése</a></li>
+<li><a href="#h.n0yb32ae4sut">3.3. Fajadatlap</a></li>
+</ul></li>
+<li><a href="#h.oaw519t0cszp">4. Lexikon</a></li>
+<li><a href="#h.48b4xi9de8n7">5. Kedvencek</a><ul>
+<li><a href="#h.dlxue7b4jm82">5.1. Kedvenc fajok</a></li>
+</ul></li>
+<li><a href="#h.5kpi808kwmqf">6. Biztonság, adatvédelem és hibaelhárítás</a><ul>
+<li><a href="#h.uvnp0c47hy8l">6.1. A személyes adatok kezelése</a></li>
+<li><a href="#h.6r0n3hp4icb">6.2. Gyakori problémák és megoldások</a></li>
+</ul></li>
+</ul>
+</nav><article id="document-content"><span id="1"></span><h2 id="h.bhtucdz5lkcq"><strong>1. Az alkalmazás célja és használati feltételei<br></strong></h2>
+<p>A GombAPP fiók nélkül használható, magyar nyelvű Android-alkalmazás. Fotó alapján előzetes fajjelölteket kérhetsz, böngészheted a Lexikont, és kedvenc fajokat menthetsz. A fotók és a felismerési előzmények helyben tárolódnak. Az alkalmazás nem igazolja a talált gomba fogyaszthatóságát.</p>
+<span id="1.1"></span><h3 id="h.r0f4uyudpoar"><strong>1.1. Kinek és mire hasznos?<br></strong></h3>
+<p>A kezdő és tapasztalt természetjárók fényképről tájékozódhatnak, fajnevekre kereshetnek, és a gyakran megnyitott fajokat a Kedvencekben őrizhetik meg. A cél az ismeretszerzés; fogyasztás előtt gombaszakellenőri vizsgálat szükséges.</p>
+<span id="1.2"></span><h3 id="h.s9lj90rp4led"><strong>1.2. Szükséges eszközök és engedélyek<br></strong></h3>
+<p>Fénykép készítéséhez kamera és kameraengedély, online felismeréshez és külső fajadatokhoz internetkapcsolat kell. Internet nélkül a kép a „Mentés későbbre” művelettel elmenthető, a Kedvencek listája és a fajok helyi alapadatai megnyithatók. A külső felismerés csak külön jóváhagyott küldéssel indul.</p>
+<p><strong>FONTOS: Egyetlen képalapú találat sem igazolja, hogy a gomba ehető. Fogyasztás előtt kérj gombaszakellenőri vizsgálatot.</strong></p>
+<span id="2"></span><h2 id="h.7m5nxcd2b9qd"><strong>2. Telepítés, kezdőképernyő<br></strong></h2>
+<p>A főoldali „Milyen gombát láttál ma?” kártya indítja a felismerési folyamatot. Az alsó navigáció négy menüpontja: Főoldal, Felismerés, Lexikon, Kedvencek. A felismerési indítóképernyőn új fotó vagy galériakép választható.</p>
+<p>Az előnézet után választhatsz a „Küldés és felismerés”, a „Mentés későbbre” és az „Elvetés” között. Feldolgozáskor folyamatjelző és „Megszakítás” jelenik meg. A vissza gomb az előző képernyőre vezet; feldolgozás közben megszakítja a kérést.</p>
+<p><img src="assets/felhasznaloi-dokumentacio-2026-doc-5.png" alt="Főoldal, négy alsó menüponttal" loading="lazy" style="width:194px;max-width:100%;height:auto"> <img src="assets/felhasznaloi-dokumentacio-2026-doc-4.png" alt="Felismerés indítása" loading="lazy" style="width:193px;max-width:100%;height:auto"></p>
+<p><em>1–2. ábra. Főoldal és a felismerés indítása.</em></p>
+<span id="3"></span><h2 id="h.1qyzfe1h8lwk"><strong>3. Gombafelismerés és a fajadatlap használata<br></strong></h2>
+<span id="3.1"></span><h3 id="h.7u56bknmmuti"><strong>3.1. Hogyan használd a képfelismerőt</strong></h3>
+<ol><li>Válaszd a főoldali kártyát vagy a Felismerés menüpontot.</li>
+<li>Készíts fényképet, vagy válassz képet a galériából. Éles képen lehetőleg a kalap, a termőréteg és a tönk is látszódjon.</li>
+<li>Az előnézeten olvasd el az adatküldési tájékoztatót. A fotót a Kindwise dolgozza fel, és a szolgáltatónál tárolt kép is keletkezhet.</li>
+<li>Internetkapcsolattal a „Küldés és felismerés” gombbal hagyd jóvá a küldést. Internet nélkül ez a gomb inaktív; a „Mentés későbbre” továbbra is használható. Az „Elvetés” törli az ideiglenes képet.</li>
+<li>Várd meg a találati listát, vagy szakítsd meg a kérést. Újraküldés előtt ismét jóvá kell hagynod az adatküldést.</li>
+<li>A fajjelölt nem fogyaszthatósági igazolás; a gyűjtött gombát vizsgáltasd meg gombaszakellenőrrel.</li></ol>
+<span id="3.2"></span><h3 id="h.bq87y3zdcn44"><strong>3.2. Az eredmények értelmezése<br></strong></h3>
+<p>A Lehetséges találatok képernyő legfeljebb öt fajjelöltet mutat, valószínűség szerint csökkenő sorrendben. A valószínűség kerekített értéke csak akkor jelenik meg, ha a szolgáltatás megadta. A biztonsági figyelmeztetés nagy értéknél is látható marad. Ha a képen nem látszik gomba vagy nincs használható jelölt, az alkalmazás új fotót javasol.</p>
+<span id="3.3"></span><h3 id="h.n0yb32ae4sut"><strong>3.3. Fajadatlap<br></strong></h3>
+<p>A fajadatlapot találatból, a Lexikonból és a Kedvencekből is megnyithatod. A név és kép mellett a rendelkezésre álló jellemzők, leírás, biztonsági és természetvédelmi jelzések, valamint a külső adatok forrása és licence jelenik meg. A hiányzó mező „Nincs adat” jelzést kap. A Kedvenc-kapcsolóval a fajt a mentett listához adhatod vagy eltávolíthatod.</p>
+<p><img src="assets/felhasznaloi-dokumentacio-2026-doc-1.png" alt="Lehetséges fajjelöltek" loading="lazy" style="width:191px;max-width:100%;height:auto"><img src="assets/felhasznaloi-dokumentacio-2026-doc-6.png" alt="Fajadatlap" loading="lazy" style="width:191px;max-width:100%;height:auto"></p>
+<p><em>3–4. ábra. Találatok és fajadatlap.</em></p>
+<span id="4"></span><h2 id="h.oaw519t0cszp"><strong>4. Lexikon </strong><strong><br></strong></h2>
+<p>A Lexikonban tudományos vagy, ha elérhető, magyar fajnévre kereshetsz. A keresés legalább két karakter után indul, rövid várakozással; az új beírás megszakítja az előző keresést. Üres mezőnél alapértelmezett fajlista jelenik meg, görgetéskor újabb találatok töltődnek. Egy faj kiválasztása ugyanazt az adatlapot nyitja meg, mint a felismerési eredmény. Üres találatnál módosítsd a keresést; szolgáltatáshibánál a Kedvencek továbbra is megnyithatók.</p>
+<p><img src="assets/felhasznaloi-dokumentacio-2026-doc-2.png" alt="Lexikon" loading="lazy" style="width:206px;max-width:100%;height:auto"></p>
+<p><em>5. ábra. Lexikon.</em></p>
+<span id="5"></span><h2 id="h.48b4xi9de8n7"><strong>5. Kedvencek<br></strong></h2>
+<span id="5.1"></span><h3 id="h.dlxue7b4jm82"><strong>5.1. Kedvenc fajok<br></strong></h3>
+<p>A Kedvencek listája fajazonosítót, megjelenített és tudományos nevet használ. Ezek a helyi fajsorhoz kapcsolódnak, és internet nélkül, alkalmazás-újraindítás után is elérhetők. Egy faj legfeljebb egyszer szerepelhet a kedvencek között. A fajadatlap helyi alapadatokkal offline is megnyílik; a külső adatblokkok csak kapcsolat esetén töltődnek.</p>
+<p>A Kedvencek menüpontban a jelölés eltávolítható; a törléshez visszavonási lehetőség tartozik. Sikertelen mentéskor a kapcsoló nem jelez sikeres változást, és „A mentés nem sikerült.” üzenet jelenik meg. A kedvenc státusz nem igazolja a fogyaszthatóságot.</p>
+<p><img src="assets/felhasznaloi-dokumentacio-2026-doc-3.png" alt="Kedvencek" loading="lazy" style="width:227px;max-width:100%;height:auto"></p>
+<p><em>6. ábra. Kedvencek.</em></p>
+<span id="6"></span><h2 id="h.5kpi808kwmqf"><strong>6</strong><strong>. Biztonság, adatvédelem és hibaelhárítás<br></strong></h2>
+<span id="6.1"></span><h3 id="h.uvnp0c47hy8l"><strong>6.1. A személyes adatok kezelése</strong><strong><br></strong></h3>
+<p>Minden egyes külső képfeldolgozás előtt jóvá kell hagynod a fotó Kindwise-nak való elküldését. A tájékoztató jelzi a külső szolgáltató szerepét és azt, hogy a fotó a szolgáltatónál tárolódhat. A kép előkészítésekor a továbbított JPEG metaadatmentes változata készül el. A Kedvencek és a mentett fotók az eszközön tárolódnak.</p>
+<span id="6.2"></span><h3 id="h.6r0n3hp4icb"><strong>6.2. Gyakori problémák és megoldások<br></strong></h3>
+<ul><li><strong>Nincs internet:</strong> a felismerés nem indítható; mentsd a képet későbbre. A Kedvencek helyi alapadatai elérhetők.</li>
+<li><strong>Nem nyílik meg a kamera:</strong> engedélyezd a kamerát, vagy válassz képet a galériából.</li>
+<li><strong>Időtúllépés vagy szolgáltatáshiba:</strong> próbáld újra később; az alkalmazás nem küldi el automatikusan a képet.</li>
+<li><strong>Sérült kép, nem látszik gomba vagy nincs jelölt:</strong> válassz másik képet vagy készíts jobb fotót.</li>
+<li><strong>Nem tölthető be a fajadatlap:</strong> a hibás külső adatblokk külön jelzést kap, a mentett név látható marad.</li>
+<li><strong>Sikertelen mentés:</strong> az alkalmazás jelzi a hibát, és kézzel újrapróbálhatod. Ha a találatok mentése hibázott, a kapott találati lista ettől még megjelenik.</li></ul>
+</article></main></body></html>

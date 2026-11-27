@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Rendszertervezés – GombApp</title><link rel="stylesheet" href="../navigation.css"><link rel="stylesheet" href="../documents.css"></head><body><nav class="site-nav" aria-label="Fő navigáció"><div class="site-nav__inner"><a class="site-nav__brand" href="../index.html">GombApp · BKV</a><div class="site-nav__links"><a href="../index.html">Feladatok</a><a href="projektterv.html">Projektterv</a><a href="vizio.html">Vízió</a><a href="szoftver-kovetelmeny.html">Követelményspecifikáció</a><a href="felhasznaloi-dokumentacio.html">Felhasználói dokumentáció</a><a href="analizis-modell.html">Analízis modell</a><a href="rendszertervezes.html" aria-current="page">Rendszertervezés</a></div></div></nav><main class="documentation"><header class="document-header document-cover">
+  <div class="document-cover__metadata">
+    <p><span>Csoport neve:</span> Boldog Kicsi Vendégmunkások (BKV)</p>
+    <p><span>Feladat sorszáma:</span> H4</p>
+    <p><span>Feladat címe:</span> Rendszertervezés</p>
+  </div>
+  <h1 class="document-cover__title">RENDSZERTERVEZÉS</h1>
+  <div class="document-cover__supervisor">
+    <p>Gyakorlatvezető:</p>
+    <p class="document-cover__supervisor-name">Sátán Ádám</p>
+  </div>
+  <p class="document-cover__members-label">Csoport tagok:</p>
+  <div class="table-scroll document-cover__members" tabindex="0" role="region" aria-label="Csoporttagok">
+    <table>
+      <caption class="visually-hidden">A BKV csoport tagjai és elérhetőségeik</caption>
+      <thead class="visually-hidden"><tr><th scope="col">Név</th><th scope="col">Neptun-kód</th><th scope="col">E-mail-cím</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Biliczki Bence</th><td>EY25VM</td><td><a href="mailto:bence.biliczki@student.uni-miskolc.hu">bence.biliczki@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Jancsurák Napsugár</th><td>DBANML</td><td><a href="mailto:napsugar.jancsurak@student.uni-miskolc.hu">napsugar.jancsurak@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Boda Noémi</th><td>HLNWIU</td><td><a href="mailto:noemi.boda@student.uni-miskolc.hu">noemi.boda@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Gaál Botond</th><td>COP0ZM</td><td><a href="mailto:botond.gaal@student.uni-miskolc.hu">botond.gaal@student.uni-miskolc.hu</a></td></tr>
+        <tr><th scope="row">Tóth Sebestyén Bence</th><td>EEBYCX</td><td><a href="mailto:sebestyen.bence.toth@student.uni-miskolc.hu">sebestyen.bence.toth@student.uni-miskolc.hu</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+</header><nav class="document-toc" aria-label="Tartalomjegyzék">
+<h2>Tartalomjegyzék</h2>
+<ul>
+<li><a href="#section-1">1. Bevezetés</a></li>
+<li><a href="#section-2">2. Felhasználói felület</a><ul>
+<li><a href="#section-3">2.1 Tervezási alapelvek</a></li>
+<li><a href="#section-4">2.2 Képernyők</a></li>
+<li><a href="#section-5">2.3 Navigáció és folyamatok</a></li>
+<li><a href="#section-6">2.4 A kulcsfontosságú képernyők részletei</a></li>
+<li><a href="#section-7">2.5 Visszajelzések és hibaüzenetek</a></li>
+<li><a href="#section-8">2.6 Jogi és a biztonsági elemek a felületen</a></li>
+</ul></li>
+<li><a href="#section-9">3. A funkcionális modell kiegészítése</a><ul>
+<li><a href="#section-10">3.1 Az azonosítási folyamat</a></li>
+<li><a href="#section-11">3.2 Az azonosítás állapotai</a></li>
+<li><a href="#h.s0c8jphqym8x">3.3 A fajadatlap betöltése és a fajazonosítók megfeleltetése</a></li>
+<li><a href="#section-12">3.4 Lexikon-keresés</a></li>
+<li><a href="#section-13">3.5 Kedvencek</a></li>
+</ul></li>
+</ul>
+</nav><article id="document-content"><span id="1"></span><h2 id="section-1">1. Bevezetés</h2>
+<p>A rendszertervezési dokumentum célja, hogy a Vízió dokumentum, a Szoftverkövetelmény-specifikáció (SRS) és az Analízis modell megállapításaira építve rögzítse a GombAPP Android-mobilalkalmazás megvalósításához szükséges műszaki terveket.</p>
+<p>A dokumentum meghatározza a felhasználói felület (UI) végleges elrendezését, a helyi adattárolásért felelős adatbázis-kezelő technológiát, a szemantikai (ER) és relációs adatmodelleket, a kivételes folyamatok kezelését, valamint az implementációs szintű osztályterveket. A tervezés során kiemelt szempont volt az önálló, fiók nélküli működés, az offline elérhető kedvencek és előzmények biztosítása, valamint a jogszabályok által megkövetelt biztonsági figyelmeztetések kikényszerítése</p>
+<span id="2"></span><h2 id="section-2">2. Felhasználói felület</h2>
+<p><em>(A felhasználói felület terve. Tagolás alpontokra szükség szerint.)<br></em></p>
+<span id="2.1"></span><h3 id="section-3">2.1 Tervezási alapelvek</h3>
+<ul><li>Material Design 3, természetközeli földszínek, világos és sötét téma. A képernyők vizuális terve a Figma-prototípusban készült.</li>
+<li>Egy kézzel használható felület: a fő műveletek az alsó sávban és a képernyő alsó felében vannak; az érintési felületek legalább 48 × 48 dp méretűek.</li>
+<li>Egy érintéssel indítható felismerés a főoldalról.</li>
+<li>Magyar nyelvű, közérthető szövegek; hibakód helyett érthető üzenet.</li>
+<li>A szín önmagában nem hordoz biztonsági információt: minden állapotot szöveg és ikon is jelez.</li>
+<li>Erős kontraszt a napfényben való olvashatóságért.</li>
+<li>A biztonsági tájékoztató minden azonosítási felületen látható.</li>
+</ul><p><img src="assets/rendszertervezes-2026-doc-1.png" alt="Rendszertervezés – dokumentumábra" loading="lazy" style="width:143px;max-width:100%;height:auto"></p>
+<span id="2.2"></span><h3 id="section-4">2.2 Képernyők</h3>
+<p><em>(Lásd Felhasználói dokumentum)<br></em></p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rendszertervezés – táblázat"><table><tbody><tr><th scope="col"><p>Jel</p>
+</th><th scope="col"><p>Képernyő</p>
+</th><th scope="col"><p>Cél, fő elemek</p>
+</th></tr><tr><td><p>S1</p>
+</td><td><p>Főoldal</p>
+</td><td><p>Belépési pont.</p>
+<p>„Milyen gombát láttál ma?” kártya (→ S2), rövid biztonsági tájékoztató, súgó menü, alsó navigáció</p>
+</td></tr><tr><td><p>S2</p>
+</td><td><p>Ismeretlen gomba?</p>
+</td><td><p>Fotózási útmutató, „Fénykép készítése”, „Kép kiválasztása a galériából”</p>
+</td></tr><tr><td><p>S3</p>
+</td><td><p>Kamera</p>
+</td><td><p>CameraX előnézet, fényviszony-jelzés, kameraengedély-magyarázat</p>
+</td></tr><tr><td><p>S4</p>
+</td><td><p>Előnézet és jóváhagyás</p>
+</td><td><p>A kép előnézete, tájékoztatás az adatküldésről, „Küldés és felismerés”, „Mentés későbbre”, „Elvetés”</p>
+</td></tr><tr><td><p>S5</p>
+</td><td><p>Feldolgozás</p>
+</td><td><p>Folyamatjelző, szöveges állapot, „Megszakítás”</p>
+</td></tr><tr><td><p>S6</p>
+</td><td><p>Lehetséges találatok</p>
+</td><td><p>Rendezett jelöltlista, biztonsági sáv, üres és hibaállapotok, „Új fotó”</p>
+</td></tr><tr><td><p>S7</p>
+</td><td><p>Fajadatlap</p>
+</td><td><p>Nevek, kép, biztonsági blokk, jellemzők, leírás, forrás és licenc, Kedvenc-kapcsoló</p>
+</td></tr><tr><td><p>S8</p>
+</td><td><p>Lexikon</p>
+</td><td><p>Keresőmező, találati lista, „Nincs találat” állapot</p>
+</td></tr><tr><td><p>S9</p>
+</td><td><p>Kedvencek</p>
+</td><td><p>A mentett fajok listája, eltávolítás visszavonási lehetőséggel</p>
+</td></tr></tbody></table></div>
+<span id="2.3"></span><h3 id="section-5"> 2.3 Navigáció és folyamatok</h3>
+<p>Az alkalmazás egy főképernyőből (ablakból) és az alsó navigációs sáv négy célpontjából áll: <strong>Főoldal,  Felismerés, Lexikon, Kedvencek</strong>.</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rendszertervezés – táblázat"><table><tbody><tr><th scope="col"><p>Folyamat</p>
+</th><th scope="col"><p>Útvonal</p>
+</th></tr><tr><td><p>Azonosítás kamerával</p>
+</td><td><p>S1 → S2 → S3 → S4 → S5 → S6 → S7</p>
+</td></tr><tr><td><p>Azonosítás galériából</p>
+</td><td><p>S1 → S2 → (rendszer képválasztója) → S4 → S5 → S6 → S7</p>
+</td></tr><tr><td><p>Lexikon</p>
+</td><td><p>S8 → S7</p>
+</td></tr><tr><td><p>Kedvencek</p>
+</td><td><p>S9 → S7</p>
+</td></tr></tbody></table></div>
+<p>A vissza gomb az előző képernyőre visz, az S5-ön a vissza gomb megszakítja a kérést. Az S7-ről visszalépve az a képernyő jelenik meg, ahonnan a fajlapot megnyitották.</p>
+<span id="2.4"></span><h3 id="section-6"> 2.4 A kulcsfontosságú képernyők részletei</h3>
+<p><strong>S4 – Előnézet és jóváhagyás.</strong> A feldolgozott kép előnézete és az adatküldés jóváhagyása. A tájékoztató szövege: „A kiválasztott fotót a Kindwise (mushroom.id) szolgáltatás dolgozza fel. A küldés után a fotó a szolgáltató rendszerébe kerül. Elküldöd?” Internetkapcsolat nélkül a „Küldés és felismerés” gomb inaktív, és a felület jelzi, hogy a felismerés most nem érhető el; a „Mentés későbbre” ilyenkor is működik. Képet a rendszer csak a gomb megnyomása után küld.</p>
+<p><strong>S6 – Lehetséges találatok.</strong> A jelöltek valószínűség szerint csökkenő sorrendben jelennek meg, legfeljebb öt. A fix biztonsági sáv szövege: „Előzetes javaslat. A találat nem igazolja, hogy a gomba ehető. Fogyasztás előtt kérj gombaszakellenőri vizsgálatot.” A valószínűség csak kerekítve („kb. 99%”) és csak akkor jelenik meg, ha a szolgáltatás megadta. A biztonsági sáv nagy valószínűség esetén is megmarad</p>
+<p><strong>S7 – Fajadatlap. </strong>A blokkok sorrendje: fejléc (magyar és tudományos név, előfordulási hely kép), Felmérési jegyek (jellemzők leírás), biztonsági blokk (a szakértői vizsgálatra figyelmeztető sáv, a védettség jelzése). Ha van hiányzó mező „Nincs adat” szöveget kap, az ismeretlen ehetőségű gomba sosem jelenik meg ehetőként.</p>
+<span id="2.5"></span><h3 id="section-7"> 2.5 Visszajelzések és hibaüzenetek</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rendszertervezés – táblázat"><table><tbody><tr><th scope="col"><p>Eset</p>
+</th><th scope="col"><p>Üzenet</p>
+</th><th scope="col"><p>Következő lépés</p>
+</th></tr><tr><td><p>Nincs hálózat</p>
+</td><td><p>„Nincs internetkapcsolat, ezért a felismerés most nem érhető el. A Kedvenceid így is megnyithatók.”</p>
+</td><td><p>„Mentés későbbre” vagy kézi újrapróbálás</p>
+</td></tr><tr><td><p>Időtúllépés, szolgáltatáshiba</p>
+</td><td><p>„A felismerő szolgáltatás most nem válaszol. Próbáld újra egy kicsit később.”</p>
+</td><td><p>Kézi újrapróbálás</p>
+</td></tr><tr><td><p>Kéréskorlát, kreditkeret</p>
+</td><td><p>„A szolgáltatás átmenetileg túlterhelt. Kérlek, próbáld meg később.”</p>
+</td><td><p>Visszalépés</p>
+</td></tr><tr><td><p>Kameraengedély megtagadva</p>
+</td><td><p>„A fényképezéshez engedélyezned kell a kamerát. Választhatsz meglévő fotót is a galériából.”</p>
+</td><td><p>Beállítások vagy galéria</p>
+</td></tr><tr><td><p>Nem támogatott vagy sérült kép</p>
+</td><td><p>„Ezt a képet nem tudjuk feldolgozni. Válassz másik fotót.”</p>
+</td><td><p>Új kép</p>
+</td></tr><tr><td><p>Nem látszik gomba</p>
+</td><td><p>„A képen nem látszik gomba. Próbálj közelebbről, jobb fényben fotózni.”</p>
+</td><td><p>Új kép</p>
+</td></tr><tr><td><p>Nincs használható jelölt</p>
+</td><td><p>„Nem találtunk elég biztos javaslatot. Készíts újabb fotót a kalapról, a lemezekről és a tönkről.”</p>
+</td><td><p>Új kép</p>
+</td></tr><tr><td><p>A fajadatlap nem tölthető be</p>
+</td><td><p>„A fajadatlap most nem érhető el. A mentett név így is látható.”</p>
+</td><td><p>Visszalépés</p>
+</td></tr><tr><td><p>Mentés sikertelen</p>
+</td><td><p>„A mentés nem sikerült.”</p>
+</td><td><p>Kézi újrapróbálás</p>
+</td></tr></tbody></table></div>
+<p>A sikeres mentésekről diszkrét, felbukkanó (toast) üzenet tájékoztat.</p>
+<span id="2.6"></span><h3 id="section-8">2.6 Jogi és a biztonsági elemek a felületen</h3>
+<ul><li>Biztonsági sáv az S4, S6 és S7 képernyőn.</li>
+<li>Védett fajok egyértelmű jelzése az S6 és S7 képernyőn; a lista hiánya nem jelent gyűjthetőséget, ezért az S7 általános figyelmeztetése mindig megmarad.</li>
+<li>Adatküldési jóváhagyás minden egyes küldés előtt.</li>
+<li>Az adatkezelési tájékoztató rögzíti, hogy a fotó a Kindwise-hoz kerül; a szolgáltató a beküldött képet tárolhatja, mert a mintaválasz a kép tárolt hivatkozását is tartalmazza.</li>
+<li>Forrásmegjelölés és licencadat (iNaturalist, Kindwise) a fajadatlapon.</li>
+</ul><span id="3"></span><h2 id="section-9">3. A funkcionális modell kiegészítése</h2>
+<span id="3.1"></span><h3 id="section-10">3.1 Az azonosítási folyamat</h3>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rendszertervezés – táblázat"><table><tbody><tr><th scope="col"><p>#</p>
+</th><th scope="col"><p>Komponens</p>
+</th><th scope="col"><p>Tevékenység</p>
+</th><th scope="col"><p>Hiba esetén</p>
+</th></tr><tr><td><p>1.</p>
+</td><td><p>AppController → ImageProvider → ImageProcessor</p>
+</td><td><p>A felhasználó az S2-n kamerát vagy galériát választ. A kép dekódolása, tájolás-korrekciója, átméretezése és metaadatmentes JPEG előállítása. Eredmény: PreparedImage a cacheDir-ben.</p>
+</td><td><p>Megszakítás: nem indul azonosítás.</p>
+<p>Kameraengedély hiánya, sérült vagy nem támogatott kép: a kép nem hagyja el az eszközt.</p>
+</td></tr><tr><td><p>2.</p>
+</td><td><p>Felület (S4)</p>
+</td><td><p>A kép előnézete és a küldés jóváhagyása: küldés, mentés későbbre vagy elvetés.</p>
+</td><td><p>Elvetéskor az ideiglenes fájl törlődik.</p>
+</td></tr><tr><td><p>3.</p>
+</td><td><p>IdentificationManager → StorageRepository, PhotoStore</p>
+</td><td><p>Küldéskor és mentéskor a kép tartós fotóvá válik (savePhoto).</p>
+</td><td><p>Tárolási hiba: StorageError.</p>
+</td></tr><tr><td><p>4.</p>
+</td><td><p>IdentificationManager</p>
+</td><td><p>Ha nincs aktív azonosítás, a fájlból Base64 alapú data:image/jpeg;base64,… szöveg készül, és létrejön az IdentificationRequest (similarImages = false).</p>
+</td><td><p>-</p>
+</td></tr><tr><td><p>5.</p>
+</td><td><p>KindwiseHandler → HttpClient, ConfigManager</p>
+</td><td><p>POST a Kindwise azonosítási végpontjára (/api/v1/identification) Api-Key fejléccel; a válasz feldolgozása (IdentificationResponse, Suggestion).</p>
+</td><td><p>Hálózati hiba, időtúllépés, 4xx/5xx válasz, hibás JSON vagy status ≠ COMPLETED: Failed állapot</p>
+</td></tr><tr><td><p>6.</p>
+</td><td><p>IdentificationManager</p>
+</td><td><p>Kiértékelés: ha a result.is_mushroom.binary hamis, „nem látszik gomba”; ha nincs jelölt, „nincs használható jelölt”; egyébként a jelöltek valószínűség szerint csökkenő sorrendben.</p>
+</td><td><p>-</p>
+</td></tr><tr><td><p>7.</p>
+</td><td><p>StorageRepository</p>
+</td><td><p>saveIdentification egyetlen műveletben.</p>
+</td><td><p>StorageError: a találati lista megjelenik, a mentés hibáját a felület jelzi.</p>
+</td></tr><tr><td><p>8.</p>
+</td><td><p>AppController → felület (S6)</p>
+</td><td><p>Az IdentificationResult átadása megjelenítésre.</p>
+</td><td><p>-</p>
+</td></tr></tbody></table></div>
+<span id="3.2"></span><h3 id="section-11">3.2 Az azonosítás állapotai</h3>
+<p>A kép előkészítése és a jóváhagyás a felületi réteg (ViewModel) állapota; az IdentificationManager állapotai:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rendszertervezés – táblázat"><table><tbody><tr><th scope="col"><p>Állapot</p>
+</th><th scope="col"><p>Jelentés</p>
+</th><th scope="col"><p>Átmenet</p>
+</th></tr><tr><td><p>Idle</p>
+</td><td><p>Nincs aktív azonosítás</p>
+</td><td><p>→ Sending az identifyPhoto() hívásra</p>
+</td></tr><tr><td><p>Sending</p>
+</td><td><p>A kérés úton van</p>
+</td><td><p>→ Parsing; hiba esetén Failed; megszakításra Idle</p>
+</td></tr><tr><td><p>Parsing</p>
+</td><td><p>A válasz feldolgozása és mentése</p>
+</td><td><p>→ Completed, NoResult vagy Failed</p>
+</td></tr><tr><td><p>Completed</p>
+</td><td><p>Legalább egy jelölt tárolva</p>
+</td><td><p>→ Idle, amikor a felület átvette az eredményt</p>
+</td></tr><tr><td><p>NoResult</p>
+</td><td><p>Érvényes válasz nélküli, vagy a kép nem gombát ábrázol</p>
+</td><td><p>→ Idle</p>
+</td></tr><tr><td><p>Failed</p>
+</td><td><p>Az azonosítás sikertelen</p>
+</td><td><p>→ Idle</p>
+</td></tr></tbody></table></div>
+<span id="3.3"></span><h3 id="h.s0c8jphqym8x">3.3 A fajadatlap betöltése és a fajazonosítók megfeleltetése</h3>
+<p>A külső szolgáltatások fajazonosítói eltérnek, ezért a megfeleltetés a Kindwise fajlekérdezésén (GET /api/v1/kb/mushroom/{azonosító}?details=common_names,description,edibility,characteristic,inaturalist_id,image) keresztül történik, amelynek válasza az iNaturalist-azonosítót is tartalmazza.</p>
+<ul><li>Az S7 megnyitásakor a StorageRepository.getMushroom()() visszaadja a helyi fajsort (nevek, azonosítók). A jelöltlistából vagy a Lexikonból megnyitott fajhoz a sor ekkor jön létre (upsertSpecies).</li>
+<li>Ha van kindwise_id, a KindwiseHandler.getMushroomDetails() lekéri az ehetőséget, a jellemzőket, a leírást, a képet és az inaturalist_id-t. A kapott iNaturalist-azonosító a fajsorba is bekerül.</li>
+<li>Ha van iNaturalist-azonosító, az INaturalistHandler.getTaxonDetails() lekéri a neveket, a képet, a természetvédelmi besorolást és a fajoldal hivatkozását (GET /v1/taxa?id={id}). Ha az azonosító már ismert, a 2. és 3. lépés párhuzamosan fut.</li>
+<li>A MushroomMapper.toDomain() összeállítja a Mushroom objektumot. A blokkok egymástól függetlenek: ha az egyik forrás hibázik, csak az a blokk kap „Nincs adat” vagy „Nem tölthető be” jelzést. Ha mindkét forrás hibázik, hibaüzenet és visszalépés jelenik meg, a helyben tárolt név azonban látható marad (SRS E1).</li>
+<li>A kész Mushroom bekerül a munkamenet-gyorsítótárba, így az ismételt megnyitás nem hív újra külső szolgáltatást.</li>
+</ul><p>Az adatok forrásai:</p>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Rendszertervezés – táblázat"><table><tbody><tr><th scope="col"><p>Mező</p>
+</th><th scope="col"><p>Forrás</p>
+</th></tr><tr><td><p>Tudományos név</p>
+</td><td><p>Kindwise suggestion.name, ill. iNaturalist name</p>
+</td></tr><tr><td><p>Megjelenített név</p>
+</td><td><p>iNaturalist preferred_common_name (magyar területi beállítással, ha elérhető), ill. Kindwise common_names</p>
+</td></tr><tr><td><p>Ehetőség</p>
+</td><td><p>Kindwise fajlekérdezés edibility mezője, forrásmegjelöléssel</p>
+</td></tr><tr><td><p>Leírás</p>
+</td><td><p>Kindwise description.value, a citation és a licenc megjelenítésével</p>
+</td></tr><tr><td><p>Jellemzők</p>
+</td><td><p>Kindwise characteristic (termőréteg típusa, tönk, spórapor színe, kalapforma, termőréteg tapadása, ökológiai típus)</p>
+</td></tr><tr><td><p>Kép</p>
+</td><td><p>iNaturalist default_photo (medium_url, licenc és szerző), ill. a Kindwise image</p>
+</td></tr><tr><td><p>Természetvédelmi besorolás</p>
+</td><td><p>iNaturalist, ha elérhető</p>
+</td></tr></tbody></table></div>
+<span id="3.4"></span><h3 id="section-12">3.4 Lexikon-keresés</h3>
+<ol><li>Keresés: INaturalistHandler.searchTaxa(query, page) → GET/v1/taxa?q={kifejezés}&amp;taxon_id=47170&amp;rank=species&amp;is_active=true&amp;per_page=30&amp;page={n}. </li>
+<li>A taxon_id=47170 a gombák (Fungi) csoportja a mintaválasz ősazonosítói szerint. A magyar nevek érdekében a kérés magyar területi beállítással (locale=hu) is elküldhető.</li>
+<li>Üres keresőmezőnél az alapértelmezett lista a megfigyelések száma szerint csökkenően rendezett (order_by=observations_count)</li>
+<li>A beírás után 400 ms várakozás, legalább két karakter; az újabb beírás megszakítja az előző kérést. A találatok oldalanként töltődnek (görgetésre).</li>
+<li>Találat nélkül „Nincs találat” üzenet és a keresés módosításának felkínálása. Adatforrás-hiba esetén jelzés és visszalépés; a Kedvencek ilyenkor is megnyithatók.</li>
+</ol><span id="3.5"></span><h3 id="section-13">3.5 Kedvencek</h3>
+<p><strong>Kedvenc hozzáadása és eltávolítása.<br></strong></p>
+<p> Az S7 kapcsolója az AppController.toggleFavourite(shroomId) műveletet hívja. A FavouriteManager az alapján, hogy a FavouriteManager.getFavourites() tartalmazza-e a gombát, addFavourite vagy removeFavourite műveletet végez; egy fajhoz legfeljebb egy kedvenc tartozik (az elsődleges kulcs garantálja). Sikeres műveletnél a felület frissíti a jelölést; sikertelen mentésnél a kapcsoló nem vált át, és megjelenik a „A mentés nem sikerült.” üzenet.</p>
+<p><strong>Offline megnyitás.<br></strong></p>
+<p>Az S9 a getFavourites() eredményét mutatja (név, tudományos név), hálózat nélkül és újraindítás után is. A kedvencre koppintva az S7 a helyi adatokkal nyílik meg, a külső blokkok csak kapcsolat esetén töltődnek.</p>
+</article></main></body></html>
